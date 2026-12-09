@@ -33,3 +33,10 @@ main{min-height:calc(100vh - 150px)}
 .hero.page-panel{overflow:hidden}
 .community-section.page-panel{padding-top:50px;padding-bottom:70px}
 @media(max-width:760px){.page-panel{max-height:calc(100vh - 160px)}main{min-height:calc(100vh - 160px)}.hero.page-panel{overflow-y:auto}}
+
+
+/* Widget de publicaciones de X (SociableKIT) */
+.sociablekit-gallery{width:100%;max-width:940px;margin:0 auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#171020dd,#100b17dd);box-shadow:0 18px 55px #0005;overflow:hidden}
+.sociablekit-gallery .sk-ww-twitter-feed{width:100%;min-height:320px}
+.sociablekit-gallery iframe{max-width:100%!important}
+@media(max-width:600px){.sociablekit-gallery{padding:8px;border-radius:13px}}
