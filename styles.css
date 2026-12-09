@@ -406,3 +406,27 @@ main {
     height: 44px;
   }
 }
+
+
+/* Línea del tiempo de hitos de NekoliveVT */
+.milestones-intro{display:flex;align-items:center;gap:16px;max-width:760px;margin:0 auto 42px;padding:20px 22px;border:1px solid #b783db44;border-radius:15px;background:linear-gradient(110deg,#21152fdd,#15101ddd)}
+.milestones-intro-icon{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#a970ff20;color:#e0bdff;font-size:23px}
+.milestones-intro strong{display:block;color:#f0dcff;font:600 15px 'Space Grotesk',sans-serif}
+.milestones-intro p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
+.milestones-timeline{position:relative;max-width:850px;margin:0 auto;padding:8px 0 8px 38px}
+.milestones-timeline:before{content:"";position:absolute;left:17px;top:14px;bottom:20px;width:2px;background:linear-gradient(180deg,#d18cff,#8d5cbd 55%,#e15bba)}
+.milestone-item{position:relative;margin:0 0 18px}
+.milestone-marker{position:absolute;left:-38px;top:18px;width:38px;height:38px;display:grid;place-items:center;border:2px solid #b783db;background:#1b1228;border-radius:50%;color:#f0dfff;font:700 10px 'Space Grotesk',sans-serif;box-shadow:0 0 0 5px #0b0811,0 0 20px #a970ff30;z-index:1}
+.milestone-card{padding:20px 22px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(135deg,#1b1426ed,#110d19ed);transition:border-color .2s,transform .2s}
+.milestone-card:hover{border-color:#b783db77;transform:translateX(3px)}
+.milestone-card time{display:inline-block;color:#caa1f5;font:700 10px 'Space Grotesk',sans-serif;letter-spacing:.12em}
+.milestone-category{display:inline-block;margin-left:9px;padding:4px 8px;border:1px solid #b783db33;border-radius:20px;color:#a99ab7;font-size:8px;font-weight:700;letter-spacing:.08em;vertical-align:2px}
+.milestone-card h3{margin:10px 0 7px;color:#f2e6ff;font:600 18px 'Space Grotesk',sans-serif;line-height:1.35}
+.milestone-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.75}
+.milestone-card>a{display:inline-block;margin-top:12px;color:#d2a9ff;font-size:11px;font-weight:700}
+.milestone-featured .milestone-marker,.milestone-current .milestone-marker{width:44px;height:44px;left:-41px;top:16px;border-color:#e18acb;background:linear-gradient(145deg,#693a87,#321c46);font-size:11px;box-shadow:0 0 0 5px #0b0811,0 0 24px #dc72c855}
+.milestone-featured .milestone-card{border-color:#b783db55;background:linear-gradient(120deg,#281a38ed,#171020ed)}
+.milestone-current .milestone-card{border-color:#d879bd88;background:linear-gradient(120deg,#301a3c,#1b1126);box-shadow:0 12px 36px #a94b9820}
+.milestone-current .milestone-card h3{color:#f4d8ff}
+.milestones-thanks{margin:32px auto 0;text-align:center;color:#d6b5f5;font:600 15px 'Space Grotesk',sans-serif}
+@media(max-width:600px){.milestones-intro{align-items:flex-start;padding:16px;margin-bottom:30px}.milestones-timeline{padding-left:32px}.milestones-timeline:before{left:13px}.milestone-marker{left:-32px;width:30px;height:30px;font-size:8px}.milestone-featured .milestone-marker,.milestone-current .milestone-marker{left:-35px;width:36px;height:36px;font-size:9px}.milestone-card{padding:16px}.milestone-card h3{font-size:16px}.milestone-category{margin:7px 0 0}.milestone-card time{display:block}}
