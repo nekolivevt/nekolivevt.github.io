@@ -62,6 +62,32 @@ async function loadAnimeWidget() {
   const profileUrl = 'https://myanimelist.net/profile/NekoLiveVT';
   const number = value => value == null ? '—' : new Intl.NumberFormat('es-MX', { maximumFractionDigits: 1 }).format(value);
   const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  const safeMalLink = value => {
+    try {
+      const url = new URL(value || profileUrl, profileUrl);
+      return url.protocol === 'https:' && (url.hostname === 'myanimelist.net' || url.hostname === 'www.myanimelist.net') ? url.href : profileUrl;
+    } catch { return profileUrl; }
+  };
+  const safeMalImage = value => {
+    try {
+      const url = new URL(value || '');
+      return url.protocol === 'https:' && url.hostname === 'cdn.myanimelist.net' ? url.href : '';
+    } catch { return ''; }
+  };
+  const localDateTime = value => {
+    if (value == null || value === '') return '';
+    let date;
+    if (typeof value === 'number' || /^\d{10,13}$/.test(String(value))) {
+      const numeric = Number(value);
+      date = new Date(numeric < 100000000000 ? numeric * 1000 : numeric);
+    } else {
+      date = new Date(value);
+    }
+    if (Number.isNaN(date.getTime())) return '';
+    return new Intl.DateTimeFormat(navigator.language || 'es-MX', {
+      dateStyle: 'medium', timeStyle: 'short'
+    }).format(date);
+  };
 
   try {
     const [statsResponse, updatesResponse] = await Promise.all([
@@ -79,26 +105,31 @@ async function loadAnimeWidget() {
       ['COMPLETADOS', stats.completed],
       ['VIENDO', stats.watching],
       ['POR VER', stats.planToWatch],
+      ['EPISODIOS VISTOS', stats.episodesWatched],
       ['DÍAS VIENDO', stats.daysWatched],
       ['PROMEDIO', stats.meanScore]
     ];
     const cards = statCards.map(([label,value]) => '<div class="anime-stat"><small>' + label + '</small><strong>' + number(value) + '</strong></div>').join('');
-    const recent = updates.slice(0,5).map(item => {
+    const recent = updates.slice(0,8).map(item => {
       const entry = item.entry || item.anime || item;
       const title = entry.title || entry.titleEnglish || 'Anime';
-      const url = entry.url || (entry.malId ? 'https://myanimelist.net/anime/' + entry.malId : profileUrl);
-      const image = entry.imageUrl || entry.images?.large || entry.images?.medium || entry.images?.jpg?.image_url || '';
+      const url = safeMalLink(entry.url || (entry.malId ? 'https://myanimelist.net/anime/' + encodeURIComponent(entry.malId) : profileUrl));
+      const image = safeMalImage(entry.imageUrl || entry.images?.large || entry.images?.medium || entry.images?.jpg?.image_url || '');
       const progress = item.progress ?? item.episodesSeen ?? item.episodes_seen;
       const total = item.total ?? item.episodesTotal ?? item.episodes_total;
       const status = item.status || 'Actualizado';
-      const progressText = progress == null ? status : 'Episodios: ' + progress + (total ? ' / ' + total : '');
-      const score = item.score && item.score > 0 ? '★ ' + item.score : '';
-      const imageTag = image ? '<img src="' + safe(image) + '" alt="" loading="lazy">' : '<span class="anime-update-placeholder"></span>';
-      return '<article class="anime-update">' + imageTag + '<div class="anime-update-info"><a href="' + safe(url) + '" target="_blank" rel="noopener noreferrer">' + safe(title) + '</a><small>' + safe(progressText) + '</small></div><span class="anime-update-score">' + score + '</span></article>';
+      const progressText = progress == null ? status : 'Progreso: ' + number(progress) + (total == null ? ' episodios' : ' / ' + number(total) + ' episodios');
+      const score = item.score && item.score > 0 ? '★ ' + number(item.score) : '';
+      const timestamp = item.updatedAt ?? item.updated_at ?? item.date ?? item.timestamp ?? item.updated;
+      const localTime = localDateTime(timestamp);
+      const timeText = localTime ? 'Actualizado: ' + localTime : 'MAL no publica la hora de esta actualización';
+      const imageTag = image ? '<img src="' + image + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<span class="anime-update-placeholder" aria-hidden="true"></span>';
+      return '<article class="anime-update">' + imageTag + '<div class="anime-update-info"><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + safe(title) + '</a><small>' + safe(progressText) + '</small><small class="anime-update-time">' + safe(timeText) + '</small></div><span class="anime-update-score">' + safe(score) + '</span></article>';
     }).join('');
     const fetchedAt = statsPayload.meta?.fetchedAt || updatesPayload.meta?.fetchedAt;
-    const refreshed = fetchedAt ? 'Datos consultados: ' + new Date(fetchedAt).toLocaleDateString('es-MX') : 'Datos públicos de MyAnimeList';
-    container.innerHTML = '<div class="anime-stats-grid">' + cards + '</div><div class="anime-widget-heading"><h3>Actividad reciente</h3><span>Últimas actualizaciones</span></div>' + (recent ? '<div class="anime-updates">' + recent + '</div>' : '<p class="anime-empty">No hay actualizaciones públicas para mostrar.</p>') + '<div class="anime-widget-foot"><span>' + safe(refreshed) + '</span><a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">Abrir perfil completo ↗</a></div>';
+    const refreshed = fetchedAt ? 'Datos consultados: ' + (localDateTime(fetchedAt) || safe(fetchedAt)) : 'Datos públicos de MyAnimeList';
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'hora local del dispositivo';
+    container.innerHTML = '<div class="anime-stats-grid">' + cards + '</div><div class="anime-widget-heading"><h3>Actividad reciente</h3><span>Últimas actualizaciones de MAL</span></div>' + (recent ? '<div class="anime-updates">' + recent + '</div>' : '<p class="anime-empty">No hay actualizaciones públicas para mostrar.</p>') + '<p class="anime-history-note">Este historial muestra el progreso reciente que MyAnimeList hace público por serie. MAL no proporciona un registro con la fecha y hora de cada episodio visto; cuando existe una fecha de actualización, se convierte automáticamente a la hora local de quien visita esta página.</p><div class="anime-widget-foot"><span>' + safe(refreshed) + ' · Hora local: ' + safe(timezone) + '</span><a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">Abrir perfil completo ↗</a></div>';
   } catch (error) {
     animeWidgetLoaded = false;
     container.innerHTML = '<p class="anime-error">No se pudo cargar la actividad en este momento. Puedes consultar mi perfil directamente en <a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">MyAnimeList ↗</a>.</p>';
