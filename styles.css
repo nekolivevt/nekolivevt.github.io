@@ -356,3 +356,53 @@ main{min-height:calc(100vh - 150px)}
 .twitch-games-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8750bc,#d49aff)}
 .twitch-games-note{margin:13px 2px 0;color:#91839e;text-align:center;font-size:10px;line-height:1.7}
 @media(max-width:600px){.twitch-games-shell{padding:12px}.twitch-games-summary{gap:7px}.twitch-games-stat{padding:12px 9px}.twitch-games-stat small{font-size:8px}.twitch-games-stat strong{font-size:16px}.twitch-games-history,.twitch-games-list{padding:12px}.twitch-games-ranking-row{grid-template-columns:20px minmax(0,1fr) auto}.twitch-games-history-row{padding:10px}}
+
+
+/* Desplazamiento único de toda la página: las pestañas también suben al hacer scroll */
+.page-panel,
+.hero.page-panel,
+.hero.page-panel.is-active {
+  max-height: none !important;
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+}
+main {
+  min-height: 0;
+}
+
+/* Botón flotante para volver al inicio */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c99aff88;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #9b5bd5, #713b9e);
+  color: #fff;
+  font: 700 25px/1 'DM Sans', sans-serif;
+  box-shadow: 0 8px 26px #0008, 0 0 18px #9b5bd544;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s, filter .2s;
+}
+.back-to-top:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px #0009, 0 0 24px #b783db77;
+  filter: brightness(1.12);
+}
+.back-to-top:focus-visible {
+  outline: 2px solid #ead8ff;
+  outline-offset: 4px;
+}
+@media(max-width:600px) {
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+  }
+}
