@@ -321,7 +321,7 @@ async function loadYouTubeStats() {
       if (!response.ok) throw new Error('Estado no disponible');
       const data = await response.json();
       const fetchedAt = new Date(data.fetchedAt || 0);
-      if (Number.isNaN(fetchedAt.getTime()) || Date.now() - fetchedAt.getTime() > 15 * 60 * 1000) {
+      if (Number.isNaN(fetchedAt.getTime()) || Date.now() - fetchedAt.getTime() > 20 * 60 * 1000) {
         root.hidden = true; root.innerHTML = ''; return;
       }
       const twitch = data.twitch?.isLive ? data.twitch : null;
