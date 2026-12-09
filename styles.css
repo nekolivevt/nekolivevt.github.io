@@ -49,3 +49,9 @@ main{min-height:calc(100vh - 150px)}
 .marshmallow-fallback{margin:16px auto 0!important;font-size:12px!important}
 .marshmallow-fallback a{color:#d2a9ff;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.community-qa-card{padding:42px 14px}.marshmallow-embed{height:760px;margin-top:22px;border-radius:12px}}
+
+
+/* Botón de Marshmallow: alternativa cuando el iframe está bloqueado */
+.marshmallow-embed{display:none!important}
+.marshmallow-button{margin-top:12px}
+.marshmallow-note{margin:18px auto 0!important;font-size:11px!important;color:#a99ab7!important}
