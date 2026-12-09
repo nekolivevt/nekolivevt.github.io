@@ -2,13 +2,6 @@ name: Sync MyAnimeList history
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17 */6 * * *"
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - "data/mal-history.json"
 
 permissions:
   contents: write
