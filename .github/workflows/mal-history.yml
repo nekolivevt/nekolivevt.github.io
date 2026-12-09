@@ -1,0 +1,46 @@
+name: Sync MyAnimeList history
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "data/mal-history.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mal-history-sync
+  cancel-in-progress: false
+
+jobs:
+  update-history:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch public MyAnimeList history
+        run: python scripts/fetch_mal_history.py
+
+      - name: Commit updated history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/mal-history.json
+          if git diff --cached --quiet; then
+            echo "El historial no ha cambiado."
+          else
+            git commit -m "Update MyAnimeList episode history"
+            git push
+          fi
