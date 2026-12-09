@@ -23,6 +23,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (id === 'galeria') loadSociableKitFeed();
     if (id === 'anime') loadAnimeWidget();
     if (id === 'calendario') loadTwitchCalendar();
+    if (id === 'juegos') loadTwitchGames();
     if (id === 'canales') loadYouTubeStats();
   }
 
@@ -251,6 +252,59 @@ function loadTwitchCalendar(force = false) {
   });
 }
 
+
+
+/* Historial de juegos y categorías detectadas en Twitch */
+let twitchGamesLoaded = false;
+async function loadTwitchGames() {
+  const root = document.getElementById('juegos');
+  if (!root || twitchGamesLoaded) return;
+  twitchGamesLoaded = true;
+  const summary = document.getElementById('twitch-games-summary');
+  const historyBox = document.getElementById('twitch-games-history');
+  const listBox = document.getElementById('twitch-games-list');
+  const note = document.getElementById('twitch-games-note');
+  const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const number = value => new Intl.NumberFormat('es-MX',{maximumFractionDigits:1}).format(value);
+  const durationText = seconds => { const n=Math.max(0,Math.round(Number(seconds)||0)),h=Math.floor(n/3600),m=Math.floor((n%3600)/60); return h?h+' h '+m+' min':m+' min'; };
+  try {
+    const response = await fetch('data/twitch-games.json?cache='+Date.now(),{cache:'no-store'});
+    if (!response.ok) throw new Error('No se encontró el historial de juegos.');
+    const data = await response.json();
+    const streams = Array.isArray(data.streams)?data.streams:[];
+    const totals = new Map();
+    streams.forEach(stream => {
+      (Array.isArray(stream.categoryTotals)?stream.categoryTotals:[]).forEach(item => {
+        const name=String(item.name||'').trim(),seconds=Math.max(0,Number(item.seconds)||0);
+        if(name&&seconds){const old=totals.get(name)||{seconds:0,estimated:true};old.seconds+=seconds;old.estimated=old.estimated&&Boolean(item.estimated);totals.set(name,old);}
+      });
+    });
+    const sorted=[...totals.entries()].sort((a,b)=>b[1].seconds-a[1].seconds);
+    const totalSeconds=sorted.reduce((sum,item)=>sum+item[1].seconds,0);
+    const top=sorted[0];
+    summary.innerHTML=[
+      ['HORAS REGISTRADAS',number(totalSeconds/3600)],
+      ['JUEGOS Y CATEGORÍAS',String(sorted.length)],
+      ['MÁS JUGADO',top?safe(top[0]):'—']
+    ].map(([label,value])=>'<article class="twitch-games-stat"><small>'+label+'</small><strong>'+value+'</strong></article>').join('');
+    const recent=[...streams].sort((a,b)=>new Date(b.startedAt||0)-new Date(a.startedAt||0)).slice(0,30);
+    historyBox.innerHTML='<h3>Historial de transmisiones</h3>'+(recent.length?'<div class="twitch-games-history-list">'+recent.map(stream=>{
+      const categories=(stream.categoryTotals||[]).slice().sort((a,b)=>(b.seconds||0)-(a.seconds||0));
+      const categoryText=categories.length?categories.map(x=>safe(x.name)+(x.estimated?' <em>aprox.</em>':'')+' · '+durationText(x.seconds)).join(' / '):'Categoría pendiente de identificar';
+      const date=new Date(stream.startedAt||0);
+      const dateText=Number.isNaN(date.getTime())?'Fecha no disponible':new Intl.DateTimeFormat('es-MX',{dateStyle:'medium'}).format(date);
+      const url=/^https:\/\/www\.twitch\.tv\/videos\//.test(stream.url||'')?stream.url:'';
+      return '<article class="twitch-games-history-row"><div><strong>'+safe(stream.title||'Transmisión de Twitch')+'</strong><small>'+safe(dateText)+'</small><p>'+categoryText+'</p></div>'+(url?'<a href="'+safe(url)+'" target="_blank" rel="noopener noreferrer">VOD ↗</a>':'')+'</article>';
+    }).join('')+'</div>':'<p class="twitch-calendar-empty">Todavía no hay transmisiones registradas.</p>');
+    listBox.innerHTML='<h3>Todos los juegos y categorías</h3>'+(sorted.length?'<div class="twitch-games-ranking">'+sorted.map(([name,item],i)=>'<article class="twitch-games-ranking-row"><span class="twitch-games-rank">'+(i+1)+'</span><div><strong>'+safe(name)+(item.estimated?' <em>aproximado</em>':'')+'</strong><div class="twitch-games-track"><span style="width:'+Math.max(1,item.seconds/Math.max(1,sorted[0][1].seconds)*100)+'%"></span></div></div><b>'+durationText(item.seconds)+'</b></article>').join('')+'</div>':'<p class="twitch-calendar-empty">Las estadísticas aparecerán cuando se registren categorías.</p>');
+    note.textContent='Las transmisiones anteriores al nuevo registro se estiman a partir del título de sus VOD. Desde ahora, Twitch guarda la categoría detectada durante cada directo; el tiempo puede tener un margen de unos minutos por el intervalo de sincronización.';
+  } catch(error) {
+    twitchGamesLoaded=false;
+    summary.innerHTML='<article class="twitch-games-stat"><small>ESTADÍSTICAS</small><strong>—</strong></article>';
+    historyBox.innerHTML='<h3>Historial de transmisiones</h3><p class="twitch-calendar-empty">El historial aparecerá después de la primera sincronización.</p>';
+    listBox.innerHTML='<h3>Todos los juegos y categorías</h3><p class="twitch-calendar-empty">Todavía no hay datos disponibles.</p>';
+  }
+}
 
 /* Estadísticas públicas de los cuatro canales de YouTube */
 let youtubeStatsLoaded = false;
