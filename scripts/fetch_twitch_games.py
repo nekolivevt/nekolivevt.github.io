@@ -58,7 +58,7 @@ def load_data():
             if category:
                 totals.append({"name": category, "seconds": int(vod.get("durationSeconds") or 0), "estimated": True})
             elif re.search(r"reaccion|reaction", title, re.I):
-                totals.append({"name": "Reacciones (estimado)", "seconds": int(vod.get("durationSeconds") or 0), "estimated": True})
+                totals.append({"name": "Just Chatting", "seconds": int(vod.get("durationSeconds") or 0), "estimated": True})
             data["streams"].append({
                 "id": str(vod.get("id") or ""),
                 "title": title,
