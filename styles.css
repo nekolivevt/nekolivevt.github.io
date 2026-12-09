@@ -57,10 +57,26 @@ main{min-height:calc(100vh - 150px)}
 .marshmallow-note{margin:18px auto 0!important;font-size:11px!important;color:#a99ab7!important}
 
 
-/* Widget de MyAnimeList */
-.anime-section{border-top:1px solid var(--line)}
-.anime-widget-shell{width:100%;max-width:940px;height:650px;margin:0 auto;padding:10px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#171020dd,#100b17dd);box-shadow:0 18px 55px #0005;overflow:hidden}
-.anime-widget-shell iframe{display:block;width:100%;height:100%;border:0;border-radius:12px;background:#171020}
-.anime-profile-link{text-align:center;color:#9d91aa;font-size:12px;margin-top:18px}
-.anime-profile-link a{color:#d2a9ff;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:600px){.anime-widget-shell{height:720px;padding:5px;border-radius:13px}}
+
+
+/* Widget personalizado de MyAnimeList */
+.anime-widget-shell{width:100%;max-width:940px;min-height:280px;margin:0 auto;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#171020dd,#100b17dd);box-shadow:0 18px 55px #0005;overflow:hidden}
+.anime-widget{width:100%}
+.anime-loading,.anime-error,.anime-empty{margin:0;padding:42px 16px;text-align:center;color:var(--muted);font-size:13px}
+.anime-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.anime-stat{padding:17px 14px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#21162e,#130e1b)}
+.anime-stat small{display:block;color:#a99ab7;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.anime-stat strong{display:block;margin-top:8px;color:#f0dcff;font:700 25px 'Space Grotesk',sans-serif}
+.anime-widget-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.anime-widget-heading h3{margin:0;font:600 18px 'Space Grotesk',sans-serif}
+.anime-widget-heading span{color:#a99ab7;font-size:10px}
+.anime-updates{display:grid;gap:10px}
+.anime-update{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#ffffff06}
+.anime-update img{width:48px;height:64px;flex:0 0 48px;object-fit:cover;border-radius:7px;background:#281a37}
+.anime-update-info{min-width:0;flex:1}
+.anime-update-info a{display:block;overflow:hidden;color:#ead8ff;font-size:13px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.anime-update-info small{display:block;margin-top:6px;color:#a99ab7;font-size:10px;line-height:1.5}
+.anime-update-score{flex:0 0 auto;color:#d7adff;font:600 13px 'Space Grotesk',sans-serif}
+.anime-widget-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:17px;color:#8d819a;font-size:10px}
+.anime-widget-foot a{color:#d2a9ff;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.anime-widget-shell{padding:12px;min-height:240px}.anime-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.anime-stat{padding:13px 11px}.anime-stat strong{font-size:21px}.anime-update{gap:10px;padding:9px}.anime-update img{width:42px;height:58px;flex-basis:42px}.anime-update-info a{font-size:11px}.anime-update-score{font-size:11px}}
