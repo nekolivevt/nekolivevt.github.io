@@ -95,7 +95,29 @@ def main():
     # Si una plataforma falla al consultarse, se aborta sin publicar falsamente un estado offline.
     twitch = twitch_status()
     youtube = youtube_status()
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    now_dt = datetime.now(timezone.utc)
+    previous = {}
+    if OUTPUT.exists():
+        try:
+            previous = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            previous = {}
+    same_state = previous.get("twitch") == twitch and previous.get("youtube") == youtube
+    previous_stamp = previous.get("fetchedAt")
+    try:
+        previous_dt = datetime.fromisoformat(previous_stamp.replace("Z", "+00:00"))
+    except (AttributeError, ValueError):
+        previous_dt = None
+
+    # En estado offline no hace falta publicar commits repetidos. Mientras haya
+    # directo, renovamos la marca cada 10 minutos para mantener fresco el widget.
+    any_live = twitch["isLive"] or youtube["isLive"]
+    refresh_due = previous_dt is None or (now_dt - previous_dt).total_seconds() >= 600
+    if same_state and (not any_live or not refresh_due):
+        print("El estado no cambió; se conserva el último archivo publicado.")
+        return
+
+    now = now_dt.isoformat(timespec="seconds").replace("+00:00", "Z")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps({
         "fetchedAt": now,
