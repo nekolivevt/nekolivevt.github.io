@@ -1,4 +1,106 @@
 {
-  "fetchedAt": null,
-  "entries": []
+  "source": "https://myanimelist.net/history/NekoLiveVT/anime",
+  "fetchedAt": "2026-12-09T08:42:06Z",
+  "entries": [
+    {
+      "entry": {
+        "mal_id": 57592,
+        "name": "Dr. Stone: Science Future",
+        "url": "https://myanimelist.net/anime/57592"
+      },
+      "increment": 1,
+      "episode": "6",
+      "date": "2026-12-08T22:42:06Z"
+    },
+    {
+      "entry": {
+        "mal_id": 57592,
+        "name": "Dr. Stone: Science Future",
+        "url": "https://myanimelist.net/anime/57592"
+      },
+      "increment": 1,
+      "episode": "5",
+      "date": "2026-12-07T15:16:00Z"
+    },
+    {
+      "entry": {
+        "mal_id": 57592,
+        "name": "Dr. Stone: Science Future",
+        "url": "https://myanimelist.net/anime/57592"
+      },
+      "increment": 1,
+      "episode": "4",
+      "date": "2026-12-06T13:12:00Z"
+    },
+    {
+      "entry": {
+        "mal_id": 57592,
+        "name": "Dr. Stone: Science Future",
+        "url": "https://myanimelist.net/anime/57592"
+      },
+      "increment": 1,
+      "episode": "3",
+      "date": "2026-12-05T14:09:00Z"
+    },
+    {
+      "entry": {
+        "mal_id": 57592,
+        "name": "Dr. Stone: Science Future",
+        "url": "https://myanimelist.net/anime/57592"
+      },
+      "increment": 1,
+      "episode": "2",
+      "date": "2026-12-04T16:10:00Z"
+    },
+    {
+      "entry": {
+        "mal_id": 34572,
+        "name": "Black Clover",
+        "url": "https://myanimelist.net/anime/34572"
+      },
+      "increment": 1,
+      "episode": "24",
+      "date": "2026-12-04T10:22:00Z"
+    },
+    {
+      "entry": {
+        "mal_id": 57592,
+        "name": "Dr. Stone: Science Future",
+        "url": "https://myanimelist.net/anime/57592"
+      },
+      "increment": 1,
+      "episode": "1",
+      "date": "2026-12-03T18:40:00Z"
+    },
+    {
+      "entry": {
+        "mal_id": 56009,
+        "name": "Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku",
+        "url": "https://myanimelist.net/anime/56009"
+      },
+      "increment": 1,
+      "episode": "12",
+      "date": "2026-12-01T07:35:00Z"
+    },
+    {
+      "entry": {
+        "mal_id": 56009,
+        "name": "Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku",
+        "url": "https://myanimelist.net/anime/56009"
+      },
+      "increment": 1,
+      "episode": "11",
+      "date": "2026-12-01T07:22:00Z"
+    },
+    {
+      "entry": {
+        "mal_id": 56009,
+        "name": "Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku",
+        "url": "https://myanimelist.net/anime/56009"
+      },
+      "increment": 1,
+      "episode": "10",
+      "date": "2026-12-01T07:11:00Z"
+    }
+  ]
 }
