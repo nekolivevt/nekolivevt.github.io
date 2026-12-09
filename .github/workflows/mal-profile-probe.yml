@@ -57,6 +57,10 @@ jobs:
               try:
                   with urlopen(req,timeout=30) as r: html=r.read().decode("utf-8","replace"); print("HTTP",r.status,"BYTES",len(html),"FINAL",r.url)
               except Exception as e: print("ERROR",repr(e)); continue
+              if "profile/" in url:
+                  for term in ["Anime Stats", "Last Anime Updates", "Dr. Stone: Science Future"]:
+                      ix=html.find(term)
+                      if ix>=0: print("HTML_SNIPPET",term,html[max(0,ix-1200):ix+2400].replace("\\n"," ")[:3800])
               p=P();p.feed(html); txt=" ".join(p.text)
               mt=re.search(r"<title[^>]*>(.*?)</title>",html,re.I|re.S)
               print("TITLE",mt.group(1)[:200] if mt else "?")
