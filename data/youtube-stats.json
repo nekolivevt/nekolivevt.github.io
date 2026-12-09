@@ -1,6 +1,84 @@
 {
-  "updatedAt": null,
-  "channels": [],
-  "totals": null,
-  "history": []
+  "updatedAt": "2026-12-09T10:35:11Z",
+  "channels": [
+    {
+      "id": "UCNksY1LyJ4ntepqUY5Xw-IQ",
+      "name": "Nekolive Akuma",
+      "url": "https://www.youtube.com/@nekolivevt",
+      "views": 731912,
+      "subscribers": 7090,
+      "videos": 638,
+      "hiddenSubscriberCount": false
+    },
+    {
+      "id": "UC9g-XYbnYCXE0tQV_qASubA",
+      "name": "Nekolive Black Lilith",
+      "url": "https://www.youtube.com/@nekoliveVTBlack",
+      "views": 118452,
+      "subscribers": 1350,
+      "videos": 118,
+      "hiddenSubscriberCount": false
+    },
+    {
+      "id": "UCGaDzCRN4rH_X0FVWc4FCOg",
+      "name": "Nekolive VODs y Gameplays",
+      "url": "https://www.youtube.com/@nekoliveVODs",
+      "views": 22336,
+      "subscribers": 797,
+      "videos": 158,
+      "hiddenSubscriberCount": false
+    },
+    {
+      "handle": "nekoliveasmr",
+      "name": "Nekolive ASMR",
+      "url": "https://www.youtube.com/@nekoliveasmr",
+      "id": "UCIochNvlA8fFQqcEVkecX0g",
+      "views": 10199,
+      "subscribers": 489,
+      "videos": 3,
+      "hiddenSubscriberCount": false
+    }
+  ],
+  "totals": {
+    "views": 882899,
+    "subscribers": 9726,
+    "videos": 917
+  },
+  "history": [
+    {
+      "date": "2026-12-09",
+      "capturedAt": "2026-12-09T10:35:11Z",
+      "totals": {
+        "views": 882899,
+        "subscribers": 9726,
+        "videos": 917
+      },
+      "channels": [
+        {
+          "id": "UCNksY1LyJ4ntepqUY5Xw-IQ",
+          "views": 731912,
+          "subscribers": 7090,
+          "videos": 638
+        },
+        {
+          "id": "UC9g-XYbnYCXE0tQV_qASubA",
+          "views": 118452,
+          "subscribers": 1350,
+          "videos": 118
+        },
+        {
+          "id": "UCGaDzCRN4rH_X0FVWc4FCOg",
+          "views": 22336,
+          "subscribers": 797,
+          "videos": 158
+        },
+        {
+          "id": "UCIochNvlA8fFQqcEVkecX0g",
+          "views": 10199,
+          "subscribers": 489,
+          "videos": 3
+        }
+      ]
+    }
+  ]
 }
