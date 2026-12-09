@@ -204,11 +204,12 @@ function loadTwitchCalendar(force = false) {
     const averageText=String(Math.floor(average/60)).padStart(2,'0')+':'+String(average%60).padStart(2,'0');
     const hours=Array(24).fill(0),weekdays=Array(7).fill(0);
     starts.forEach(d=>{hours[d.getHours()]++;weekdays[d.getDay()]++;});
-    const peakHour=hours.indexOf(Math.max(...hours));
+    const peakHours=hours.map((n,i)=>n===Math.max(...hours)?i:-1).filter(i=>i>=0);
     const dayNames=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-    const peakDay=weekdays.indexOf(Math.max(...weekdays));
-    const hourText=String(peakHour).padStart(2,'0')+':00–'+String(peakHour).padStart(2,'0')+':59';
-    panel.innerHTML='<div class="twitch-start-pattern-heading"><h3>¿A qué hora suelo iniciar stream?</h3><p>Estadísticas basadas en los registros disponibles.</p></div><div class="twitch-start-pattern-grid"><article class="twitch-start-pattern-stat"><small>HORA PROMEDIO DE INICIO</small><strong>'+averageText+'</strong></article><article class="twitch-start-pattern-stat"><small>FRANJA MÁS FRECUENTE</small><strong>'+hourText+'</strong></article><article class="twitch-start-pattern-stat"><small>DÍA MÁS FRECUENTE</small><strong>'+dayNames[peakDay].charAt(0).toUpperCase()+dayNames[peakDay].slice(1)+'</strong></article></div><p class="twitch-start-pattern-note">Calculado con '+starts.length+' transmisiones registradas. Los horarios se muestran según la hora local de quien visita la página; la tendencia mejorará conforme se acumulen más streams.</p>';
+    const peakDays=weekdays.map((n,i)=>n===Math.max(...weekdays)?i:-1).filter(i=>i>=0);
+    const hourText=peakHours.map(h=>String(h).padStart(2,'0')+':00–'+String(h).padStart(2,'0')+':59').join(' / ');
+    const dayText=peakDays.map(d=>dayNames[d].charAt(0).toUpperCase()+dayNames[d].slice(1)).join(', ');
+    panel.innerHTML='<div class="twitch-start-pattern-heading"><h3>¿A qué hora suelo iniciar stream?</h3><p>Estadísticas basadas en los registros disponibles.</p></div><div class="twitch-start-pattern-grid"><article class="twitch-start-pattern-stat"><small>HORA PROMEDIO DE INICIO</small><strong>'+averageText+'</strong></article><article class="twitch-start-pattern-stat"><small>FRANJA MÁS FRECUENTE</small><strong>'+hourText+'</strong></article><article class="twitch-start-pattern-stat"><small>DÍA MÁS FRECUENTE</small><strong>'+dayText+'</strong></article></div><p class="twitch-start-pattern-note">Calculado con '+starts.length+' transmisiones registradas. Los horarios se muestran según la hora local de quien visita la página; la tendencia mejorará conforme se acumulen más streams.</p>';
   }
   function renderMonth(){
     title.textContent=monthName(twitchCalendarMonth);
