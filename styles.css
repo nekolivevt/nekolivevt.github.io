@@ -430,3 +430,5 @@ main {
 .milestone-current .milestone-card h3{color:#f4d8ff}
 .milestones-thanks{margin:32px auto 0;text-align:center;color:#d6b5f5;font:600 15px 'Space Grotesk',sans-serif}
 @media(max-width:600px){.milestones-intro{align-items:flex-start;padding:16px;margin-bottom:30px}.milestones-timeline{padding-left:32px}.milestones-timeline:before{left:13px}.milestone-marker{left:-32px;width:30px;height:30px;font-size:8px}.milestone-featured .milestone-marker,.milestone-current .milestone-marker{left:-35px;width:36px;height:36px;font-size:9px}.milestone-card{padding:16px}.milestone-card h3{font-size:16px}.milestone-category{margin:7px 0 0}.milestone-card time{display:block}}
+
+@media(max-width:760px){.topbar nav{justify-content:flex-start;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-bottom:3px}.topbar nav::-webkit-scrollbar{display:none}.topbar nav a{flex:0 0 auto}}
