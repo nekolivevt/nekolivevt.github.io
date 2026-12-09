@@ -329,3 +329,30 @@ main{min-height:calc(100vh - 150px)}
 .share-page-button{font:inherit;cursor:pointer}
 .share-page-button:focus-visible{outline:2px solid #e2bdff;outline-offset:3px}
 .share-page-button.is-copied{border-color:#8ed6b0;color:#a9f0c6}
+
+
+/* Historial de juegos de Twitch */
+.twitch-games-shell{max-width:1100px;margin:0 auto;padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1b1326dd,#100b17dd);box-shadow:0 12px 35px #0003}
+.twitch-games-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.twitch-games-stat{min-width:0;padding:16px;border:1px solid #b783db30;border-radius:12px;background:#ffffff06}
+.twitch-games-stat small{display:block;color:#a99ab7;font-size:9px;font-weight:700;letter-spacing:.08em}
+.twitch-games-stat strong{display:block;margin-top:8px;color:#ead8ff;font:700 21px 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
+.twitch-games-history,.twitch-games-list{margin-top:15px;padding:18px;border:1px solid #b783db2b;border-radius:13px;background:#100b18aa}
+.twitch-games-history h3,.twitch-games-list h3{margin:0 0 13px;color:#ead8ff;font:600 16px 'Space Grotesk',sans-serif}
+.twitch-games-history-list,.twitch-games-ranking{display:grid;gap:9px}
+.twitch-games-history-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px;border:1px solid #ffffff12;border-radius:10px;background:#ffffff05}
+.twitch-games-history-row>div{min-width:0}
+.twitch-games-history-row strong{display:block;color:#ead8ff;font-size:12px;line-height:1.5}
+.twitch-games-history-row small{display:block;margin-top:3px;color:#a99ab7;font-size:9px}
+.twitch-games-history-row p{margin:7px 0 0;color:#cdb5e1;font-size:10px;line-height:1.6}
+.twitch-games-history-row a{flex:0 0 auto;color:#d2a9ff;font-size:10px}
+.twitch-games-history-row em,.twitch-games-ranking-row em{color:#b99bcf;font-size:9px;font-style:normal}
+.twitch-games-ranking-row{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:center;gap:10px}
+.twitch-games-rank{color:#b99bcf;font:600 12px 'Space Grotesk',sans-serif;text-align:center}
+.twitch-games-ranking-row>div{min-width:0}
+.twitch-games-ranking-row strong{color:#ead8ff;font-size:11px}
+.twitch-games-ranking-row>b{color:#d7adff;font:600 11px 'Space Grotesk',sans-serif;white-space:nowrap}
+.twitch-games-track{height:6px;margin-top:7px;overflow:hidden;border-radius:99px;background:#ffffff12}
+.twitch-games-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8750bc,#d49aff)}
+.twitch-games-note{margin:13px 2px 0;color:#91839e;text-align:center;font-size:10px;line-height:1.7}
+@media(max-width:600px){.twitch-games-shell{padding:12px}.twitch-games-summary{gap:7px}.twitch-games-stat{padding:12px 9px}.twitch-games-stat small{font-size:8px}.twitch-games-stat strong{font-size:16px}.twitch-games-history,.twitch-games-list{padding:12px}.twitch-games-ranking-row{grid-template-columns:20px minmax(0,1fr) auto}.twitch-games-history-row{padding:10px}}
