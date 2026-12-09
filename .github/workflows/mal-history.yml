@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "23 */12 * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/fetch_mal_history.py"
+      - ".github/workflows/mal-history.yml"
 
 permissions:
   contents: write
