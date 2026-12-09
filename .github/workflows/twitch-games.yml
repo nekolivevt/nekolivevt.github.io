@@ -1,0 +1,44 @@
+name: Track Twitch games and categories
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fetch_twitch_games.py"
+      - ".github/workflows/twitch-games.yml"
+permissions:
+  contents: write
+concurrency:
+  group: twitch-games-tracker
+  cancel-in-progress: false
+jobs:
+  track-games:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Record current Twitch category
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+        run: python scripts/fetch_twitch_games.py
+      - name: Save game history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/twitch-games.json
+          if git diff --cached --quiet; then
+            echo "No hay cambios en el historial de juegos."
+          else
+            git commit -m "Update Twitch games history"
+            git pull --rebase origin main
+            git push
+          fi
