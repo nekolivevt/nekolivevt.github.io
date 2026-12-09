@@ -46,7 +46,7 @@ def main():
             if not seconds or not video.get("created_at"): continue
             created=datetime.fromisoformat(video["created_at"].replace("Z","+00:00"))
             ended=created+timedelta(seconds=seconds)
-            found.append({"id":str(video["id"]),"title":video.get("title") or "Transmisión de Twitch","url":video.get("url") or f"https://www.twitch.tv/videos/{video['id']}","createdAt":created.astimezone(timezone.utc).isoformat().replace("+00:00","Z"),"endedAt":ended.astimezone(timezone.utc).isoformat().replace("+00:00","Z"),"durationSeconds":seconds,"gameName":video.get("game_name") or ""})
+            found.append({"id":str(video["id"]),"title":video.get("title") or "Transmisión de Twitch","url":video.get("url") or f"https://www.twitch.tv/videos/{video['id']}","createdAt":created.astimezone(timezone.utc).isoformat().replace("+00:00","Z"),"endedAt":ended.astimezone(timezone.utc).isoformat().replace("+00:00","Z"),"durationSeconds":seconds,"gameName":video.get("game_name") or "","viewCount":int(video.get("view_count") or 0)})
         cursor=payload.get("pagination",{}).get("cursor")
         if not cursor: break
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
