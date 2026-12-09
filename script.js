@@ -191,6 +191,25 @@ function loadTwitchCalendar(force = false) {
       return '<article class="twitch-stream-card"><div class="twitch-stream-card-top"><div><h4>'+safe(item.title||'Transmisión de Twitch')+'</h4>'+(item.gameName?'<small>'+safe(item.gameName)+'</small>':'')+'</div><strong>'+durationText(item.durationSeconds)+'</strong></div><div class="twitch-stream-times"><span>Inicio <b>'+timeText(item.createdAt)+'</b></span><span>Final <b>'+timeText(item.endedAt)+'</b></span></div>'+(link?'<a href="'+safe(link)+'" target="_blank" rel="noopener noreferrer">Ver VOD ↗</a>':'<span class="twitch-stream-no-vod">VOD no disponible</span>')+'</article>';
     }).join('')+'</div>':'<p class="twitch-calendar-empty">No hay transmisiones registradas para este día.</p>');
   }
+  function renderStartPattern(){
+    const panel=document.getElementById('twitch-start-pattern');
+    if(!panel)return;
+    const starts=twitchCalendarEntries.map(x=>new Date(x.createdAt)).filter(d=>!Number.isNaN(d.getTime()));
+    if(!starts.length){
+      panel.innerHTML='<div class="twitch-start-pattern-heading"><h3>¿A qué hora suelo iniciar stream?</h3></div><p class="twitch-calendar-empty">Aún no hay suficientes registros para calcular una tendencia.</p>';
+      return;
+    }
+    const totalMinutes=starts.reduce((sum,d)=>sum+d.getHours()*60+d.getMinutes(),0);
+    const average=Math.round(totalMinutes/starts.length);
+    const averageText=String(Math.floor(average/60)).padStart(2,'0')+':'+String(average%60).padStart(2,'0');
+    const hours=Array(24).fill(0),weekdays=Array(7).fill(0);
+    starts.forEach(d=>{hours[d.getHours()]++;weekdays[d.getDay()]++;});
+    const peakHour=hours.indexOf(Math.max(...hours));
+    const dayNames=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    const peakDay=weekdays.indexOf(Math.max(...weekdays));
+    const hourText=String(peakHour).padStart(2,'0')+':00–'+String(peakHour).padStart(2,'0')+':59';
+    panel.innerHTML='<div class="twitch-start-pattern-heading"><h3>¿A qué hora suelo iniciar stream?</h3><p>Estadísticas basadas en los registros disponibles.</p></div><div class="twitch-start-pattern-grid"><article class="twitch-start-pattern-stat"><small>HORA PROMEDIO DE INICIO</small><strong>'+averageText+'</strong></article><article class="twitch-start-pattern-stat"><small>FRANJA MÁS FRECUENTE</small><strong>'+hourText+'</strong></article><article class="twitch-start-pattern-stat"><small>DÍA MÁS FRECUENTE</small><strong>'+dayNames[peakDay].charAt(0).toUpperCase()+dayNames[peakDay].slice(1)+'</strong></article></div><p class="twitch-start-pattern-note">Calculado con '+starts.length+' transmisiones registradas. Los horarios se muestran según la hora local de quien visita la página; la tendencia mejorará conforme se acumulen más streams.</p>';
+  }
   function renderMonth(){
     title.textContent=monthName(twitchCalendarMonth);
     const y=twitchCalendarMonth.getFullYear(),m=twitchCalendarMonth.getMonth(),offset=(new Date(y,m,1).getDay()+6)%7,count=new Date(y,m+1,0).getDate(),grouped=new Map();
@@ -205,10 +224,11 @@ function loadTwitchCalendar(force = false) {
     twitchCalendarEntries=Array.isArray(payload.streams)?payload.streams:[];
     const stamp=payload.fetchedAt?new Date(payload.fetchedAt):null;
     updated.textContent=stamp&&!Number.isNaN(stamp.getTime())?'Última sincronización: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp):'Los registros se sincronizan automáticamente desde Twitch.';
-    renderMonth();const today=dateKey(new Date());renderDetails(twitchCalendarEntries.some(x=>dateKey(x.createdAt)===today)?today:'');
+    renderMonth();renderStartPattern();const today=dateKey(new Date());renderDetails(twitchCalendarEntries.some(x=>dateKey(x.createdAt)===today)?today:'');
   }).catch(()=>{
     twitchCalendarLoaded=false;title.textContent='Calendario no disponible';days.innerHTML='';
     details.innerHTML='<div class="twitch-calendar-details-heading"><h3>Registros del día</h3></div><p class="twitch-calendar-empty">Todavía no se han podido cargar los registros. La sincronización automática debe ejecutarse primero.</p>';
     summary.innerHTML='<article class="twitch-calendar-stat"><small>HORAS ESTE MES</small><strong>—</strong></article><article class="twitch-calendar-stat"><small>STREAMS ESTE MES</small><strong>—</strong></article><article class="twitch-calendar-stat"><small>HORAS ESTE AÑO</small><strong>—</strong></article>';
+    const pattern=document.getElementById('twitch-start-pattern');if(pattern)pattern.innerHTML='<p class="twitch-calendar-empty">No se pudo calcular la tendencia por ahora.</p>';
   });
 }
