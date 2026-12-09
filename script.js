@@ -23,6 +23,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (id === 'galeria') loadSociableKitFeed();
     if (id === 'anime') loadAnimeWidget();
     if (id === 'calendario') loadTwitchCalendar();
+    if (id === 'canales') loadYouTubeStats();
   }
 
   document.addEventListener('click', event => {
@@ -248,4 +249,58 @@ function loadTwitchCalendar(force = false) {
     summary.innerHTML='<article class="twitch-calendar-stat"><small>HORAS ESTE MES</small><strong>—</strong></article><article class="twitch-calendar-stat"><small>STREAMS ESTE MES</small><strong>—</strong></article><article class="twitch-calendar-stat"><small>HORAS ESTE AÑO</small><strong>—</strong></article>';
     const pattern=document.getElementById('twitch-start-pattern');if(pattern)pattern.innerHTML='<p class="twitch-calendar-empty">No se pudo calcular la tendencia por ahora.</p>';
   });
+}
+
+
+/* Estadísticas públicas de los cuatro canales de YouTube */
+let youtubeStatsLoaded = false;
+async function loadYouTubeStats() {
+  const root = document.getElementById('youtube-stats');
+  if (!root || youtubeStatsLoaded) return;
+  youtubeStatsLoaded = true;
+  const number = value => value == null ? '—' : new Intl.NumberFormat('es-MX').format(value);
+  const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const summary = document.getElementById('youtube-stats-summary');
+  const channelsBox = document.getElementById('youtube-stats-channels');
+  const historyBox = document.getElementById('youtube-history');
+  const updated = document.getElementById('youtube-stats-updated');
+  try {
+    const response = await fetch('data/youtube-stats.json?cache=' + Date.now(), {cache:'no-store'});
+    if (!response.ok) throw new Error('No se encontró el archivo de estadísticas.');
+    const data = await response.json();
+    if (!data.totals || !Array.isArray(data.channels) || !data.channels.length) throw new Error('Aún no hay datos guardados.');
+    const history = Array.isArray(data.history) ? data.history : [];
+    const latest = history.length ? history[history.length - 1] : null;
+    const previous = history.length > 1 ? history[history.length - 2] : null;
+    const delta = key => latest && previous ? Number(latest.totals?.[key] || 0) - Number(previous.totals?.[key] || 0) : null;
+    const gain = value => value == null ? '—' : (value > 0 ? '+' : '') + number(value);
+    summary.innerHTML = [
+      ['VISTAS TOTALES',number(data.totals.views)],
+      ['SUSCRIPTORES TOTALES',number(data.totals.subscribers)],
+      ['VIDEOS PÚBLICOS',number(data.totals.videos)],
+      ['VISTAS GANADAS HOY',gain(delta('views'))],
+      ['SUBS GANADOS HOY',gain(delta('subscribers'))]
+    ].map(([label,value])=>'<article class="youtube-stat"><small>'+label+'</small><strong>'+value+'</strong></article>').join('');
+    channelsBox.innerHTML = data.channels.map(channel => {
+      const old = previous?.channels?.find(x=>x.id===channel.id);
+      const viewsDelta = old ? Number(channel.views||0)-Number(old.views||0) : null;
+      const subsDelta = old && channel.subscribers!=null && old.subscribers!=null ? Number(channel.subscribers)-Number(old.subscribers) : null;
+      return '<article class="youtube-channel-stat"><div class="youtube-channel-stat-top"><h4>'+safe(channel.name)+'</h4><a href="'+safe(channel.url)+'" target="_blank" rel="noopener noreferrer">Ver canal ↗</a></div><div class="youtube-channel-stat-values"><div><small>VISTAS</small><strong>'+number(channel.views)+'</strong><em>Hoy: '+gain(viewsDelta)+'</em></div><div><small>SUSCRIPTORES</small><strong>'+number(channel.subscribers)+'</strong><em>Hoy: '+gain(subsDelta)+'</em></div><div><small>VIDEOS</small><strong>'+number(channel.videos)+'</strong></div></div></article>';
+    }).join('');
+    const rows = history.slice(-30).reverse();
+    if (rows.length) {
+      const max = Math.max(1,...rows.map(x=>Number(x.totals?.views||0)));
+      historyBox.innerHTML = '<div class="youtube-history-heading"><h4>Historial de crecimiento</h4><p>Últimos '+rows.length+' días guardados · vistas totales acumuladas.</p></div><div class="youtube-history-list">'+rows.map((item,i)=>'<div class="youtube-history-row"><time>'+safe(item.date)+'</time><div class="youtube-history-track"><span style="width:'+Math.max(1,Number(item.totals?.views||0)/max*100)+'%"></span></div><strong>'+number(item.totals?.views)+'</strong><small>'+(i<rows.length-1?'':'Último registro')+'</small></div>').join('')+'</div>';
+    } else {
+      historyBox.innerHTML = '<div class="youtube-history-heading"><h4>Historial de crecimiento</h4><p>El historial comenzará con la primera captura diaria.</p></div>';
+    }
+    const stamp = data.updatedAt ? new Date(data.updatedAt) : null;
+    updated.textContent = stamp && !Number.isNaN(stamp.getTime()) ? 'Actualizado: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp) : 'Sincronización diaria';
+  } catch (error) {
+    youtubeStatsLoaded = false;
+    summary.innerHTML = '<article class="youtube-stat"><small>ESTADÍSTICAS</small><strong>—</strong></article>';
+    channelsBox.innerHTML = '<p class="youtube-stats-empty">Todavía no hay estadísticas. La primera captura aparecerá cuando se configure la clave de YouTube y se ejecute la sincronización.</p>';
+    historyBox.innerHTML = '<div class="youtube-history-heading"><h4>Historial de crecimiento</h4><p>Los registros diarios aparecerán aquí.</p></div>';
+    updated.textContent = 'Pendiente de configuración';
+  }
 }
