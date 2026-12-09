@@ -22,6 +22,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (activePanel) activePanel.scrollTop = 0;
     if (id === 'galeria') loadSociableKitFeed();
     if (id === 'anime') loadAnimeWidget();
+    if (id === 'calendario') loadTwitchCalendar();
   }
 
   document.addEventListener('click', event => {
@@ -154,4 +155,60 @@ async function loadAnimeWidget() {
     animeWidgetLoaded = false;
     container.innerHTML = '<p class="anime-error">No se pudo cargar la actividad en este momento. Puedes consultar mi perfil directamente en <a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">MyAnimeList ↗</a>.</p>';
   }
+}
+
+
+let twitchCalendarLoaded = false;
+let twitchCalendarEntries = [];
+let twitchCalendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let twitchCalendarSelectedDate = '';
+
+function loadTwitchCalendar(force = false) {
+  const root = document.getElementById('calendario');
+  if (!root || (twitchCalendarLoaded && !force)) return;
+  twitchCalendarLoaded = true;
+  const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  const number = value => new Intl.NumberFormat('es-MX', {maximumFractionDigits:1}).format(value);
+  const durationText = seconds => { const n=Math.max(0,Math.floor(Number(seconds)||0)),h=Math.floor(n/3600),m=Math.floor((n%3600)/60); return h?h+' h '+m+' min':m+' min'; };
+  const dateKey = value => { const d=new Date(value); return Number.isNaN(d.getTime())?'':[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'); };
+  const timeText = value => { const d=new Date(value); return Number.isNaN(d.getTime())?'—':new Intl.DateTimeFormat('es-MX',{hour:'2-digit',minute:'2-digit'}).format(d); };
+  const monthName = value => new Intl.DateTimeFormat('es-MX',{month:'long',year:'numeric'}).format(value);
+  const summary=document.getElementById('twitch-calendar-summary'), title=document.getElementById('twitch-calendar-month'), days=document.getElementById('twitch-calendar-days'), details=document.getElementById('twitch-calendar-details'), updated=document.getElementById('twitch-calendar-updated');
+
+  function renderSummary(){
+    const y=twitchCalendarMonth.getFullYear(),m=twitchCalendarMonth.getMonth();
+    const monthly=twitchCalendarEntries.filter(x=>{const d=new Date(x.createdAt);return d.getFullYear()===y&&d.getMonth()===m;});
+    const yearly=twitchCalendarEntries.filter(x=>new Date(x.createdAt).getFullYear()===y);
+    const sum=a=>a.reduce((n,x)=>n+(Number(x.durationSeconds)||0),0);
+    summary.innerHTML='<article class="twitch-calendar-stat"><small>HORAS ESTE MES</small><strong>'+number(sum(monthly)/3600)+'</strong></article><article class="twitch-calendar-stat"><small>STREAMS ESTE MES</small><strong>'+monthly.length+'</strong></article><article class="twitch-calendar-stat"><small>HORAS ESTE AÑO</small><strong>'+number(sum(yearly)/3600)+'</strong></article>';
+  }
+  function renderDetails(key){
+    twitchCalendarSelectedDate=key;
+    const items=twitchCalendarEntries.filter(x=>dateKey(x.createdAt)===key).sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
+    const heading=key?new Intl.DateTimeFormat('es-MX',{dateStyle:'full'}).format(new Date(key+'T12:00:00')):'Registros del día';
+    details.innerHTML='<div class="twitch-calendar-details-heading"><h3>'+safe(heading)+'</h3><span>'+items.length+(items.length===1?' transmisión':' transmisiones')+'</span></div>'+(items.length?'<div class="twitch-stream-list">'+items.map(item=>{
+      const link=/^https:\/\/www\.twitch\.tv\/videos\//.test(item.url||'')?item.url:'';
+      return '<article class="twitch-stream-card"><div class="twitch-stream-card-top"><div><h4>'+safe(item.title||'Transmisión de Twitch')+'</h4>'+(item.gameName?'<small>'+safe(item.gameName)+'</small>':'')+'</div><strong>'+durationText(item.durationSeconds)+'</strong></div><div class="twitch-stream-times"><span>Inicio <b>'+timeText(item.createdAt)+'</b></span><span>Final <b>'+timeText(item.endedAt)+'</b></span></div>'+(link?'<a href="'+safe(link)+'" target="_blank" rel="noopener noreferrer">Ver VOD ↗</a>':'<span class="twitch-stream-no-vod">VOD no disponible</span>')+'</article>';
+    }).join('')+'</div>':'<p class="twitch-calendar-empty">No hay transmisiones registradas para este día.</p>');
+  }
+  function renderMonth(){
+    title.textContent=monthName(twitchCalendarMonth);
+    const y=twitchCalendarMonth.getFullYear(),m=twitchCalendarMonth.getMonth(),offset=(new Date(y,m,1).getDay()+6)%7,count=new Date(y,m+1,0).getDate(),grouped=new Map();
+    twitchCalendarEntries.forEach(x=>{const k=dateKey(x.createdAt);if(k)grouped.set(k,(grouped.get(k)||0)+1);});
+    let out='';for(let i=0;i<offset;i++)out+='<span class="twitch-calendar-blank" aria-hidden="true"></span>';
+    for(let day=1;day<=count;day++){const k=[y,String(m+1).padStart(2,'0'),String(day).padStart(2,'0')].join('-'),n=grouped.get(k)||0;out+='<button type="button" class="twitch-calendar-day'+(n?' has-stream':'')+(twitchCalendarSelectedDate===k?' is-selected':'')+'" data-date="'+k+'" aria-label="'+day+(n?', '+n+' transmisiones':'')+'">'+day+(n?'<i>'+n+'</i>':'')+'</button>';}
+    days.innerHTML=out;days.querySelectorAll('button[data-date]').forEach(b=>b.addEventListener('click',()=>{renderDetails(b.dataset.date);renderMonth();}));renderSummary();
+  }
+  document.getElementById('twitch-calendar-prev').onclick=()=>{twitchCalendarMonth=new Date(twitchCalendarMonth.getFullYear(),twitchCalendarMonth.getMonth()-1,1);renderMonth();if(twitchCalendarSelectedDate)renderDetails(twitchCalendarSelectedDate);};
+  document.getElementById('twitch-calendar-next').onclick=()=>{twitchCalendarMonth=new Date(twitchCalendarMonth.getFullYear(),twitchCalendarMonth.getMonth()+1,1);renderMonth();if(twitchCalendarSelectedDate)renderDetails(twitchCalendarSelectedDate);};
+  fetch('data/twitch-streams.json?cache='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('No se encontró el JSON');return r.json();}).then(payload=>{
+    twitchCalendarEntries=Array.isArray(payload.streams)?payload.streams:[];
+    const stamp=payload.fetchedAt?new Date(payload.fetchedAt):null;
+    updated.textContent=stamp&&!Number.isNaN(stamp.getTime())?'Última sincronización: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp):'Los registros se sincronizan automáticamente desde Twitch.';
+    renderMonth();const today=dateKey(new Date());renderDetails(twitchCalendarEntries.some(x=>dateKey(x.createdAt)===today)?today:'');
+  }).catch(()=>{
+    twitchCalendarLoaded=false;title.textContent='Calendario no disponible';days.innerHTML='';
+    details.innerHTML='<div class="twitch-calendar-details-heading"><h3>Registros del día</h3></div><p class="twitch-calendar-empty">Todavía no se han podido cargar los registros. La sincronización automática debe ejecutarse primero.</p>';
+    summary.innerHTML='<article class="twitch-calendar-stat"><small>HORAS ESTE MES</small><strong>—</strong></article><article class="twitch-calendar-stat"><small>STREAMS ESTE MES</small><strong>—</strong></article><article class="twitch-calendar-stat"><small>HORAS ESTE AÑO</small><strong>—</strong></article>';
+  });
 }
