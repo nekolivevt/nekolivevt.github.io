@@ -192,3 +192,18 @@ main{min-height:calc(100vh - 150px)}
     padding: 8px 10px !important;
   }
 }
+
+/* Tarjeta de invitación a Discord en Comunidad */
+.community-discord-card{margin-bottom:18px;padding:48px 24px}
+.discord-widget-preview{width:100%;max-width:520px;margin:26px auto 8px;padding:18px 20px;border:1px solid #5865f255;border-radius:14px;background:linear-gradient(135deg,#25213d,#171326);text-align:left;box-shadow:0 12px 35px #0004}
+.discord-widget-top{display:flex;align-items:center;gap:13px}
+.discord-widget-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:13px;background:#5865f2;color:#fff;font-size:25px}
+.discord-widget-top strong{display:block;color:#fff;font:700 15px 'Space Grotesk',sans-serif}
+.discord-widget-top small{display:block;margin-top:4px;color:#b9b8ce;font-size:11px}
+.discord-online-dot{width:9px;height:9px;margin-left:auto;border-radius:50%;background:#43b581;box-shadow:0 0 12px #43b58188}
+.discord-widget-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:13px;border-top:1px solid #ffffff18;color:#c5bfd7;font-size:11px}
+.discord-widget-label{color:#a9a7ff;font-size:9px;font-weight:700;letter-spacing:.16em}
+.button-discord{margin-top:14px;background:#5865f2;box-shadow:0 10px 30px #5865f233}
+.button-discord:hover{box-shadow:0 14px 35px #5865f255}
+.discord-note{margin:16px auto 0!important;color:#a99ab7!important;font-size:11px!important}
+@media(max-width:600px){.community-discord-card{padding:38px 14px}.discord-widget-preview{padding:15px}.discord-widget-bottom{align-items:flex-start;flex-direction:column}}
