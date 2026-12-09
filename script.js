@@ -20,6 +20,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (updateHash && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
     const activePanel = document.getElementById(id);
     if (activePanel) activePanel.scrollTop = 0;
+    window.scrollTo(0, 0);
     if (id === 'galeria') loadSociableKitFeed();
     if (id === 'anime') loadAnimeWidget();
     if (id === 'calendario') loadTwitchCalendar();
@@ -441,3 +442,9 @@ async function loadYouTubeStats() {
 
   button.addEventListener('click', copyPageLink);
 })();
+
+
+/* El botón flotante devuelve el documento completo al inicio */
+document.querySelector('.back-to-top')?.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
