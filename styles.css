@@ -80,3 +80,54 @@ main{min-height:calc(100vh - 150px)}
 .anime-widget-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:17px;color:#8d819a;font-size:10px}
 .anime-widget-foot a{color:#d2a9ff;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.anime-widget-shell{padding:12px;min-height:240px}.anime-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.anime-stat{padding:13px 11px}.anime-stat strong{font-size:21px}.anime-update{gap:10px;padding:9px}.anime-update img{width:42px;height:58px;flex-basis:42px}.anime-update-info a{font-size:11px}.anime-update-score{font-size:11px}}
+
+
+/* Secciones Acerca de y Apoyo */
+.about-section,.support-section{border-top:1px solid var(--line)}
+.about-intro,.about-panel{max-width:940px;margin:0 auto 16px;padding:25px 28px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#1b1326dd,#100b17dd);box-shadow:0 12px 35px #0003}
+.about-intro p,.about-panel>p{color:var(--muted);font-size:13px;line-height:1.85;margin:0 0 13px}
+.about-intro p:last-child,.about-panel>p:last-child{margin-bottom:0}
+.about-kicker{color:#e5caff!important;font:600 20px 'Space Grotesk',sans-serif!important;margin-bottom:10px!important}
+.about-panel-heading{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.about-panel-heading>span{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:12px;background:#9b5bd526;font-size:20px}
+.about-panel-heading h3{margin:0;font:600 19px 'Space Grotesk',sans-serif}
+.about-panel-heading p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.faq-item{padding:16px;border:1px solid #d2b1ff16;border-radius:12px;background:#ffffff05}
+.faq-item h4{margin:0 0 8px;color:#e7d2ff;font:600 13px 'Space Grotesk',sans-serif}
+.faq-item p{margin:0;color:var(--muted);font-size:12px;line-height:1.75}
+.about-list{margin:0;padding-left:20px;color:var(--muted);font-size:12px;line-height:1.9}
+.about-list li+li{margin-top:5px}
+.about-panel strong{color:#e4caff}
+.setup-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.setup-grid>div{padding:14px;border:1px solid #d2b1ff16;border-radius:11px;background:#ffffff05}
+.setup-grid small{display:block;color:#a99ab7;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.setup-grid strong{display:block;margin-top:7px;color:#ead8ff;font-size:12px;line-height:1.45}
+.support-feature-grid{max-width:940px;margin:0 auto 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.support-feature{position:relative;display:block;min-height:235px;padding:27px;border:1px solid #b17bdf55;border-radius:17px;background:radial-gradient(ellipse at 85% 0%,#9b5bd52b,transparent 60%),linear-gradient(145deg,#21152f,#110c19);transition:.2s transform,.2s border-color}
+.support-feature:hover{transform:translateY(-4px);border-color:#d39affaa}
+.support-feature-icon{display:inline-grid;width:45px;height:45px;place-items:center;border-radius:13px;background:#a76be12a;color:#e5caff;font-size:23px}
+.support-tag{display:block;margin-top:18px;color:#b99ad6;font-size:9px;font-weight:700;letter-spacing:.16em}
+.support-feature h3{margin:8px 0;font:700 25px 'Space Grotesk',sans-serif}
+.support-feature p{max-width:340px;margin:0;color:var(--muted);font-size:12px;line-height:1.75}
+.support-feature .text-link{margin-top:17px}
+.support-other{margin-top:18px}
+.support-method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.support-method{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid #d2b1ff16;border-radius:12px;background:#ffffff05;transition:.2s border-color,.2s background}
+.support-method[href]:hover{border-color:#b783db88;background:#ffffff0a}
+.support-method>span{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:10px;background:#9b5bd526;color:#e4caff;font-size:17px}
+.support-method>div{min-width:0;flex:1}
+.support-method strong{display:block;color:#ead8ff;font:600 12px 'Space Grotesk',sans-serif}
+.support-method small{display:block;margin-top:4px;color:var(--muted);font-size:10px;line-height:1.5}
+.support-method>b{color:#c69aff;font-size:17px}
+.support-method-static{cursor:default}
+.support-thanks{margin:24px auto 0;text-align:center;color:#cbb5dc;font-size:13px;line-height:1.7}
+@media(max-width:760px){
+  .topbar nav{justify-content:flex-start;gap:5px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;padding-bottom:4px}
+  .topbar nav a{flex:0 0 auto;padding:8px 10px}
+  .faq-grid{grid-template-columns:1fr}
+  .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .support-feature-grid{grid-template-columns:1fr}
+  .support-method-grid{grid-template-columns:1fr}
+  .about-intro,.about-panel{padding:20px 17px}
+}
