@@ -9,6 +9,7 @@ on:
       - main
     paths:
       - "scripts/fetch_mal_history.py"
+      - "scripts/fetch_mal_profile.py"
       - ".github/workflows/mal-history.yml"
 
 permissions:
@@ -32,17 +33,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Scrape public MyAnimeList history directly
+      - name: Scrape public MyAnimeList profile directly
+        run: python scripts/fetch_mal_profile.py
+
+      - name: Scrape public MyAnimeList episode history directly
         run: python scripts/fetch_mal_history.py
 
-      - name: Commit updated history
+      - name: Commit updated MyAnimeList data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/mal-history.json
+          git add data/mal-history.json data/mal-profile.json
           if git diff --cached --quiet; then
             echo "El historial no ha cambiado."
           else
-            git commit -m "Update MyAnimeList episode history"
+            git commit -m "Update direct MyAnimeList profile and episode data"
             git push
           fi
