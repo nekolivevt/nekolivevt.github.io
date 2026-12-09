@@ -133,7 +133,7 @@ def scrape_history():
     results = []
     for row in parser.rows:
         anime_link = next(
-            (link for link in row["links"] if re.search(r"^/anime/\d+", urlparse(link["href"]).path)),
+            (link for link in row["links"] if re.search(r"^/anime/\d+", urlparse(link["href"]).path) or re.search(r"(?:^|/)anime\.php\?id=\d+", link["href"])),
             None,
         )
         if not anime_link:
@@ -158,11 +158,12 @@ def scrape_history():
         if not watched_at:
             continue
 
-        href = urljoin("https://myanimelist.net", anime_link["href"])
-        anime_id_match = re.search(r"/anime/(\d+)", href)
+        anime_id_match = re.search(r"(?:/anime/|anime\.php\?id=)(\d+)", anime_link["href"])
+        anime_id = int(anime_id_match.group(1)) if anime_id_match else None
+        href = f"https://myanimelist.net/anime/{anime_id}" if anime_id else urljoin("https://myanimelist.net", anime_link["href"])
         results.append({
             "entry": {
-                "mal_id": int(anime_id_match.group(1)) if anime_id_match else None,
+                "mal_id": anime_id,
                 "name": title,
                 "url": href,
             },
