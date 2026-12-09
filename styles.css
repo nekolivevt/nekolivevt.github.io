@@ -305,3 +305,21 @@ main{min-height:calc(100vh - 150px)}
 .hero-art .floating-tag {
   z-index: 3;
 }
+
+
+/* Aviso de transmisión en vivo dentro del inicio */
+.live-status{margin:24px 0 4px;padding:17px 18px;border:1px solid #e65a8c77;border-radius:15px;background:linear-gradient(110deg,#351323dd,#1a1025ee);box-shadow:0 10px 35px #e43d7830;animation:liveStatusIn .35s ease both}
+.live-status[hidden]{display:none!important}
+.live-status-top{display:flex;align-items:center;gap:9px;margin-bottom:12px;color:#ffe2ed;font-size:11px;letter-spacing:.12em}
+.live-status-dot{width:9px;height:9px;flex:0 0 auto;border-radius:50%;background:#ff477e;box-shadow:0 0 0 5px #ff477e22,0 0 16px #ff477e;animation:livePulse 1.4s infinite}
+.live-status-now{margin-left:auto;color:#ff9cbd;font-size:9px}
+.live-status-platforms{display:grid;gap:8px}
+.live-status-platform{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid #ffffff18;border-radius:10px;background:#09071188}
+.live-status-platform>div{min-width:0}
+.live-status-platform small{display:block;margin-bottom:4px;color:#c9a9c4;font-size:8px;font-weight:700;letter-spacing:.1em}
+.live-status-platform strong{display:block;color:#fff0f6;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.live-status-platform a{flex:0 0 auto;padding:8px 11px;border-radius:8px;background:#e84d83;color:white;font-size:10px;font-weight:700;white-space:nowrap}
+.live-platform-youtube a{background:#c93652}
+@keyframes livePulse{50%{opacity:.55;box-shadow:0 0 0 8px #ff477e10,0 0 22px #ff477e}}
+@keyframes liveStatusIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.live-status{padding:13px;margin:18px 0 2px}.live-status-platform{align-items:flex-start;flex-direction:column}.live-status-platform a{align-self:flex-start}}
