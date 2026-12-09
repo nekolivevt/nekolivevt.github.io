@@ -332,7 +332,7 @@ async function loadYouTubeStats() {
     const latest = history.length ? history[history.length - 1] : null;
     const previous = history.length > 1 ? history[history.length - 2] : null;
     const delta = key => latest && previous ? Number(latest.totals?.[key] || 0) - Number(previous.totals?.[key] || 0) : null;
-    const gain = value => value == null ? '—' : (value > 0 ? '+' : '') + number(value);
+    const gain = value => value == null ? 'Sin base previa' : (value > 0 ? '+' : '') + number(value);
     summary.innerHTML = [
       ['VISTAS TOTALES',number(data.totals.views)],
       ['SUSCRIPTORES TOTALES',number(data.totals.subscribers)],
