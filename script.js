@@ -211,6 +211,22 @@ function loadTwitchCalendar(force = false) {
     const dayText=peakDays.map(d=>dayNames[d].charAt(0).toUpperCase()+dayNames[d].slice(1)).join(', ');
     panel.innerHTML='<div class="twitch-start-pattern-heading"><h3>¿A qué hora suelo iniciar stream?</h3><p>Estadísticas basadas en los registros disponibles.</p></div><div class="twitch-start-pattern-grid"><article class="twitch-start-pattern-stat"><small>HORA PROMEDIO DE INICIO</small><strong>'+averageText+'</strong></article><article class="twitch-start-pattern-stat"><small>FRANJA MÁS FRECUENTE</small><strong>'+hourText+'</strong></article><article class="twitch-start-pattern-stat"><small>DÍA MÁS FRECUENTE</small><strong>'+dayText+'</strong></article></div><p class="twitch-start-pattern-note">Calculado con '+starts.length+' transmisiones registradas. Los horarios se muestran según la hora local de quien visita la página; la tendencia mejorará conforme se acumulen más streams.</p>';
   }
+
+  function renderVodStats(){
+    const panel=document.getElementById('twitch-vod-stats');
+    if(!panel)return;
+    const withViews=twitchCalendarEntries.filter(x=>Number.isFinite(Number(x.viewCount))&&Number(x.viewCount)>0);
+    if(!withViews.length){
+      panel.innerHTML='<div class="twitch-start-pattern-heading"><h3>Estadísticas de mis directos</h3><p>Datos calculados a partir de las reproducciones de los VOD disponibles.</p></div><p class="twitch-calendar-empty">Las estadísticas de vistas aparecerán después de la próxima sincronización de Twitch.</p>';
+      return;
+    }
+    const total=withViews.reduce((sum,x)=>sum+Number(x.viewCount),0);
+    const top=[...withViews].sort((a,b)=>Number(b.viewCount)-Number(a.viewCount))[0];
+    const average=Math.round(total/withViews.length);
+    const topTitle=safe(top.title||'VOD');
+    const topViews=number(top.viewCount)+' vistas';
+    panel.innerHTML='<div class="twitch-start-pattern-heading"><h3>Estadísticas de mis directos</h3><p>Datos calculados a partir de las reproducciones de los VOD disponibles.</p></div><div class="twitch-start-pattern-grid"><article class="twitch-start-pattern-stat"><small>VISTAS ACUMULADAS EN VODS</small><strong>'+number(total)+'</strong></article><article class="twitch-start-pattern-stat"><small>VOD MÁS VISTO</small><strong>'+topViews+'</strong><p class="twitch-vod-top-title">'+topTitle+'</p></article><article class="twitch-start-pattern-stat"><small>PROMEDIO DE VISTAS POR VOD</small><strong>'+number(average)+'</strong></article></div><p class="twitch-start-pattern-note">Calculado con '+withViews.length+' VOD'+(withViews.length===1?'':'s')+' que tienen datos de vistas. No representa espectadores simultáneos.</p>';
+  }
   function renderMonth(){
     title.textContent=monthName(twitchCalendarMonth);
     const y=twitchCalendarMonth.getFullYear(),m=twitchCalendarMonth.getMonth(),offset=(new Date(y,m,1).getDay()+6)%7,count=new Date(y,m+1,0).getDate(),grouped=new Map();
@@ -225,7 +241,7 @@ function loadTwitchCalendar(force = false) {
     twitchCalendarEntries=Array.isArray(payload.streams)?payload.streams:[];
     const stamp=payload.fetchedAt?new Date(payload.fetchedAt):null;
     updated.textContent=stamp&&!Number.isNaN(stamp.getTime())?'Última sincronización: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp):'Los registros se sincronizan automáticamente desde Twitch.';
-    renderMonth();renderStartPattern();const today=dateKey(new Date());renderDetails(twitchCalendarEntries.some(x=>dateKey(x.createdAt)===today)?today:'');
+    renderMonth();renderStartPattern();renderVodStats();const today=dateKey(new Date());renderDetails(twitchCalendarEntries.some(x=>dateKey(x.createdAt)===today)?today:'');
   }).catch(()=>{
     twitchCalendarLoaded=false;title.textContent='Calendario no disponible';days.innerHTML='';
     details.innerHTML='<div class="twitch-calendar-details-heading"><h3>Registros del día</h3></div><p class="twitch-calendar-empty">Todavía no se han podido cargar los registros. La sincronización automática debe ejecutarse primero.</p>';
