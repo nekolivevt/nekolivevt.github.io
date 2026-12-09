@@ -21,6 +21,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     const activePanel = document.getElementById(id);
     if (activePanel) activePanel.scrollTop = 0;
     if (id === 'galeria') loadSociableKitFeed();
+    if (id === 'anime') loadAnimeWidget();
   }
 
   document.addEventListener('click', event => {
@@ -47,4 +48,59 @@ function loadSociableKitFeed() {
   script.async = true;
   script.onerror = () => { feed.dataset.loaderAdded = 'false'; };
   document.body.appendChild(script);
+}
+
+
+let animeWidgetLoaded = false;
+
+async function loadAnimeWidget() {
+  const container = document.getElementById('anime-widget');
+  if (!container || animeWidgetLoaded) return;
+  animeWidgetLoaded = true;
+
+  const base = 'https://jikan.lucashdo.com/v1/users/NekoLiveVT';
+  const profileUrl = 'https://myanimelist.net/profile/NekoLiveVT';
+  const number = value => value == null ? '—' : new Intl.NumberFormat('es-MX', { maximumFractionDigits: 1 }).format(value);
+  const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+
+  try {
+    const [statsResponse, updatesResponse] = await Promise.all([
+      fetch(base + '/statistics'),
+      fetch(base + '/userupdates')
+    ]);
+    if (!statsResponse.ok || !updatesResponse.ok) throw new Error('No se pudo consultar MyAnimeList.');
+    const [statsPayload, updatesPayload] = await Promise.all([statsResponse.json(), updatesResponse.json()]);
+    const statsRoot = statsPayload.data || {};
+    const stats = statsRoot.anime || statsRoot.statistics?.anime || statsRoot;
+    const updateRoot = updatesPayload.data || {};
+    const updates = Array.isArray(updateRoot) ? updateRoot : (updateRoot.anime || updateRoot.updates?.anime || updateRoot.data?.anime || []);
+    const statCards = [
+      ['ANIME EN LISTA', stats.totalEntries],
+      ['COMPLETADOS', stats.completed],
+      ['VIENDO', stats.watching],
+      ['POR VER', stats.planToWatch],
+      ['DÍAS VIENDO', stats.daysWatched],
+      ['PROMEDIO', stats.meanScore]
+    ];
+    const cards = statCards.map(([label,value]) => '<div class="anime-stat"><small>' + label + '</small><strong>' + number(value) + '</strong></div>').join('');
+    const recent = updates.slice(0,5).map(item => {
+      const entry = item.entry || item.anime || item;
+      const title = entry.title || entry.titleEnglish || 'Anime';
+      const url = entry.url || (entry.malId ? 'https://myanimelist.net/anime/' + entry.malId : profileUrl);
+      const image = entry.imageUrl || entry.images?.large || entry.images?.medium || entry.images?.jpg?.image_url || '';
+      const progress = item.progress ?? item.episodesSeen ?? item.episodes_seen;
+      const total = item.total ?? item.episodesTotal ?? item.episodes_total;
+      const status = item.status || 'Actualizado';
+      const progressText = progress == null ? status : 'Episodios: ' + progress + (total ? ' / ' + total : '');
+      const score = item.score && item.score > 0 ? '★ ' + item.score : '';
+      const imageTag = image ? '<img src="' + safe(image) + '" alt="" loading="lazy">' : '<span class="anime-update-placeholder"></span>';
+      return '<article class="anime-update">' + imageTag + '<div class="anime-update-info"><a href="' + safe(url) + '" target="_blank" rel="noopener noreferrer">' + safe(title) + '</a><small>' + safe(progressText) + '</small></div><span class="anime-update-score">' + score + '</span></article>';
+    }).join('');
+    const fetchedAt = statsPayload.meta?.fetchedAt || updatesPayload.meta?.fetchedAt;
+    const refreshed = fetchedAt ? 'Datos consultados: ' + new Date(fetchedAt).toLocaleDateString('es-MX') : 'Datos públicos de MyAnimeList';
+    container.innerHTML = '<div class="anime-stats-grid">' + cards + '</div><div class="anime-widget-heading"><h3>Actividad reciente</h3><span>Últimas actualizaciones</span></div>' + (recent ? '<div class="anime-updates">' + recent + '</div>' : '<p class="anime-empty">No hay actualizaciones públicas para mostrar.</p>') + '<div class="anime-widget-foot"><span>' + safe(refreshed) + '</span><a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">Abrir perfil completo ↗</a></div>';
+  } catch (error) {
+    animeWidgetLoaded = false;
+    container.innerHTML = '<p class="anime-error">No se pudo cargar la actividad en este momento. Puedes consultar mi perfil directamente en <a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">MyAnimeList ↗</a>.</p>';
+  }
 }
