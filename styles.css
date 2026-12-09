@@ -156,3 +156,10 @@ main{min-height:calc(100vh - 150px)}
 .anime-update-time{color:#bda6d1!important;font-size:10px!important}
 .anime-history-note{margin:15px 2px 0;padding:12px 14px;border:1px solid #b783db33;border-radius:10px;background:#ffffff05;color:#b9a9c7;font-size:11px;line-height:1.65}
 .anime-update-placeholder{width:48px;height:64px;flex:0 0 48px;border-radius:7px;background:linear-gradient(145deg,#352346,#171020)}
+
+
+/* En móvil, las pestañas se acomodan en varias filas en lugar de desplazarse horizontalmente */
+@media(max-width:760px){
+  .topbar nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;overflow:visible;white-space:normal;gap:6px;width:100%;padding-bottom:0}
+  .topbar nav a{flex:0 1 auto;white-space:normal}
+}
