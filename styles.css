@@ -299,3 +299,9 @@ main{min-height:calc(100vh - 150px)}
 .youtube-history-row small{text-align:right;color:#91839e}
 .youtube-stats-empty{margin:0;padding:16px;color:#a99ab7;text-align:center;font-size:11px;line-height:1.7}
 @media(max-width:760px){.youtube-stats-shell{padding:13px}.youtube-stats-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.youtube-stats-summary .youtube-stat:first-child{grid-column:span 2}.youtube-stats-channels{grid-template-columns:1fr}.youtube-stats-heading{flex-direction:column}.youtube-stat strong{font-size:19px}.youtube-history-row{grid-template-columns:68px minmax(35px,1fr) auto}.youtube-history-row small{display:none}}
+
+
+/* Las etiquetas flotantes del inicio deben quedar por encima de la ilustración */
+.hero-art .floating-tag {
+  z-index: 3;
+}
