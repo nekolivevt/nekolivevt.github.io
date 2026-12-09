@@ -110,7 +110,7 @@ async function loadAnimeWidget() {
       ['PROMEDIO', stats.meanScore]
     ];
     const cards = statCards.map(([label,value]) => '<div class="anime-stat"><small>' + label + '</small><strong>' + number(value) + '</strong></div>').join('');
-    const recent = updates.slice(0,8).map(item => {
+    const recent = updates.slice(0,10).map(item => {
       const entry = item.entry || item.anime || item;
       const title = entry.title || entry.titleEnglish || 'Anime';
       const url = safeMalLink(entry.url || (entry.malId ? 'https://myanimelist.net/anime/' + encodeURIComponent(entry.malId) : profileUrl));
@@ -128,7 +128,7 @@ async function loadAnimeWidget() {
     }).join('');
     const fetchedAt = statsPayload.meta?.fetchedAt || updatesPayload.meta?.fetchedAt;
     const refreshed = fetchedAt ? 'Datos consultados: ' + (localDateTime(fetchedAt) || safe(fetchedAt)) : 'Datos públicos de MyAnimeList';
-    container.innerHTML = '<div class="anime-stats-grid">' + cards + '</div><div class="anime-widget-heading"><h3>Actividad reciente</h3><span>Últimas actualizaciones de MAL</span></div>' + (recent ? '<div class="anime-updates">' + recent + '</div>' : '<p class="anime-empty">No hay actualizaciones públicas para mostrar.</p>') + '<p class="anime-history-note">Este historial muestra el progreso reciente que MyAnimeList hace público por serie. MAL no proporciona un registro con la fecha y hora de cada episodio visto; cuando existe una fecha de actualización, se convierte automáticamente a la hora local de quien visita esta página.</p><div class="anime-widget-foot"><span>' + safe(refreshed) + '</span><a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">Abrir perfil completo ↗</a></div>';
+    container.innerHTML = '<div class="anime-stats-grid">' + cards + '</div><div class="anime-widget-heading"><h3>Actividad reciente</h3><span>Últimas actualizaciones de MAL</span></div>' + (recent ? '<div class="anime-updates">' + recent + '</div>' : '<p class="anime-empty">No hay actualizaciones públicas para mostrar.</p>') + '<div class="anime-widget-foot"><span>' + safe(refreshed) + '</span><a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">Abrir perfil completo ↗</a></div>';
   } catch (error) {
     animeWidgetLoaded = false;
     container.innerHTML = '<p class="anime-error">No se pudo cargar la actividad en este momento. Puedes consultar mi perfil directamente en <a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">MyAnimeList ↗</a>.</p>';
