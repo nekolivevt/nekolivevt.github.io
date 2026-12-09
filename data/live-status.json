@@ -1,0 +1,11 @@
+{
+  "fetchedAt": "2026-12-09T11:00:24Z",
+  "twitch": {
+    "isLive": false,
+    "url": "https://www.twitch.tv/nekolivevt"
+  },
+  "youtube": {
+    "isLive": false,
+    "url": "https://www.youtube.com/@nekolivevt/live"
+  }
+}
