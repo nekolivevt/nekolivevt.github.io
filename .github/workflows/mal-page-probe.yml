@@ -1,0 +1,118 @@
+name: Test public MyAnimeList history access
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check the public MAL history page
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+          import re
+
+          URL = "https://myanimelist.net/history/NekoLiveVT/anime"
+
+          class PageProbe(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.title = False
+                  self.title_text = []
+                  self.anchor = None
+                  self.anchors = []
+                  self.row = None
+                  self.rows = []
+                  self.text = []
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "title":
+                      self.title = True
+                  elif tag == "a":
+                      self.anchor = [attrs.get("href", ""), []]
+                  elif tag == "tr":
+                      self.row = []
+
+              def handle_endtag(self, tag):
+                  if tag == "title":
+                      self.title = False
+                  elif tag == "a" and self.anchor is not None:
+                      self.anchors.append((self.anchor[0], " ".join(self.anchor[1]).strip()))
+                      self.anchor = None
+                  elif tag == "tr" and self.row is not None:
+                      line = " ".join(self.row).strip()
+                      if line:
+                          self.rows.append(line)
+                      self.row = None
+
+              def handle_data(self, data):
+                  value = " ".join(data.split())
+                  if not value:
+                      return
+                  self.text.append(value)
+                  if self.title:
+                      self.title_text.append(value)
+                  if self.anchor is not None:
+                      self.anchor[1].append(value)
+                  if self.row is not None:
+                      self.row.append(value)
+
+          req = Request(URL, headers={
+              "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+              "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+              "Accept-Language": "en-US,en;q=0.9",
+          })
+
+          try:
+              with urlopen(req, timeout=25) as response:
+                  status = response.status
+                  final_url = response.geturl()
+                  body = response.read()
+          except HTTPError as error:
+              status = error.code
+              final_url = error.geturl()
+              body = error.read()
+          except (URLError, TimeoutError) as error:
+              raise SystemExit(f"MAL_FETCH_FAILED: {error}")
+
+          html = body.decode("utf-8", "replace")
+          page = PageProbe()
+          page.feed(html)
+          plain = " ".join(page.text).lower()
+
+          print(f"HTTP_STATUS: {status}")
+          print(f"FINAL_URL: {final_url}")
+          print(f"HTML_BYTES: {len(body)}")
+          print(f"PAGE_TITLE: {' '.join(page.title_text)[:250]}")
+          print(f"ANIME_LINKS: {sum('/anime/' in (href or '') for href, _ in page.anchors)}")
+          print(f"TABLE_ROWS: {len(page.rows)}")
+          for marker in ("history", "episode", "watched", "sign in", "log in", "login", "captcha"):
+              print(f"MARKER_{marker.upper().replace(' ', '_')}: {plain.count(marker)}")
+
+          print("SAMPLE_ANIME_LINKS:")
+          count = 0
+          for href, label in page.anchors:
+              if "/anime/" in (href or ""):
+                  print(f"- {label[:100]} | {href[:180]}")
+                  count += 1
+                  if count == 12:
+                      break
+
+          print("SAMPLE_HISTORY_ROWS:")
+          for line in page.rows[:12]:
+              print(f"- {line[:300]}")
+
+          keywords = re.compile(r"episode|watched|history|sign in|log in|login|captcha", re.I)
+          snippets = [x for x in page.text if keywords.search(x)]
+          print("SAMPLE_MATCHING_TEXT:")
+          for item in snippets[:20]:
+              print(f"- {item[:220]}")
+          PY
