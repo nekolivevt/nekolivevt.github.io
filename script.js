@@ -343,3 +343,46 @@ async function loadYouTubeStats() {
   refresh();
   window.setInterval(refresh, 60 * 1000);
 })();
+
+
+// Copiar el enlace público de la página
+(() => {
+  const button = document.getElementById('copy-page-link');
+  if (!button) return;
+
+  const originalLabel = '↗ Copiar enlace';
+  const copiedLabel = '✓ Enlace copiado';
+
+  async function copyPageLink() {
+    const pageUrl = window.location.origin + window.location.pathname;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(pageUrl);
+      } else {
+        const field = document.createElement('textarea');
+        field.value = pageUrl;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand('copy');
+        field.remove();
+        if (!copied) throw new Error('No se pudo copiar el enlace.');
+      }
+      button.textContent = copiedLabel;
+      button.classList.add('is-copied');
+      button.setAttribute('aria-label', 'Enlace copiado al portapapeles');
+      window.setTimeout(() => {
+        button.textContent = originalLabel;
+        button.classList.remove('is-copied');
+        button.setAttribute('aria-label', originalLabel);
+      }, 2200);
+    } catch (error) {
+      button.textContent = 'No se pudo copiar';
+      window.setTimeout(() => { button.textContent = originalLabel; }, 2200);
+    }
+  }
+
+  button.addEventListener('click', copyPageLink);
+})();
