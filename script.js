@@ -304,3 +304,42 @@ async function loadYouTubeStats() {
     updated.textContent = 'Pendiente de configuración';
   }
 }
+
+
+// Estado en vivo de Twitch y YouTube (se consulta el JSON público cada minuto).
+(() => {
+  const root = document.getElementById('live-status');
+  if (!root) return;
+  const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  const validUrl = (value, fallback) => {
+    try { const url = new URL(value || fallback); return url.protocol === 'https:' ? url.href : fallback; }
+    catch { return fallback; }
+  };
+  async function refresh() {
+    try {
+      const response = await fetch('data/live-status.json?cache=' + Date.now(), {cache:'no-store'});
+      if (!response.ok) throw new Error('Estado no disponible');
+      const data = await response.json();
+      const fetchedAt = new Date(data.fetchedAt || 0);
+      if (Number.isNaN(fetchedAt.getTime()) || Date.now() - fetchedAt.getTime() > 15 * 60 * 1000) {
+        root.hidden = true; root.innerHTML = ''; return;
+      }
+      const twitch = data.twitch?.isLive ? data.twitch : null;
+      const youtube = data.youtube?.isLive ? data.youtube : null;
+      const live = [];
+      if (twitch) live.push({name:'Twitch',title:twitch.title || 'Directo en Twitch',url:'https://www.twitch.tv/nekolivevt',className:'live-platform-twitch'});
+      if (youtube) live.push({name:'YouTube',title:youtube.title || 'Directo en Nekolive Akuma',url:validUrl(youtube.url,'https://www.youtube.com/@nekolivevt/live'),className:'live-platform-youtube'});
+      if (!live.length) { root.hidden = true; root.innerHTML = ''; return; }
+      root.innerHTML = '<div class="live-status-top"><span class="live-status-dot"></span><strong>¡ESTOY EN VIVO!</strong><span class="live-status-now">AHORA</span></div>' +
+        '<div class="live-status-platforms">' + live.map(item =>
+          '<article class="live-status-platform ' + item.className + '"><div><small>EN DIRECTO POR ' + safe(item.name.toUpperCase()) + '</small><strong>' + safe(item.title) + '</strong></div><a href="' + safe(item.url) + '" target="_blank" rel="noopener noreferrer">Ver directo ↗</a></article>'
+        ).join('') + '</div>';
+      root.hidden = false;
+    } catch {
+      // Si la sincronización falla, no se muestra un estado posiblemente desactualizado.
+      root.hidden = true; root.innerHTML = '';
+    }
+  }
+  refresh();
+  window.setInterval(refresh, 60 * 1000);
+})();
