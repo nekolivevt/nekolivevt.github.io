@@ -148,5 +148,13 @@
       "samples": []
     }
   ],
-  "activeStreamId": null
+  "activeStreamId": null,
+  "archiveCategories": [
+    {
+      "name": "NieR:Automata",
+      "streams": 3,
+      "estimated": true,
+      "source": "Archivo público de VODs; duración y fechas individuales no verificadas"
+    }
+  ]
 }
