@@ -23,6 +23,7 @@
     <nav aria-label="Navegación principal">
       <a href="#inicio">Inicio</a>
       <a href="#redes">Redes</a>
+      <a href="#calendario">Calendario</a>
       <a href="#canales">YouTube</a>
       <a href="#anime">MyAnimeList</a>
       <a href="#apoyo">Apoyo</a>
@@ -75,6 +76,37 @@
         <a class="social-card" href="https://ko-fi.com/nekolivevt" target="_blank" rel="noopener noreferrer"><span class="social-icon">☕</span><span><b>Ko-fi</b><small>Apoya mi contenido</small></span><span class="arrow">↗</span></a>
         <a class="social-card" href="#acerca"><span class="social-icon">✦</span><span><b>Acerca de NekoliveVT</b><small>Información, FAQ y reglas</small></span><span class="arrow">↗</span></a>
       </div>
+    </section>
+
+    <section class="section twitch-calendar-section page-panel" id="calendario">
+      <div class="section-heading">
+        <p class="eyebrow">MI ACTIVIDAD EN TWITCH</p>
+        <h2>Calendario de <span class="gradient-text">streams</span></h2>
+        <p>Un registro de mis transmisiones, sus horarios y el tiempo que compartimos en directo.</p>
+      </div>
+      <div class="twitch-calendar-shell">
+        <div class="twitch-calendar-summary" id="twitch-calendar-summary">
+          <article class="twitch-calendar-stat"><small>HORAS ESTE MES</small><strong>—</strong></article>
+          <article class="twitch-calendar-stat"><small>STREAMS ESTE MES</small><strong>—</strong></article>
+          <article class="twitch-calendar-stat"><small>HORAS ESTE AÑO</small><strong>—</strong></article>
+        </div>
+        <div class="twitch-calendar-panel">
+          <div class="twitch-calendar-toolbar">
+            <button class="twitch-calendar-arrow" id="twitch-calendar-prev" type="button" aria-label="Mes anterior">‹</button>
+            <h3 id="twitch-calendar-month">Cargando calendario…</h3>
+            <button class="twitch-calendar-arrow" id="twitch-calendar-next" type="button" aria-label="Mes siguiente">›</button>
+          </div>
+          <div class="twitch-calendar-weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+          <div class="twitch-calendar-days" id="twitch-calendar-days" aria-live="polite"></div>
+          <div class="twitch-calendar-legend"><span></span> Día con transmisión</div>
+        </div>
+        <div class="twitch-calendar-details" id="twitch-calendar-details">
+          <div class="twitch-calendar-details-heading"><h3>Registros del día</h3><span>Selecciona una fecha marcada</span></div>
+          <p class="twitch-calendar-empty">Cargando los registros de Twitch…</p>
+        </div>
+        <div class="twitch-calendar-footer" id="twitch-calendar-updated">Los registros se sincronizan automáticamente desde Twitch.</div>
+      </div>
+      <p class="twitch-calendar-profile">Consulta también <a href="https://www.twitch.tv/nekolivevt" target="_blank" rel="noopener noreferrer">mi canal de Twitch ↗</a>.</p>
     </section>
 
     <section class="section channels-section page-panel" id="canales">
