@@ -39,5 +39,6 @@ jobs:
             echo "El calendario de Twitch no ha cambiado."
           else
             git commit -m "Update Twitch stream calendar"
+            git pull --rebase origin main
             git push
           fi
