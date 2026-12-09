@@ -20,6 +20,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (updateHash && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
     const activePanel = document.getElementById(id);
     if (activePanel) activePanel.scrollTop = 0;
+    if (id === 'galeria') loadSociableKitFeed();
   }
 
   document.addEventListener('click', event => {
@@ -35,3 +36,15 @@ document.getElementById('year').textContent = new Date().getFullYear();
   window.addEventListener('hashchange', () => showPanel(location.hash.slice(1), false));
   showPanel(location.hash.slice(1) || 'inicio', false);
 })();
+
+
+function loadSociableKitFeed() {
+  const feed = document.querySelector('.sk-ww-twitter-feed');
+  if (!feed || feed.dataset.loaderAdded === 'true') return;
+  feed.dataset.loaderAdded = 'true';
+  const script = document.createElement('script');
+  script.src = 'https://widgets.sociablekit.com/twitter-feed/widget.js';
+  script.async = true;
+  script.onerror = () => { feed.dataset.loaderAdded = 'false'; };
+  document.body.appendChild(script);
+}
