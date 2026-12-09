@@ -126,9 +126,26 @@ async function loadAnimeWidget() {
       const imageTag = image ? '<img src="' + image + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<span class="anime-update-placeholder" aria-hidden="true"></span>';
       return '<article class="anime-update">' + imageTag + '<div class="anime-update-info"><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + safe(title) + '</a><small>' + safe(progressText) + '</small><small class="anime-update-time">' + safe(timeText) + '</small></div><span class="anime-update-score">' + safe(score) + '</span></article>';
     }).join('');
+    let historyPayload = { entries: [] };
+    try {
+      const historyResponse = await fetch('data/mal-history.json?cache=' + Date.now(), { cache: 'no-store' });
+      if (historyResponse.ok) historyPayload = await historyResponse.json();
+    } catch (_) {}
+
+    const historyEntries = (Array.isArray(historyPayload.entries) ? historyPayload.entries : []).slice(0, 10).map(item => {
+      const entry = item.entry || item;
+      const title = entry.name || entry.title || item.title || 'Anime';
+      const url = safeMalLink(entry.url || item.url || (entry.mal_id ? 'https://myanimelist.net/anime/' + encodeURIComponent(entry.mal_id) : profileUrl));
+      const increment = Number(item.increment || 0);
+      const watchedText = increment === 1 ? 'Vio 1 episodio' : 'Vio ' + number(increment) + ' episodios';
+      const dateText = localDateTime(item.date) || 'Fecha no disponible';
+      return '<article class="anime-update"><span class="anime-update-placeholder" aria-hidden="true"></span><div class="anime-update-info"><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + safe(title) + '</a><small>' + safe(watchedText) + '</small><small class="anime-update-time">' + safe(dateText) + '</small></div></article>';
+    }).join('');
+    const historyFetchedAt = historyPayload.fetchedAt ? localDateTime(historyPayload.fetchedAt) : '';
     const fetchedAt = statsPayload.meta?.fetchedAt || updatesPayload.meta?.fetchedAt;
     const refreshed = fetchedAt ? 'Datos consultados: ' + (localDateTime(fetchedAt) || safe(fetchedAt)) : 'Datos públicos de MyAnimeList';
-    container.innerHTML = '<div class="anime-stats-grid">' + cards + '</div><div class="anime-widget-heading"><h3>Actividad reciente</h3><span>Últimas actualizaciones de MAL</span></div>' + (recent ? '<div class="anime-updates">' + recent + '</div>' : '<p class="anime-empty">No hay actualizaciones públicas para mostrar.</p>') + '<div class="anime-widget-foot"><span>' + safe(refreshed) + '</span><a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">Abrir perfil completo ↗</a></div>';
+    const historyRefresh = historyFetchedAt ? 'Historial sincronizado: ' + historyFetchedAt : 'Historial de los últimos 30 días';
+    container.innerHTML = '<div class="anime-stats-grid">' + cards + '</div><div class="anime-widget-heading"><h3>Historial de episodios</h3><span>Últimos 10 registros</span></div>' + (historyEntries ? '<div class="anime-updates">' + historyEntries + '</div>' : '<p class="anime-empty">Todavía no hay registros de episodios disponibles para mostrar.</p>') + '<div class="anime-widget-foot"><span>' + safe(historyRefresh) + '</span><a href="https://myanimelist.net/history/NekoLiveVT/anime" target="_blank" rel="noopener noreferrer">Ver historial completo ↗</a></div><div class="anime-widget-heading" style="margin-top:28px"><h3>Actividad reciente</h3><span>Últimas actualizaciones de MAL</span></div>' + (recent ? '<div class="anime-updates">' + recent + '</div>' : '<p class="anime-empty">No hay actualizaciones públicas para mostrar.</p>') + '<div class="anime-widget-foot"><span>' + safe(refreshed) + '</span><a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">Abrir perfil completo ↗</a></div>';
   } catch (error) {
     animeWidgetLoaded = false;
     container.innerHTML = '<p class="anime-error">No se pudo cargar la actividad en este momento. Puedes consultar mi perfil directamente en <a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">MyAnimeList ↗</a>.</p>';
