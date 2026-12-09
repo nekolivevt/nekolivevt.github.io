@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T10:35:11Z",
+  "updatedAt": "2026-12-09T10:39:32Z",
   "channels": [
     {
       "id": "UCNksY1LyJ4ntepqUY5Xw-IQ",
@@ -24,7 +24,7 @@
       "name": "Nekolive VODs y Gameplays",
       "url": "https://www.youtube.com/@nekoliveVODs",
       "views": 22336,
-      "subscribers": 797,
+      "subscribers": 801,
       "videos": 158,
       "hiddenSubscriberCount": false
     },
@@ -41,16 +41,16 @@
   ],
   "totals": {
     "views": 882899,
-    "subscribers": 9726,
+    "subscribers": 9730,
     "videos": 917
   },
   "history": [
     {
       "date": "2026-12-09",
-      "capturedAt": "2026-12-09T10:35:11Z",
+      "capturedAt": "2026-12-09T10:39:32Z",
       "totals": {
         "views": 882899,
-        "subscribers": 9726,
+        "subscribers": 9730,
         "videos": 917
       },
       "channels": [
@@ -69,7 +69,7 @@
         {
           "id": "UCGaDzCRN4rH_X0FVWc4FCOg",
           "views": 22336,
-          "subscribers": 797,
+          "subscribers": 801,
           "videos": 158
         },
         {
