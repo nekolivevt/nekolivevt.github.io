@@ -146,7 +146,10 @@ async function loadAnimeWidget() {
     const refreshed = profileFetchedAt ? 'Datos consultados: ' + profileFetchedAt : 'Datos públicos de MyAnimeList';
     const historyRefresh = historyFetchedAt ? 'Historial sincronizado: ' + historyFetchedAt : 'Historial de episodios';
 
+    const syncBanner = '<div class="anime-sync-banner"><span><strong>MyAnimeList:</strong> ' + safe(profileFetchedAt ? 'Actualizado ' + profileFetchedAt : 'sin fecha disponible') + '</span><span><strong>Historial:</strong> ' + safe(historyFetchedAt ? 'Actualizado ' + historyFetchedAt : 'sin fecha disponible') + '</span><small>Actualización automática cada 12 horas</small></div>';
+
     container.innerHTML =
+      syncBanner +
       '<div class="anime-stats-grid">' + cards + '</div>' +
       '<div class="anime-widget-heading"><h3>Historial de episodios</h3><span>Últimos 10 registros</span></div>' +
       (historyEntries ? '<div class="anime-updates">' + historyEntries + '</div>' : '<p class="anime-empty">Todavía no hay registros de episodios disponibles para mostrar.</p>') +
@@ -351,7 +354,7 @@ async function loadYouTubeStats() {
       historyBox.innerHTML = '<div class="youtube-history-heading"><h4>Historial de crecimiento</h4><p>El historial comenzará con la primera captura diaria.</p></div>';
     }
     const stamp = data.updatedAt ? new Date(data.updatedAt) : null;
-    updated.textContent = stamp && !Number.isNaN(stamp.getTime()) ? 'Actualizado: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp) : 'Sincronización diaria';
+    updated.textContent = stamp && !Number.isNaN(stamp.getTime()) ? 'Última actualización: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp)+' · Frecuencia: diaria' : 'Frecuencia: diaria';
   } catch (error) {
     youtubeStatsLoaded = false;
     summary.innerHTML = '<article class="youtube-stat"><small>ESTADÍSTICAS</small><strong>—</strong></article>';
