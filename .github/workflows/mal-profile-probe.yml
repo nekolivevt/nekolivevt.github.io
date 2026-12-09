@@ -1,4 +1,4 @@
-name: Probe public MyAnimeList profile data
+name: Test direct MyAnimeList profile scraper
 
 on:
   workflow_dispatch:
@@ -10,66 +10,17 @@ permissions:
   contents: read
 
 jobs:
-  probe:
+  test:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Inspect public profile and anime list
-        run: |
-          python - <<'PY'
-          from urllib.request import Request, urlopen
-          from html.parser import HTMLParser
-          import re, json
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-          BASE = "https://myanimelist.net"
-          URLS = [
-              BASE + "/profile/NekoLiveVT",
-              BASE + "/animelist/NekoLiveVT",
-              BASE + "/animelist/NekoLiveVT?status=1",
-              BASE + "/animelist/NekoLiveVT?status=2",
-          ]
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-          class P(HTMLParser):
-              def __init__(self):
-                  super().__init__()
-                  self.text=[]; self.rows=[]; self.row=None; self.scripts=[]; self.in_script=False; self.script=[]
-              def handle_starttag(self,tag,attrs):
-                  a=dict(attrs)
-                  if tag=="tr": self.row={"text":[],"attrs":a,"links":[]}
-                  if self.row is not None and tag=="a": self.row["links"].append({"href":a.get("href"),"text":[]})
-                  if tag=="script": self.in_script=True; self.script=[]
-              def handle_endtag(self,tag):
-                  if tag=="tr" and self.row is not None:
-                      self.rows.append({"text":" ".join(self.row["text"]),"attrs":self.row["attrs"],"links":[{"href":x["href"],"text":" ".join(x["text"])} for x in self.row["links"]]})
-                      self.row=None
-                  if tag=="script" and self.in_script:
-                      self.scripts.append(" ".join(self.script)); self.in_script=False
-              def handle_data(self,d):
-                  s=" ".join(d.split())
-                  if s:
-                      self.text.append(s)
-                      if self.row is not None: self.row["text"].append(s)
-                      if self.in_script: self.script.append(s)
-
-          for url in URLS:
-              print("\\n===== URL",url)
-              req=Request(url,headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36","Accept-Language":"en-US,en;q=0.9"})
-              try:
-                  with urlopen(req,timeout=30) as r: html=r.read().decode("utf-8","replace"); print("HTTP",r.status,"BYTES",len(html),"FINAL",r.url)
-              except Exception as e: print("ERROR",repr(e)); continue
-              if "profile/" in url:
-                  for term in ["Anime Stats", "Last Anime Updates", "Dr. Stone: Science Future"]:
-                      ix=html.find(term)
-                      if ix>=0: print("HTML_SNIPPET",term,html[max(0,ix-1200):ix+2400].replace("\\n"," ")[:3800])
-              p=P();p.feed(html); txt=" ".join(p.text)
-              mt=re.search(r"<title[^>]*>(.*?)</title>",html,re.I|re.S)
-              print("TITLE",mt.group(1)[:200] if mt else "?")
-              for term in ["Anime Stats","Days","Mean Score","Completed","Watching","Plan to Watch","Recently Updated","Last Updated","Episodes"]:
-                  idx=txt.lower().find(term.lower())
-                  if idx>=0: print("TEXT",term,txt[max(0,idx-250):idx+650])
-              print("ROWS",len(p.rows))
-              for row in p.rows[:18]: print("ROW",json.dumps(row,ensure_ascii=False)[:1300])
-              for script in p.scripts:
-                  if any(x in script.lower() for x in ["anime_stats","num_episodes","mean_score","watching"]):
-                      print("SCRIPT_MATCH",script[:1800])
-          PY
+      - name: Run profile scraper without committing
+        run: python scripts/fetch_mal_profile.py
