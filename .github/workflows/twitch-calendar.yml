@@ -1,0 +1,43 @@
+name: Sync Twitch stream calendar
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fetch_twitch_streams.py"
+      - ".github/workflows/twitch-calendar.yml"
+permissions:
+  contents: write
+concurrency:
+  group: twitch-calendar-sync
+  cancel-in-progress: false
+jobs:
+  update-calendar:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch Twitch archive VODs
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+        run: python scripts/fetch_twitch_streams.py
+      - name: Commit updated stream calendar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/twitch-streams.json
+          if git diff --cached --quiet; then
+            echo "El calendario de Twitch no ha cambiado."
+          else
+            git commit -m "Update Twitch stream calendar"
+            git push
+          fi
