@@ -1,6 +1,8 @@
 name: Sync MyAnimeList history
 
 on:
+  schedule:
+    - cron: "23 */12 * * *"
   workflow_dispatch:
 
 permissions:
@@ -14,6 +16,7 @@ jobs:
   update-history:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -23,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch public MyAnimeList history
+      - name: Scrape public MyAnimeList history directly
         run: python scripts/fetch_mal_history.py
 
       - name: Commit updated history
