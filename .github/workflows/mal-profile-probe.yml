@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - ".github/workflows/mal-profile-probe.yml"
+      - "scripts/fetch_mal_profile.py"
 
 permissions:
   contents: read
