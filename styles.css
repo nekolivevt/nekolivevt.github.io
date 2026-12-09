@@ -249,3 +249,15 @@ main{min-height:calc(100vh - 150px)}
 .twitch-calendar-footer,.twitch-calendar-profile{margin:14px 2px 0;color:#91839e;text-align:center;font-size:10px}
 .twitch-calendar-profile a{color:#d2a9ff;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.twitch-calendar-shell{padding:11px}.twitch-calendar-summary{gap:7px}.twitch-calendar-stat{padding:12px 9px}.twitch-calendar-stat small{font-size:8px;line-height:1.4}.twitch-calendar-stat strong{font-size:19px}.twitch-calendar-panel,.twitch-calendar-details{padding:13px}.twitch-calendar-day,.twitch-calendar-blank{min-height:43px}.twitch-calendar-weekdays,.twitch-calendar-days{gap:4px}.twitch-calendar-toolbar h3{font-size:16px}.twitch-calendar-details-heading{align-items:flex-start;flex-direction:column}}
+
+/* Tendencia de horarios de inicio de Twitch */
+.twitch-start-pattern{margin-top:16px;padding:20px;border:1px solid #b783db2b;border-radius:14px;background:linear-gradient(145deg,#1b1326aa,#100b18aa)}
+.twitch-start-pattern-heading{margin-bottom:14px}
+.twitch-start-pattern-heading h3{margin:0;color:#ead8ff;font:600 16px 'Space Grotesk',sans-serif}
+.twitch-start-pattern-heading p{margin:5px 0 0;color:#a99ab7;font-size:10px}
+.twitch-start-pattern-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.twitch-start-pattern-stat{min-width:0;padding:15px;border:1px solid #b783db30;border-radius:11px;background:#ffffff06}
+.twitch-start-pattern-stat small{display:block;color:#a99ab7;font-size:9px;font-weight:700;letter-spacing:.08em;line-height:1.5}
+.twitch-start-pattern-stat strong{display:block;margin-top:8px;color:#ead8ff;font:700 21px 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
+.twitch-start-pattern-note{margin:12px 2px 0;color:#91839e;font-size:10px;line-height:1.65}
+@media(max-width:600px){.twitch-start-pattern{padding:13px}.twitch-start-pattern-grid{gap:7px}.twitch-start-pattern-stat{padding:11px 8px}.twitch-start-pattern-stat small{font-size:8px}.twitch-start-pattern-stat strong{font-size:16px}}
