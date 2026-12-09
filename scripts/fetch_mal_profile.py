@@ -22,9 +22,10 @@ class Node:
         self.attrs = dict(attrs or [])
         self.children = []
         self.parts = []
+        self.content = []
 
     def text(self):
-        return " ".join((" ".join(self.parts), *(child.text() for child in self.children))).strip()
+        return " ".join(item.text() if isinstance(item, Node) else item for item in self.content).strip()
 
     def descendants(self, tag=None):
         for child in self.children:
@@ -51,11 +52,14 @@ class ProfileParser(HTMLParser):
     def handle_starttag(self, tag, attrs):
         node = Node(tag, attrs)
         self.stack[-1].children.append(node)
+        self.stack[-1].content.append(node)
         if tag not in VOID_TAGS:
             self.stack.append(node)
 
     def handle_startendtag(self, tag, attrs):
-        self.stack[-1].children.append(Node(tag, attrs))
+        node = Node(tag, attrs)
+        self.stack[-1].children.append(node)
+        self.stack[-1].content.append(node)
 
     def handle_endtag(self, tag):
         for index in range(len(self.stack) - 1, 0, -1):
@@ -66,6 +70,7 @@ class ProfileParser(HTMLParser):
     def handle_data(self, data):
         if data and data.strip():
             self.stack[-1].parts.append(data.strip())
+            self.stack[-1].content.append(data.strip())
 
 
 def fetch_profile():
