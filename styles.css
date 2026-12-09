@@ -261,3 +261,9 @@ main{min-height:calc(100vh - 150px)}
 .twitch-start-pattern-stat strong{display:block;margin-top:8px;color:#ead8ff;font:700 21px 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
 .twitch-start-pattern-note{margin:12px 2px 0;color:#91839e;font-size:10px;line-height:1.65}
 @media(max-width:600px){.twitch-start-pattern{padding:13px}.twitch-start-pattern-grid{gap:7px}.twitch-start-pattern-stat{padding:11px 8px}.twitch-start-pattern-stat small{font-size:8px}.twitch-start-pattern-stat strong{font-size:16px}}
+
+
+/* Estadísticas de reproducciones de VOD de Twitch */
+.twitch-vod-stats{margin-top:16px;padding:20px;border:1px solid #b783db2b;border-radius:14px;background:linear-gradient(145deg,#1b1326aa,#100b18aa)}
+.twitch-vod-top-title{margin:7px 0 0;color:#a99ab7;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:600px){.twitch-vod-stats{padding:13px}}
