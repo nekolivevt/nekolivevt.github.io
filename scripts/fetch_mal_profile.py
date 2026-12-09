@@ -118,8 +118,8 @@ def parse_profile(html):
 
     stats_text = stats_node.text()
     stats = {
-        "daysWatched": number_after(r"Days:\s*([\d,.]+)", stats_text),
-        "meanScore": number_after(r"Mean Score:\s*([\d,.]+)", stats_text),
+        "daysWatched": number_after(r">Days:\s*</span>\s*([\d,.]+)", html),
+        "meanScore": number_after(r"Mean Score:</span>\s*<span[^>]*>([\d,.]+)", html),
         "totalEntries": number_after(r"Total Entries\s*([\d,]+)", stats_text, int),
         "episodesWatched": number_after(r"Episodes\s*([\d,]+)", stats_text, int),
     }
