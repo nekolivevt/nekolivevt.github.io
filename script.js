@@ -313,7 +313,7 @@ async function loadTwitchGames() {
     const sorted=[...totals.entries()].sort((a,b)=>b[1].seconds-a[1].seconds||b[1].count-a[1].count);
     const totalSeconds=sorted.reduce((sum,item)=>sum+item[1].seconds,0);
     const top=sorted[0];
-    summary.innerHTML=[
+    if(summary) summary.innerHTML=[
       ['HORAS REGISTRADAS',number(totalSeconds/3600)],
       ['JUEGOS Y CATEGORÍAS',String(sorted.length)],
       ['MÁS JUGADO',top?safe(top[0]):'—']
@@ -331,7 +331,7 @@ async function loadTwitchGames() {
     note.textContent='Las transmisiones anteriores al nuevo registro se estiman a partir del título de sus VOD. Desde ahora, Twitch guarda la categoría detectada durante cada directo; el tiempo puede tener un margen de unos minutos por el intervalo de sincronización.';
   } catch(error) {
     twitchGamesLoaded=false;
-    summary.innerHTML='<article class="twitch-games-stat"><small>ESTADÍSTICAS</small><strong>—</strong></article>';
+    if(summary) summary.innerHTML='<article class="twitch-games-stat"><small>ESTADÍSTICAS</small><strong>—</strong></article>';
     historyBox.innerHTML='<h3>Historial de transmisiones</h3><p class="twitch-calendar-empty">El historial aparecerá después de la primera sincronización.</p>';
     listBox.innerHTML='<h3>Todos los juegos y categorías</h3><p class="twitch-calendar-empty">Todavía no hay datos disponibles.</p>';
   }
