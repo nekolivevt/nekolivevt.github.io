@@ -572,3 +572,11 @@ html[data-theme="harvest"]{--season-accent:#c6a15f;--season-soft:#f0dfb4;--pink:
 .steam-friend-code button{padding:9px 12px;border:1px solid #b783db55;border-radius:8px;background:#b99bcf18;color:#ead8ff;font-size:10px;cursor:pointer}
 @media(max-width:700px){.steam-wishlist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steam-friend-panel{align-items:flex-start;flex-direction:column}.steam-friend-code{width:100%;justify-content:space-between}}
 @media(max-width:420px){.steam-wishlist-grid{grid-template-columns:1fr}}
+
+
+/* Botón destacado para abrir la wishlist de Steam */
+.steam-wishlist-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;border:1px solid #f0d5ff;border-radius:999px;background:linear-gradient(110deg,#e7c6ff 0%,#bd8aff 48%,#f0c5ff 100%);background-size:180% 100%;color:#241331!important;font-size:12px;font-weight:800;letter-spacing:.02em;text-decoration:none!important;box-shadow:0 0 10px #c58affaa,0 0 24px #b783db66,inset 0 1px 0 #ffffffbb;text-shadow:0 1px 0 #ffffff55;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;animation:steam-wishlist-glow 2.4s ease-in-out infinite}
+.steam-wishlist-link span{font-size:15px;line-height:1}
+.steam-wishlist-link:hover{transform:translateY(-2px) scale(1.03);filter:brightness(1.12);box-shadow:0 0 14px #d9aaff,0 0 32px #b783dbaa,inset 0 1px 0 #ffffff}
+@keyframes steam-wishlist-glow{0%,100%{box-shadow:0 0 9px #c58aff88,0 0 20px #b783db44,inset 0 1px 0 #ffffffbb}50%{box-shadow:0 0 15px #e0b7ffdd,0 0 32px #b783db99,inset 0 1px 0 #ffffff}}
+@media(prefers-reduced-motion:reduce){.steam-wishlist-link{animation:none;transition:none}}
