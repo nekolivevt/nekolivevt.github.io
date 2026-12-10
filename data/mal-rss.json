@@ -1,0 +1,534 @@
+{
+  "username": "NekoLiveVT",
+  "checkedAt": "2026-12-10T17:35:28Z",
+  "feeds": {
+    "rw": {
+      "type": "rw",
+      "source": "https://myanimelist.net/rss.php?type=rw&u=NekoLiveVT",
+      "title": "NekoLiveVT's Anime from MyAnimeList.net",
+      "fetchedAt": "2026-12-10T17:35:28Z",
+      "items": [
+        {
+          "title": "Dr. Stone: Science Future - TV",
+          "link": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "description": "Watching - 8 of 12 episodes",
+          "published": "Wed, 09 Dec 2026 15:42:16 -0800",
+          "guid": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "image": ""
+        },
+        {
+          "title": "Black Clover - TV",
+          "link": "https://myanimelist.net/anime/34572/Black_Clover",
+          "description": "Watching - 24 of 170 episodes",
+          "published": "Fri, 04 Dec 2026 10:22:12 -0800",
+          "guid": "https://myanimelist.net/anime/34572/Black_Clover",
+          "image": ""
+        },
+        {
+          "title": "Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku 2nd Season - TV",
+          "link": "https://myanimelist.net/anime/63820/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku_2nd_Season",
+          "description": "Plan to Watch - 0 of ? episodes",
+          "published": "Tue, 01 Dec 2026 07:51:45 -0800",
+          "guid": "https://myanimelist.net/anime/63820/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku_2nd_Season",
+          "image": ""
+        },
+        {
+          "title": "Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku - TV",
+          "link": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "description": "Completed - 12 of 12 episodes",
+          "published": "Tue, 01 Dec 2026 07:35:26 -0800",
+          "guid": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "image": ""
+        },
+        {
+          "title": "Odd Taxi - TV",
+          "link": "https://myanimelist.net/anime/46102/Odd_Taxi",
+          "description": "Plan to Watch - 0 of 13 episodes",
+          "published": "Sun, 22 Nov 2026 02:12:26 -0800",
+          "guid": "https://myanimelist.net/anime/46102/Odd_Taxi",
+          "image": ""
+        },
+        {
+          "title": "Tensei shitara Ken deshita II - TV",
+          "link": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
+          "description": "Watching - 7 of 12 episodes",
+          "published": "Wed, 11 Nov 2026 12:05:48 -0800",
+          "guid": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
+          "image": ""
+        },
+        {
+          "title": "Saikyou no Ousama, Nidome no Jinsei wa Nani wo Suru? Season 2 - TV",
+          "link": "https://myanimelist.net/anime/61831/Saikyou_no_Ousama_Nidome_no_Jinsei_wa_Nani_wo_Suru_Season_2",
+          "description": "Completed - 12 of 12 episodes",
+          "published": "Sat, 07 Nov 2026 16:55:03 -0800",
+          "guid": "https://myanimelist.net/anime/61831/Saikyou_no_Ousama_Nidome_no_Jinsei_wa_Nani_wo_Suru_Season_2",
+          "image": ""
+        },
+        {
+          "title": "Kimetsu no Yaiba Movie 2: Mugenjou-hen - Movie",
+          "link": "https://myanimelist.net/anime/62546/Kimetsu_no_Yaiba_Movie_2__Mugenjou-hen",
+          "description": "Plan to Watch - 0 of 1 episodes",
+          "published": "Sun, 01 Nov 2026 21:21:04 -0800",
+          "guid": "https://myanimelist.net/anime/62546/Kimetsu_no_Yaiba_Movie_2__Mugenjou-hen",
+          "image": ""
+        },
+        {
+          "title": "Kimetsu no Yaiba Movie 1: Mugenjou-hen - Akaza Sairai - Movie",
+          "link": "https://myanimelist.net/anime/59192/Kimetsu_no_Yaiba_Movie_1__Mugenjou-hen_-_Akaza_Sairai",
+          "description": "Completed - 1 of 1 episodes",
+          "published": "Sun, 01 Nov 2026 21:20:45 -0800",
+          "guid": "https://myanimelist.net/anime/59192/Kimetsu_no_Yaiba_Movie_1__Mugenjou-hen_-_Akaza_Sairai",
+          "image": ""
+        },
+        {
+          "title": "Kimetsu no Yaiba: Hashira Geiko-hen - TV",
+          "link": "https://myanimelist.net/anime/55701/Kimetsu_no_Yaiba__Hashira_Geiko-hen",
+          "description": "Completed - 8 of 8 episodes",
+          "published": "Sun, 01 Nov 2026 20:25:44 -0800",
+          "guid": "https://myanimelist.net/anime/55701/Kimetsu_no_Yaiba__Hashira_Geiko-hen",
+          "image": ""
+        },
+        {
+          "title": "Saikyou no Ousama, Nidome no Jinsei wa Nani wo Suru? - TV",
+          "link": "https://myanimelist.net/anime/60146/Saikyou_no_Ousama_Nidome_no_Jinsei_wa_Nani_wo_Suru",
+          "description": "Completed - 12 of 12 episodes",
+          "published": "Sun, 25 Oct 2026 13:53:43 -0700",
+          "guid": "https://myanimelist.net/anime/60146/Saikyou_no_Ousama_Nidome_no_Jinsei_wa_Nani_wo_Suru",
+          "image": ""
+        },
+        {
+          "title": "Cyberpunk: Edgerunners 2 - ONA",
+          "link": "https://myanimelist.net/anime/61990/Cyberpunk__Edgerunners_2",
+          "description": "Completed - 10 of 10 episodes",
+          "published": "Sat, 24 Oct 2026 02:01:55 -0700",
+          "guid": "https://myanimelist.net/anime/61990/Cyberpunk__Edgerunners_2",
+          "image": ""
+        },
+        {
+          "title": "Boku no Hero Academia: I Am a Hero Too - ONA",
+          "link": "https://myanimelist.net/anime/64107/Boku_no_Hero_Academia__I_Am_a_Hero_Too",
+          "description": "Completed - 1 of 1 episodes",
+          "published": "Sun, 11 Oct 2026 11:56:29 -0700",
+          "guid": "https://myanimelist.net/anime/64107/Boku_no_Hero_Academia__I_Am_a_Hero_Too",
+          "image": ""
+        },
+        {
+          "title": "Boku no Hero Academia: More - TV Special",
+          "link": "https://myanimelist.net/anime/63130/Boku_no_Hero_Academia__More",
+          "description": "Completed - 1 of 1 episodes",
+          "published": "Sun, 11 Oct 2026 11:48:57 -0700",
+          "guid": "https://myanimelist.net/anime/63130/Boku_no_Hero_Academia__More",
+          "image": ""
+        },
+        {
+          "title": "Boku no Hero Academia: Final Season - TV",
+          "link": "https://myanimelist.net/anime/60098/Boku_no_Hero_Academia__Final_Season",
+          "description": "Completed - 11 of 11 episodes",
+          "published": "Sun, 11 Oct 2026 11:03:05 -0700",
+          "guid": "https://myanimelist.net/anime/60098/Boku_no_Hero_Academia__Final_Season",
+          "image": ""
+        }
+      ],
+      "status": "ok",
+      "lastError": ""
+    },
+    "rwe": {
+      "type": "rwe",
+      "source": "https://myanimelist.net/rss.php?type=rwe&u=NekoLiveVT",
+      "title": "NekoLiveVT's Recently Watched Anime from MyAnimeList.net",
+      "fetchedAt": "2026-12-10T17:35:29Z",
+      "items": [
+        {
+          "title": "Dr. Stone: Science Future",
+          "link": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "description": "Watching - 8 of 12 episodes",
+          "published": "Wed, 09 Dec 2026 15:42:16 -0800",
+          "guid": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "image": ""
+        },
+        {
+          "title": "Dr. Stone: Science Future",
+          "link": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "description": "Watching - 7 of 12 episodes",
+          "published": "Wed, 09 Dec 2026 02:49:21 -0800",
+          "guid": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "image": ""
+        },
+        {
+          "title": "Dr. Stone: Science Future",
+          "link": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "description": "Watching - 6 of 12 episodes",
+          "published": "Tue, 08 Dec 2026 14:15:03 -0800",
+          "guid": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "image": ""
+        },
+        {
+          "title": "Dr. Stone: Science Future",
+          "link": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "description": "Watching - 5 of 12 episodes",
+          "published": "Mon, 07 Dec 2026 15:16:15 -0800",
+          "guid": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "image": ""
+        },
+        {
+          "title": "Dr. Stone: Science Future",
+          "link": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "description": "Watching - 4 of 12 episodes",
+          "published": "Sun, 06 Dec 2026 13:12:30 -0800",
+          "guid": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "image": ""
+        },
+        {
+          "title": "Dr. Stone: Science Future",
+          "link": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "description": "Watching - 3 of 12 episodes",
+          "published": "Sat, 05 Dec 2026 14:09:53 -0800",
+          "guid": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "image": ""
+        },
+        {
+          "title": "Dr. Stone: Science Future",
+          "link": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "description": "Watching - 2 of 12 episodes",
+          "published": "Fri, 04 Dec 2026 16:10:20 -0800",
+          "guid": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "image": ""
+        },
+        {
+          "title": "Black Clover",
+          "link": "https://myanimelist.net/anime/34572/Black_Clover",
+          "description": "Watching - 24 of 170 episodes",
+          "published": "Fri, 04 Dec 2026 10:22:12 -0800",
+          "guid": "https://myanimelist.net/anime/34572/Black_Clover",
+          "image": ""
+        },
+        {
+          "title": "Dr. Stone: Science Future",
+          "link": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "description": "Watching - 1 of 12 episodes",
+          "published": "Thu, 03 Dec 2026 18:40:04 -0800",
+          "guid": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "image": ""
+        },
+        {
+          "title": "Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku",
+          "link": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "description": "Completed - 12 of 12 episodes",
+          "published": "Tue, 01 Dec 2026 07:35:26 -0800",
+          "guid": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "image": ""
+        },
+        {
+          "title": "Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku",
+          "link": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "description": "Completed - 11 of 12 episodes",
+          "published": "Tue, 01 Dec 2026 07:22:08 -0800",
+          "guid": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "image": ""
+        },
+        {
+          "title": "Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku",
+          "link": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "description": "Completed - 10 of 12 episodes",
+          "published": "Tue, 01 Dec 2026 07:11:38 -0800",
+          "guid": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "image": ""
+        },
+        {
+          "title": "Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku",
+          "link": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "description": "Completed - 9 of 12 episodes",
+          "published": "Tue, 01 Dec 2026 07:04:31 -0800",
+          "guid": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "image": ""
+        },
+        {
+          "title": "Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku",
+          "link": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "description": "Completed - 8 of 12 episodes",
+          "published": "Tue, 17 Nov 2026 08:22:21 -0800",
+          "guid": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "image": ""
+        },
+        {
+          "title": "Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku",
+          "link": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "description": "Completed - 7 of 12 episodes",
+          "published": "Tue, 17 Nov 2026 08:06:49 -0800",
+          "guid": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "image": ""
+        },
+        {
+          "title": "Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku",
+          "link": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "description": "Completed - 6 of 12 episodes",
+          "published": "Thu, 12 Nov 2026 14:26:42 -0800",
+          "guid": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "image": ""
+        },
+        {
+          "title": "Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku",
+          "link": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "description": "Completed - 5 of 12 episodes",
+          "published": "Wed, 11 Nov 2026 12:42:45 -0800",
+          "guid": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
+          "image": ""
+        },
+        {
+          "title": "Tensei shitara Ken deshita II",
+          "link": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
+          "description": "Watching - 7 of 12 episodes",
+          "published": "Wed, 11 Nov 2026 12:05:48 -0800",
+          "guid": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
+          "image": ""
+        },
+        {
+          "title": "Tensei shitara Ken deshita II",
+          "link": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
+          "description": "Watching - 6 of 12 episodes",
+          "published": "Mon, 09 Nov 2026 02:28:24 -0800",
+          "guid": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
+          "image": ""
+        },
+        {
+          "title": "Tensei shitara Ken deshita II",
+          "link": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
+          "description": "Watching - 5 of 12 episodes",
+          "published": "Mon, 09 Nov 2026 02:28:24 -0800",
+          "guid": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
+          "image": ""
+        }
+      ],
+      "status": "ok",
+      "lastError": ""
+    },
+    "rm": {
+      "type": "rm",
+      "source": "https://myanimelist.net/rss.php?type=rm&u=NekoLiveVT",
+      "title": "NekoLiveVT's Manga from MyAnimeList.net",
+      "fetchedAt": "2026-12-10T17:35:29Z",
+      "items": [
+        {
+          "title": "One Piece - Manga",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1200 of ? chapters",
+          "published": "Mon, 30 Nov 2026 15:45:28 -0800",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "Boku dake ga Inai Machi - Manga",
+          "link": "https://myanimelist.net/manga/39325/Boku_dake_ga_Inai_Machi",
+          "description": "Completed - 49 of 49 chapters",
+          "published": "Mon, 21 Sep 2026 04:34:29 -0700",
+          "guid": "https://myanimelist.net/manga/39325/Boku_dake_ga_Inai_Machi",
+          "image": ""
+        },
+        {
+          "title": "Sousou no Frieren - Manga",
+          "link": "https://myanimelist.net/manga/126287/Sousou_no_Frieren",
+          "description": "Reading - 69 of 147 chapters",
+          "published": "Wed, 02 Sep 2026 02:36:05 -0700",
+          "guid": "https://myanimelist.net/manga/126287/Sousou_no_Frieren",
+          "image": ""
+        },
+        {
+          "title": "Metroid - Manga",
+          "link": "https://myanimelist.net/manga/6642/Metroid",
+          "description": "Plan to Read - 0 of 16 chapters",
+          "published": "Mon, 06 Apr 2026 23:19:42 -0700",
+          "guid": "https://myanimelist.net/manga/6642/Metroid",
+          "image": ""
+        },
+        {
+          "title": "Solo Leveling - Manhwa",
+          "link": "https://myanimelist.net/manga/121496/Solo_Leveling",
+          "description": "Completed - 201 of 201 chapters",
+          "published": "Fri, 03 Apr 2026 16:07:31 -0700",
+          "guid": "https://myanimelist.net/manga/121496/Solo_Leveling",
+          "image": ""
+        },
+        {
+          "title": "Onanie Master Kurosawa - Manga",
+          "link": "https://myanimelist.net/manga/8967/Onanie_Master_Kurosawa",
+          "description": "Plan to Read - 0 of 31 chapters",
+          "published": "Mon, 16 Mar 2026 19:47:58 -0700",
+          "guid": "https://myanimelist.net/manga/8967/Onanie_Master_Kurosawa",
+          "image": ""
+        }
+      ],
+      "status": "ok",
+      "lastError": ""
+    },
+    "rrm": {
+      "type": "rrm",
+      "source": "https://myanimelist.net/rss.php?type=rrm&u=NekoLiveVT",
+      "title": "NekoLiveVT's Recently Read Manga from MyAnimeList.net",
+      "fetchedAt": "2026-12-10T17:35:29Z",
+      "items": [
+        {
+          "title": "One Piece",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1200 of ? chapters",
+          "published": "Mon, 30 Nov 2026 15:45:28 -0800",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "One Piece",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1199 of ? chapters",
+          "published": "Mon, 23 Nov 2026 10:53:49 -0800",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "One Piece",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1198 of ? chapters",
+          "published": "Fri, 06 Nov 2026 04:09:17 -0800",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "One Piece",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1197 of ? chapters",
+          "published": "Wed, 04 Nov 2026 13:25:35 -0800",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "One Piece",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1196 of ? chapters",
+          "published": "Fri, 16 Oct 2026 09:55:32 -0700",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "One Piece",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1195 of ? chapters",
+          "published": "Fri, 09 Oct 2026 09:35:56 -0700",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "One Piece",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1194 of ? chapters",
+          "published": "Wed, 07 Oct 2026 06:22:15 -0700",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "One Piece",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1193 of ? chapters",
+          "published": "Wed, 07 Oct 2026 06:12:37 -0700",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "One Piece",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1192 of ? chapters",
+          "published": "Wed, 07 Oct 2026 06:00:59 -0700",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "One Piece",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1191 of ? chapters",
+          "published": "Wed, 07 Oct 2026 05:52:43 -0700",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "One Piece",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1190 of ? chapters",
+          "published": "Tue, 06 Oct 2026 05:38:21 -0700",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "One Piece",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1189 of ? chapters",
+          "published": "Tue, 06 Oct 2026 05:29:52 -0700",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "One Piece",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1188 of ? chapters",
+          "published": "Tue, 06 Oct 2026 05:17:07 -0700",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "One Piece",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1187 of ? chapters",
+          "published": "Tue, 06 Oct 2026 05:09:14 -0700",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "One Piece",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1186 of ? chapters",
+          "published": "Fri, 02 Oct 2026 14:09:28 -0700",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "One Piece",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1185 of ? chapters",
+          "published": "Mon, 28 Sep 2026 10:20:20 -0700",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "Boku dake ga Inai Machi",
+          "link": "https://myanimelist.net/manga/39325/Boku_dake_ga_Inai_Machi",
+          "description": "Completed - 49 of 49 chapters",
+          "published": "Mon, 21 Sep 2026 04:34:29 -0700",
+          "guid": "https://myanimelist.net/manga/39325/Boku_dake_ga_Inai_Machi",
+          "image": ""
+        },
+        {
+          "title": "One Piece",
+          "link": "https://myanimelist.net/manga/13/One_Piece",
+          "description": "Reading - 1184 of ? chapters",
+          "published": "Mon, 21 Sep 2026 03:21:00 -0700",
+          "guid": "https://myanimelist.net/manga/13/One_Piece",
+          "image": ""
+        },
+        {
+          "title": "Sousou no Frieren",
+          "link": "https://myanimelist.net/manga/126287/Sousou_no_Frieren",
+          "description": "Reading - 69 of 147 chapters",
+          "published": "Wed, 02 Sep 2026 02:36:05 -0700",
+          "guid": "https://myanimelist.net/manga/126287/Sousou_no_Frieren",
+          "image": ""
+        },
+        {
+          "title": "Sousou no Frieren",
+          "link": "https://myanimelist.net/manga/126287/Sousou_no_Frieren",
+          "description": "Reading - 68 of 147 chapters",
+          "published": "Wed, 02 Sep 2026 02:36:01 -0700",
+          "guid": "https://myanimelist.net/manga/126287/Sousou_no_Frieren",
+          "image": ""
+        }
+      ],
+      "status": "ok",
+      "lastError": ""
+    }
+  }
+}
