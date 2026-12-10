@@ -49,7 +49,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     window.scrollTo(0, 0);
     if (id === 'galeria') loadSociableKitFeed();
     if (id === 'anime') loadAnimeWidget();
-    if (id === 'calendario') loadTwitchCalendar();
+    if (id === 'calendario') { loadTwitchCalendar(); loadTwitchGames(); }
     if (id === 'juegos') { loadTwitchGames(); loadSteamGames(); }
     if (id === 'canales') loadYouTubeStats();
   }
@@ -287,7 +287,7 @@ function loadTwitchCalendar(force = false) {
 /* Historial de juegos y categorías detectadas en Twitch */
 let twitchGamesLoaded = false;
 async function loadTwitchGames() {
-  const root = document.getElementById('juegos');
+  const root = document.getElementById('calendario');
   if (!root || twitchGamesLoaded) return;
   twitchGamesLoaded = true;
   const summary = document.getElementById('twitch-games-summary');
