@@ -1,14 +1,6 @@
 name: Sync Steam playtime
 on:
-  schedule:
-    - cron: "35 * * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/fetch_steam_games.py"
-      - "scripts/fetch_steam_wishlist.py"
-      - ".github/workflows/steam-games.yml"
 permissions:
   contents: write
   pages: write
