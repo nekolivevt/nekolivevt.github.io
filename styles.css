@@ -546,3 +546,11 @@ html[data-theme="harvest"]{--season-accent:#c6a15f;--season-soft:#f0dfb4;--pink:
 .anime-update-source{display:inline-flex!important;width:max-content;max-width:100%;margin:0 0 5px!important;padding:3px 7px;border:1px solid #b783db55;border-radius:999px;background:#b783db14;color:#d9b9f5!important;font-size:9px!important;letter-spacing:.04em}
 .anime-update-description{display:-webkit-box!important;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;color:#b8a9c5!important;line-height:1.45!important}
 .anime-update-info{overflow:hidden}
+
+/* Juegos completados en stream */
+.streamed-games-panel{margin-top:18px;padding:18px;border:1px solid #b783db35;border-radius:14px;background:linear-gradient(145deg,#171321dd,#100b18dd)}
+.streamed-games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.streamed-games-grid>a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:12px 14px;border:1px solid #ffffff12;border-radius:10px;background:#ffffff05;color:#ead8ff;font-size:11px;font-weight:600;line-height:1.45;text-decoration:none;transition:border-color .2s,background .2s}
+.streamed-games-grid>a:hover{border-color:#b99bcf80;background:#b99bcf12}
+.streamed-games-grid>a span{flex:0 0 auto;color:#c69aff;font-size:9px;font-weight:500}
+@media(max-width:600px){.streamed-games-panel{padding:12px}.streamed-games-grid{grid-template-columns:1fr}.streamed-games-grid>a{padding:11px 12px}}
