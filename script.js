@@ -578,7 +578,7 @@ document.getElementById('steam-friend-copy')?.addEventListener('click', async ()
   const audio = new Audio('assets/%E3%83%91%E3%82%B9%E3%82%AB%E3%83%AB%20-%20Keiichi%20Okabe.mp3');
   const storageKey = 'nekolive-site-music-muted-v1';
   audio.loop = true;
-  audio.volume = 0.25;
+  audio.volume = 0.20;
   audio.preload = 'auto';
 
   const button = document.createElement('button');
@@ -609,7 +609,7 @@ document.getElementById('steam-friend-copy')?.addEventListener('click', async ()
 
   async function playMusic() {
     audio.muted = false;
-    audio.volume = 0.25;
+    audio.volume = 0.20;
     try {
       await audio.play();
       try { localStorage.setItem(storageKey, 'false'); } catch (_) {}
