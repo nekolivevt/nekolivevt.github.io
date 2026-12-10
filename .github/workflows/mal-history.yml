@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: mal-history-sync
@@ -53,6 +54,8 @@ jobs:
             for attempt in 1 2 3; do
               git pull --rebase origin main
               if git push; then
+                gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+                echo "Reconstrucción de GitHub Pages solicitada."
                 exit 0
               fi
               echo "Push rechazado por una actualización simultánea; reintentando ($attempt/3)..."
