@@ -1,7 +1,7 @@
 {
   "channel": "nekolivevt",
   "channelUrl": "https://www.twitch.tv/nekolivevt",
-  "fetchedAt": "2026-12-09T10:00:06.589175Z",
+  "fetchedAt": "2026-12-10T03:16:20.923703Z",
   "streams": [
     {
       "id": "2952505827",
@@ -11,7 +11,7 @@
       "endedAt": "2026-12-08T05:39:27Z",
       "durationSeconds": 15184,
       "gameName": "",
-      "viewCount": 776
+      "viewCount": 783
     },
     {
       "id": "2951673085",
