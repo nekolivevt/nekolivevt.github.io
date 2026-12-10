@@ -1,7 +1,176 @@
 {
-  "fetchedAt": null,
-  "steamId": null,
-  "gameCount": 0,
-  "totalPlaytimeMinutes": 0,
-  "games": []
+  "fetchedAt": "2026-12-10T08:26:41Z",
+  "steamId": "76561198758257676",
+  "gameCount": 21,
+  "totalPlaytimeMinutes": 151266,
+  "games": [
+    {
+      "appid": 1325860,
+      "name": "VTube Studio",
+      "playtimeForever": 102738,
+      "playtimeTwoWeeks": 2940,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/1325860/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/1325860/"
+    },
+    {
+      "appid": 1172470,
+      "name": "Apex Legends",
+      "playtimeForever": 19742,
+      "playtimeTwoWeeks": 122,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/1172470/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/1172470/"
+    },
+    {
+      "appid": 49520,
+      "name": "Borderlands 2",
+      "playtimeForever": 11602,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/49520/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/49520/"
+    },
+    {
+      "appid": 1030300,
+      "name": "Hollow Knight: Silksong",
+      "playtimeForever": 4392,
+      "playtimeTwoWeeks": 1026,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/1030300/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/1030300/"
+    },
+    {
+      "appid": 2806050,
+      "name": "Halo: Campaign Evolved",
+      "playtimeForever": 3319,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/2806050/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/2806050/"
+    },
+    {
+      "appid": 2114740,
+      "name": "Blasphemous 2",
+      "playtimeForever": 2154,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/2114740/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/2114740/"
+    },
+    {
+      "appid": 1240440,
+      "name": "Halo Infinite",
+      "playtimeForever": 1984,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/1240440/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/1240440/"
+    },
+    {
+      "appid": 774361,
+      "name": "Blasphemous",
+      "playtimeForever": 1691,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/774361/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/774361/"
+    },
+    {
+      "appid": 4301100,
+      "name": "EmoteLab",
+      "playtimeForever": 1322,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/4301100/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/4301100/"
+    },
+    {
+      "appid": 322330,
+      "name": "Don't Starve Together",
+      "playtimeForever": 450,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/322330/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/322330/"
+    },
+    {
+      "appid": 524220,
+      "name": "NieR:Automata™",
+      "playtimeForever": 394,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/524220/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/524220/"
+    },
+    {
+      "appid": 3527290,
+      "name": "PEAK",
+      "playtimeForever": 348,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/3527290/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/3527290/"
+    },
+    {
+      "appid": 238320,
+      "name": "Outlast",
+      "playtimeForever": 261,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/238320/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/238320/"
+    },
+    {
+      "appid": 1422450,
+      "name": "Deadlock",
+      "playtimeForever": 213,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/1422450/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/1422450/"
+    },
+    {
+      "appid": 2767030,
+      "name": "Marvel Rivals",
+      "playtimeForever": 171,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/2767030/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/2767030/"
+    },
+    {
+      "appid": 3241660,
+      "name": "R.E.P.O.",
+      "playtimeForever": 151,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/3241660/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/3241660/"
+    },
+    {
+      "appid": 2280,
+      "name": "DOOM + DOOM II",
+      "playtimeForever": 113,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/2280/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/2280/"
+    },
+    {
+      "appid": 322170,
+      "name": "Geometry Dash",
+      "playtimeForever": 92,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/322170/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/322170/"
+    },
+    {
+      "appid": 431240,
+      "name": "Golf With Your Friends",
+      "playtimeForever": 88,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/431240/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/431240/"
+    },
+    {
+      "appid": 2357570,
+      "name": "Overwatch®",
+      "playtimeForever": 29,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/2357570/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/2357570/"
+    },
+    {
+      "appid": 893180,
+      "name": "Catherine Classic",
+      "playtimeForever": 12,
+      "playtimeTwoWeeks": 0,
+      "headerImage": "https://cdn.akamai.steamstatic.com/steam/apps/893180/header.jpg",
+      "storeUrl": "https://store.steampowered.com/app/893180/"
+    }
+  ]
 }
