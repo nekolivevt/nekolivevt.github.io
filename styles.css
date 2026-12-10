@@ -465,3 +465,55 @@ main {
 .steam-games-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8750bc,#d49aff)}
 .steam-games-updated{margin:12px 0 0;color:#91839e;text-align:center;font-size:9px}
 @media(max-width:600px){.steam-games-ranking{grid-template-columns:1fr}.steam-games-panel{padding:12px}.steam-games-summary{gap:6px}.steam-games-summary article{padding:10px 8px}.steam-games-summary small{font-size:7px}.steam-games-summary strong{font-size:14px}.steam-games-row{grid-template-columns:82px minmax(0,1fr) auto;gap:8px;padding:7px}.steam-games-row>img{width:82px}.steam-games-row>b{font-size:10px}.steam-games-info strong{font-size:10px}.steam-games-heading h3{font-size:15px}}
+
+
+/* Temas estacionales automáticos: la identidad base de Nekolive usa lavanda. */
+:root{
+  --purple:#b9a0ff;
+  --pink:#e7a6d8;
+  --line:rgba(205,188,255,.17);
+  --season-accent:#b9a0ff;
+  --season-soft:#e2d8ff;
+  --season-glow:rgba(185,160,255,.22);
+}
+html[data-theme] .ambient-one{background:var(--season-accent)}
+html[data-theme] .ambient-two{background:var(--season-glow)}
+html[data-theme] .brand-mark{border-color:var(--season-accent);color:var(--season-soft);box-shadow:0 0 18px var(--season-glow)}
+html[data-theme] .accent,
+html[data-theme] .eyebrow,
+html[data-theme] .text-link,
+html[data-theme] .arrow,
+html[data-theme] .social-icon,
+html[data-theme] .channel-label,
+html[data-theme] .gallery-tile span,
+html[data-theme] .community-orb{color:var(--season-soft)}
+html[data-theme] .pulse{background:var(--season-accent);box-shadow:0 0 12px var(--season-accent)}
+html[data-theme] .gradient-text{background-image:linear-gradient(100deg,var(--season-soft),var(--pink) 58%,var(--season-accent))}
+html[data-theme] .button-primary{background:linear-gradient(110deg,var(--season-accent),var(--pink));box-shadow:0 10px 30px var(--season-glow)}
+html[data-theme] .top-cta{color:var(--season-soft);border-color:var(--season-accent)}
+html[data-theme] .topbar nav a[aria-current="page"]{color:var(--season-soft);background:var(--season-glow);box-shadow:inset 0 0 0 1px var(--line)}
+html[data-theme] .hero-art .art-glow{background:linear-gradient(140deg,var(--season-accent),var(--pink))}
+html[data-theme] .orbit{border-color:var(--season-accent)}
+html[data-theme] .art-placeholder{border-color:var(--season-accent);background:linear-gradient(150deg,var(--season-glow),#130e1dcc)}
+html[data-theme] .placeholder-symbol{color:var(--season-soft);text-shadow:0 0 40px var(--season-accent)}
+html[data-theme] .floating-tag{color:var(--season-soft);border-color:var(--line)}
+html[data-theme] .social-card:hover,
+html[data-theme] .channel-card:hover{border-color:var(--season-accent)}
+html[data-theme] .channel-symbol,
+html[data-theme] .about-panel-heading>span{color:var(--season-soft);background:var(--season-glow)}
+html[data-theme] .community-card{border-color:var(--line);background:radial-gradient(ellipse at 50% 0%,var(--season-glow),transparent 65%),linear-gradient(130deg,#1c1329,#100c17)}
+html[data-theme] .community-orb{text-shadow:0 0 25px var(--season-accent)}
+html[data-theme] .page-panel{scrollbar-color:var(--season-accent) #120d19}
+html[data-theme="christmas"]{--season-accent:#d66c82;--season-soft:#e7d8a8;--pink:#7eae91;--season-glow:rgba(214,108,130,.22);--line:rgba(224,198,151,.2)}
+html[data-theme="winter"]{--season-accent:#91bde8;--season-soft:#d7eaff;--pink:#b8a8e8;--season-glow:rgba(145,189,232,.22);--line:rgba(185,213,245,.18)}
+html[data-theme="valentine"]{--season-accent:#e58bb8;--season-soft:#f5c9df;--pink:#b9a0ff;--season-glow:rgba(229,139,184,.22)}
+html[data-theme="spring"]{--season-accent:#a6c98d;--season-soft:#e0edc8;--pink:#e9a8c7;--season-glow:rgba(166,201,141,.2)}
+html[data-theme="rain"]{--season-accent:#83b8c9;--season-soft:#cce7e8;--pink:#b5a9e8;--season-glow:rgba(131,184,201,.2)}
+html[data-theme="bloom"]{--season-accent:#d99cbb;--season-soft:#f0d3e1;--pink:#b8a4e8;--season-glow:rgba(217,156,187,.2)}
+html[data-theme="summer"]{--season-accent:#66c8c3;--season-soft:#c7f0e8;--pink:#e8a7c3;--season-glow:rgba(102,200,195,.2)}
+html[data-theme="ocean"]{--season-accent:#65aeca;--season-soft:#c7e8f4;--pink:#a9a1e8;--season-glow:rgba(101,174,202,.22)}
+html[data-theme="sunset"]{--season-accent:#e39a75;--season-soft:#f5d2a8;--pink:#d99bc1;--season-glow:rgba(227,154,117,.2)}
+html[data-theme="autumn"]{--season-accent:#c78b58;--season-soft:#efd2a4;--pink:#bd9ab9;--season-glow:rgba(199,139,88,.2)}
+html[data-theme="halloween"]{--season-accent:#d88745;--season-soft:#e4b5ff;--pink:#a879d2;--season-glow:rgba(216,135,69,.22)}
+html[data-theme="harvest"]{--season-accent:#c6a15f;--season-soft:#f0dfb4;--pink:#c99ab9;--season-glow:rgba(198,161,95,.2)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
