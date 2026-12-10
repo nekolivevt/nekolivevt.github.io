@@ -56,7 +56,7 @@ jobs:
             for attempt in 1 2 3; do
               git pull --rebase origin main
               if git push; then
-                exit 0
+                break
               fi
               echo "Push rechazado por una actualización simultánea; reintentando ($attempt/3)..."
               sleep $((attempt * 3))
