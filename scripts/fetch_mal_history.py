@@ -121,6 +121,26 @@ def fetch_html():
     raise RuntimeError(f"No se pudo descargar el historial público de MAL: {last_error}")
 
 
+def fetch_anime_image(anime_id):
+    """Return the anime cover URL from Jikan's public metadata endpoint."""
+    if not anime_id:
+        return ""
+    request = urllib.request.Request(
+        f"https://api.jikan.moe/v4/anime/{anime_id}",
+        headers={"User-Agent": "NekoliveVT-site/1.0 (public MyAnimeList history thumbnails)"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            payload = json.loads(response.read().decode("utf-8", "replace"))
+        images = payload.get("data", {}).get("images", {})
+        webp = images.get("webp", {})
+        jpg = images.get("jpg", {})
+        return webp.get("large_image_url") or webp.get("image_url") or jpg.get("large_image_url") or jpg.get("image_url") or ""
+    except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError) as error:
+        print(f"No se pudo obtener la miniatura de MAL ID {anime_id}: {error}")
+        return ""
+
+
 def scrape_history():
     html = fetch_html()
     parser = HistoryParser()
@@ -131,6 +151,7 @@ def scrape_history():
 
     now = datetime.now(UTC)
     results = []
+    image_cache = {}
     for row in parser.rows:
         anime_link = next(
             (link for link in row["links"] if re.search(r"^/anime/\d+", urlparse(link["href"]).path) or re.search(r"(?:^|/)anime\.php\?id=\d+", link["href"])),
@@ -161,11 +182,16 @@ def scrape_history():
         anime_id_match = re.search(r"(?:/anime/|anime\.php\?id=)(\d+)", anime_link["href"])
         anime_id = int(anime_id_match.group(1)) if anime_id_match else None
         href = f"https://myanimelist.net/anime/{anime_id}" if anime_id else urljoin("https://myanimelist.net", anime_link["href"])
+        if anime_id not in image_cache:
+            image_cache[anime_id] = fetch_anime_image(anime_id)
+            time.sleep(0.4)  # Stay within Jikan's public rate limit.
+        image_url = image_cache[anime_id]
         results.append({
             "entry": {
                 "mal_id": anime_id,
                 "name": title,
                 "url": href,
+                "imageUrl": image_url,
             },
             "increment": 1,
             "episode": episode_match.group(1),
