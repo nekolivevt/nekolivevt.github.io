@@ -177,12 +177,12 @@ async function loadAnimeWidget() {
     container.innerHTML =
       syncBanner +
       '<div class="anime-stats-grid">' + cards + '</div>' +
-      '<div class="anime-widget-heading"><h3>Historial de episodios</h3><span>Últimos 10 registros</span></div>' +
-      (historyEntries ? '<div class="anime-updates">' + historyEntries + '</div>' : '<p class="anime-empty">Todavía no hay registros de episodios disponibles para mostrar.</p>') +
-      '<div class="anime-widget-foot"><span>' + safe(historyRefresh) + '</span><a href="https://myanimelist.net/history/NekoLiveVT/anime" target="_blank" rel="noopener noreferrer">Ver historial completo ↗</a></div>' +
-      '<div class="anime-widget-heading" style="margin-top:28px"><h3>Actividad reciente</h3><span>Últimas actualizaciones de MAL</span></div>' +
+      '<div class="anime-widget-heading"><h3>Actividad reciente</h3><span>Últimas actualizaciones de MAL</span></div>' +
       (recent ? '<div class="anime-updates">' + recent + '</div>' : '<p class="anime-empty">No hay actualizaciones públicas para mostrar.</p>') +
-      '<div class="anime-widget-foot"><span>' + safe(refreshed) + '</span><a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">Abrir perfil completo ↗</a></div>';
+      '<div class="anime-widget-foot"><span>' + safe(refreshed) + '</span><a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">Abrir perfil completo ↗</a></div>' +
+      '<div class="anime-widget-heading" style="margin-top:28px"><h3>Historial de episodios</h3><span>Últimos 10 registros</span></div>' +
+      (historyEntries ? '<div class="anime-updates">' + historyEntries + '</div>' : '<p class="anime-empty">Todavía no hay registros de episodios disponibles para mostrar.</p>') +
+      '<div class="anime-widget-foot"><span>' + safe(historyRefresh) + '</span><a href="https://myanimelist.net/history/NekoLiveVT/anime" target="_blank" rel="noopener noreferrer">Ver historial completo ↗</a></div>';
   } catch (error) {
     animeWidgetLoaded = false;
     container.innerHTML = '<p class="anime-error">No se pudo cargar la actividad en este momento. Puedes consultar mi perfil directamente en <a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">MyAnimeList ↗</a>.</p>';
