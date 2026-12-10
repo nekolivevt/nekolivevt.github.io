@@ -113,16 +113,26 @@ async function loadAnimeWidget() {
   };
 
   try {
-    const [profileResponse, historyResponse, checkResponse] = await Promise.all([
-      fetch('data/mal-profile.json?cache=' + Date.now(), { cache: 'no-store' }),
-      fetch('data/mal-history.json?cache=' + Date.now(), { cache: 'no-store' }),
-      fetch('data/mal-check.json?cache=' + Date.now(), { cache: 'no-store' })
+    const fetchJson = async (path, fallback, required = false) => {
+      try {
+        const response = await fetch(path + '?cache=' + Date.now(), { cache: 'no-store' });
+        if (!response.ok) {
+          if (required) throw new Error('No se pudo consultar el perfil público de MyAnimeList.');
+          return fallback;
+        }
+        return await response.json();
+      } catch (error) {
+        if (required) throw error;
+        return fallback;
+      }
+    };
+    // El perfil es la fuente principal; el historial y la fecha de chequeo
+    // son complementarios y no deben impedir que se muestren las estadísticas.
+    const [profilePayload, historyPayload, checkPayload] = await Promise.all([
+      fetchJson('data/mal-profile.json', null, true),
+      fetchJson('data/mal-history.json', { entries: [] }),
+      fetchJson('data/mal-check.json', {})
     ]);
-    if (!profileResponse.ok) throw new Error('No se pudo consultar el perfil público de MyAnimeList.');
-    const profilePayload = await profileResponse.json();
-    let historyPayload = { entries: [] };
-    if (historyResponse.ok) historyPayload = await historyResponse.json();
-    const checkPayload = checkResponse.ok ? await checkResponse.json() : {};
 
     const stats = profilePayload.stats || {};
     const updates = Array.isArray(profilePayload.updates) ? profilePayload.updates : [];
