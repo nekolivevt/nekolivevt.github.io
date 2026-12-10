@@ -50,7 +50,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (id === 'galeria') loadSociableKitFeed();
     if (id === 'anime') loadAnimeWidget();
     if (id === 'calendario') { loadTwitchCalendar(); loadTwitchGames(); }
-    if (id === 'juegos') { loadTwitchGames(); loadSteamGames(); }
+    if (id === 'juegos') { loadTwitchGames(); loadSteamGames(); loadSteamWishlist(); }
     if (id === 'canales') loadYouTubeStats();
   }
 
@@ -558,3 +558,44 @@ async function loadSteamGames() {
     updated.textContent='Pendiente de configuración.';
   }
 }
+
+let steamWishlistLoaded = false;
+async function loadSteamWishlist() {
+  const list = document.getElementById('steam-wishlist-list');
+  if (!list || steamWishlistLoaded) return;
+  steamWishlistLoaded = true;
+  const safeWishlist = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  try {
+    const response = await fetch('data/steam-wishlist.json?cache=' + Date.now(), {cache:'no-store'});
+    if (!response.ok) throw new Error('Wishlist no disponible');
+    const data = await response.json();
+    const games = Array.isArray(data.games) ? data.games : [];
+    if (!games.length) {
+      list.innerHTML = '<p class="twitch-calendar-empty">La wishlist está vacía o Steam no permitió consultar sus datos. Puedes abrirla directamente en Steam.</p>';
+    } else {
+      list.innerHTML = '<div class="steam-wishlist-grid">' + games.map(game => {
+        const image = /^https:\/\//.test(game.headerImage || '') ? game.headerImage : '';
+        const url = /^https:\/\//.test(game.storeUrl || '') ? game.storeUrl : 'https://store.steampowered.com/wishlist/id/nekolivevt/';
+        return '<a class="steam-wishlist-card" href="' + safeWishlist(url) + '" target="_blank" rel="noopener noreferrer">' +
+          (image ? '<img src="' + safeWishlist(image) + '" alt="" loading="lazy">' : '') +
+          '<strong>' + safeWishlist(game.name || 'Juego de Steam') + '</strong><span>Ver en Steam ↗</span></a>';
+      }).join('') + '</div>';
+    }
+  } catch (error) {
+    steamWishlistLoaded = false;
+    list.innerHTML = '<p class="twitch-calendar-empty">No se pudo cargar la wishlist. También puedes consultarla en <a href="https://store.steampowered.com/wishlist/id/nekolivevt/" target="_blank" rel="noopener noreferrer">Steam ↗</a>.</p>';
+  }
+}
+
+document.getElementById('steam-friend-copy')?.addEventListener('click', async () => {
+  const button = document.getElementById('steam-friend-copy');
+  try {
+    await navigator.clipboard.writeText('797991948');
+    if (button) {
+      button.textContent = '¡Copiado!';
+      window.setTimeout(() => button.textContent = 'Copiar código', 1800);
+    }
+  } catch (error) {
+    if (button) button.textContent = '797991948';
+  }
+});
