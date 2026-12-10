@@ -10,6 +10,7 @@ on:
       - ".github/workflows/steam-games.yml"
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: steam-games-sync
   cancel-in-progress: false
@@ -53,6 +54,8 @@ jobs:
             git commit -m "Update Steam playtime library"
             if git push origin HEAD:main; then
               echo "Biblioteca de Steam guardada correctamente."
+              gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+              echo "Reconstrucción de GitHub Pages solicitada."
               exit 0
             fi
 
