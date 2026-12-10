@@ -1,7 +1,7 @@
 // Aplica el tema del mes según la fecha local del visitante.
 function applySeasonalTheme() {
   const themes = [
-    'winter', 'winter', 'spring', 'rain', 'bloom', 'summer',
+    'winter', 'valentine', 'spring', 'rain', 'bloom', 'summer',
     'summer', 'ocean', 'autumn', 'halloween', 'harvest', 'christmas'
   ];
   const month = new Date().getMonth();
@@ -10,7 +10,7 @@ function applySeasonalTheme() {
   const themeColor = document.querySelector('meta[name="theme-color"]');
   if (themeColor) {
     const colors = {
-      winter: '#91bde8', spring: '#a6c98d', rain: '#83b8c9',
+      winter: '#91bde8', valentine: '#e58bb8', spring: '#a6c98d', rain: '#83b8c9',
       bloom: '#d99cbb', summer: '#66c8c3', ocean: '#65aeca',
       autumn: '#c78b58', halloween: '#d88745', harvest: '#c6a15f',
       christmas: '#d66c82'
