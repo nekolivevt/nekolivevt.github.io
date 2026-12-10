@@ -1,3 +1,29 @@
+// Aplica el tema del mes según la fecha local del visitante.
+function applySeasonalTheme() {
+  const themes = [
+    'winter', 'winter', 'spring', 'rain', 'bloom', 'summer',
+    'summer', 'ocean', 'autumn', 'halloween', 'harvest', 'christmas'
+  ];
+  const month = new Date().getMonth();
+  const theme = themes[month] || 'winter';
+  document.documentElement.dataset.theme = theme;
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) {
+    const colors = {
+      winter: '#91bde8', spring: '#a6c98d', rain: '#83b8c9',
+      bloom: '#d99cbb', summer: '#66c8c3', ocean: '#65aeca',
+      autumn: '#c78b58', halloween: '#d88745', harvest: '#c6a15f',
+      christmas: '#d66c82'
+    };
+    themeColor.setAttribute('content', colors[theme] || '#b9a0ff');
+  }
+}
+applySeasonalTheme();
+window.addEventListener('focus', applySeasonalTheme);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) applySeasonalTheme();
+});
+
 document.getElementById('year').textContent = new Date().getFullYear();
 
 (() => {
