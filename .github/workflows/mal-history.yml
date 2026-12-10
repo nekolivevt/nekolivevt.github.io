@@ -9,6 +9,7 @@ on:
       - main
     paths:
       - "scripts/fetch_mal_history.py"
+      - "scripts/fetch_mal_rss.py"
       - "scripts/fetch_mal_profile.py"
       - ".github/workflows/mal-history.yml"
 
