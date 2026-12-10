@@ -24,7 +24,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (id === 'galeria') loadSociableKitFeed();
     if (id === 'anime') loadAnimeWidget();
     if (id === 'calendario') loadTwitchCalendar();
-    if (id === 'juegos') loadTwitchGames();
+    if (id === 'juegos') { loadTwitchGames(); loadSteamGames(); }
     if (id === 'canales') loadYouTubeStats();
   }
 
@@ -451,3 +451,43 @@ async function loadYouTubeStats() {
 document.querySelector('.back-to-top')?.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
+
+
+/* Biblioteca de Steam y horas jugadas */
+let steamGamesLoaded = false;
+async function loadSteamGames() {
+  const summary = document.getElementById('steam-games-summary');
+  const list = document.getElementById('steam-games-list');
+  const updated = document.getElementById('steam-games-updated');
+  if (!summary || !list || steamGamesLoaded) return;
+  steamGamesLoaded = true;
+  const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const number = value => new Intl.NumberFormat('es-MX',{maximumFractionDigits:1}).format(value);
+  const hours = minutes => number((Number(minutes)||0)/60)+' h';
+  try {
+    const response = await fetch('data/steam-games.json?cache='+Date.now(),{cache:'no-store'});
+    if (!response.ok) throw new Error('No se encontró el archivo de Steam.');
+    const data = await response.json();
+    const games = Array.isArray(data.games) ? data.games : [];
+    const totalMinutes = Number(data.totalPlaytimeMinutes)||games.reduce((sum,game)=>sum+(Number(game.playtimeForever)||0),0);
+    const top = games[0];
+    summary.innerHTML = [
+      ['JUEGOS REGISTRADOS',number(games.length)],
+      ['HORAS TOTALES',hours(totalMinutes)],
+      ['MÁS JUGADO',top?safe(top.name):'—']
+    ].map(([label,value])=>'<article><small>'+label+'</small><strong>'+value+'</strong></article>').join('');
+    list.innerHTML = games.length ? '<div class="steam-games-ranking">'+games.map((game,index)=>{
+      const minutes=Number(game.playtimeForever)||0;
+      const recent=Number(game.playtimeTwoWeeks)||0;
+      const image=/^https:\/\/cdn\.akamai\.steamstatic\.com\//.test(game.headerImage||'')?game.headerImage:'';
+      return '<article class="steam-games-row">'+(image?'<img src="'+safe(image)+'" alt="" loading="lazy">':'<span class="steam-games-rank">'+(index+1)+'</span>')+'<div class="steam-games-info"><strong>'+safe(game.name||'Juego de Steam')+'</strong><div class="steam-games-track"><span style="width:'+Math.max(1,minutes/Math.max(1,Number(top?.playtimeForever)||1)*100)+'%"></span></div><small>'+(recent?'Últimas 2 semanas: '+hours(recent):'Sin actividad reciente registrada')+'</small></div><b>'+hours(minutes)+'</b></article>';
+    }).join('')+'</div>' : '<p class="twitch-calendar-empty">No hay juegos con tiempo registrado. Comprueba que los detalles de juegos de tu perfil de Steam sean públicos.</p>';
+    const stamp=data.fetchedAt?new Date(data.fetchedAt):null;
+    updated.textContent=stamp&&!Number.isNaN(stamp.getTime())?'Última sincronización: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp)+' · Actualización cada hora':'Actualización automática cada hora.';
+  } catch(error) {
+    steamGamesLoaded=false;
+    summary.innerHTML='<article><small>BIBLIOTECA DE STEAM</small><strong>—</strong></article>';
+    list.innerHTML='<p class="twitch-calendar-empty">No se pudieron cargar las horas jugadas. La sincronización necesita configurarse primero.</p>';
+    updated.textContent='Pendiente de configuración.';
+  }
+}
