@@ -571,7 +571,7 @@ async function loadSteamWishlist() {
     const data = await response.json();
     const games = Array.isArray(data.games) ? data.games : [];
     if (!games.length) {
-      list.innerHTML = '<p class="twitch-calendar-empty">Steam no devolvió los juegos de la wishlist. Si la lista es privada, cambia su visibilidad a pública. También puedes consultarla en <a href="https://store.steampowered.com/wishlist/id/nekolivevt/" target="_blank" rel="noopener noreferrer">Steam ↗</a>.</p>';
+      list.innerHTML = '<p class="twitch-calendar-empty"><a href="https://store.steampowered.com/wishlist/id/nekolivevt/" target="_blank" rel="noopener noreferrer">Ver wishlist en Steam ↗</a></p>';
     } else {
       list.innerHTML = '<div class="steam-wishlist-grid">' + games.map(game => {
         const image = /^https:\/\//.test(game.headerImage || '') ? game.headerImage : '';
