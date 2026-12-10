@@ -1,12 +1,12 @@
 {
   "username": "NekoLiveVT",
-  "checkedAt": "2026-12-10T17:36:05Z",
+  "checkedAt": "2026-12-10T17:37:31Z",
   "feeds": {
     "rw": {
       "type": "rw",
       "source": "https://myanimelist.net/rss.php?type=rw&u=NekoLiveVT",
       "title": "NekoLiveVT's Anime from MyAnimeList.net",
-      "fetchedAt": "2026-12-10T17:36:05Z",
+      "fetchedAt": "2026-12-10T17:37:31Z",
       "items": [
         {
           "title": "Dr. Stone: Science Future - TV",
@@ -136,7 +136,7 @@
       "type": "rwe",
       "source": "https://myanimelist.net/rss.php?type=rwe&u=NekoLiveVT",
       "title": "NekoLiveVT's Recently Watched Anime from MyAnimeList.net",
-      "fetchedAt": "2026-12-10T17:36:05Z",
+      "fetchedAt": "2026-12-10T17:37:31Z",
       "items": [
         {
           "title": "Dr. Stone: Science Future",
@@ -306,7 +306,7 @@
       "type": "rm",
       "source": "https://myanimelist.net/rss.php?type=rm&u=NekoLiveVT",
       "title": "NekoLiveVT's Manga from MyAnimeList.net",
-      "fetchedAt": "2026-12-10T17:36:06Z",
+      "fetchedAt": "2026-12-10T17:37:32Z",
       "items": [
         {
           "title": "One Piece - Manga",
@@ -364,7 +364,7 @@
       "type": "rrm",
       "source": "https://myanimelist.net/rss.php?type=rrm&u=NekoLiveVT",
       "title": "NekoLiveVT's Recently Read Manga from MyAnimeList.net",
-      "fetchedAt": "2026-12-10T17:36:06Z",
+      "fetchedAt": "2026-12-10T17:37:32Z",
       "items": [
         {
           "title": "One Piece",
