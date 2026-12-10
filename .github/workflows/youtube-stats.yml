@@ -1,13 +1,6 @@
 name: Sync YouTube channel statistics
 on:
-  schedule:
-    - cron: "37 * * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/fetch_youtube_stats.py"
-      - ".github/workflows/youtube-stats.yml"
 permissions:
   contents: write
   pages: write
