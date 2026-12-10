@@ -1,6 +1,6 @@
 {
   "username": "NekoLiveVT",
-  "checkedAt": "2026-12-10T17:37:31Z",
+  "checkedAt": "2026-12-10T23:03:50Z",
   "feeds": {
     "rw": {
       "type": "rw",
@@ -130,7 +130,8 @@
         }
       ],
       "status": "ok",
-      "lastError": ""
+      "lastError": "",
+      "lastCheckedAt": "2026-12-10T23:03:50Z"
     },
     "rwe": {
       "type": "rwe",
@@ -300,7 +301,8 @@
         }
       ],
       "status": "ok",
-      "lastError": ""
+      "lastError": "",
+      "lastCheckedAt": "2026-12-10T23:03:50Z"
     },
     "rm": {
       "type": "rm",
@@ -358,7 +360,8 @@
         }
       ],
       "status": "ok",
-      "lastError": ""
+      "lastError": "",
+      "lastCheckedAt": "2026-12-10T23:03:50Z"
     },
     "rrm": {
       "type": "rrm",
@@ -528,7 +531,8 @@
         }
       ],
       "status": "ok",
-      "lastError": ""
+      "lastError": "",
+      "lastCheckedAt": "2026-12-10T23:03:50Z"
     }
   }
 }
