@@ -113,14 +113,16 @@ async function loadAnimeWidget() {
   };
 
   try {
-    const [profileResponse, historyResponse] = await Promise.all([
+    const [profileResponse, historyResponse, checkResponse] = await Promise.all([
       fetch('data/mal-profile.json?cache=' + Date.now(), { cache: 'no-store' }),
-      fetch('data/mal-history.json?cache=' + Date.now(), { cache: 'no-store' })
+      fetch('data/mal-history.json?cache=' + Date.now(), { cache: 'no-store' }),
+      fetch('data/mal-check.json?cache=' + Date.now(), { cache: 'no-store' })
     ]);
     if (!profileResponse.ok) throw new Error('No se pudo consultar el perfil público de MyAnimeList.');
     const profilePayload = await profileResponse.json();
     let historyPayload = { entries: [] };
     if (historyResponse.ok) historyPayload = await historyResponse.json();
+    const checkPayload = checkResponse.ok ? await checkResponse.json() : {};
 
     const stats = profilePayload.stats || {};
     const updates = Array.isArray(profilePayload.updates) ? profilePayload.updates : [];
@@ -169,10 +171,11 @@ async function loadAnimeWidget() {
 
     const profileFetchedAt = profilePayload.fetchedAt ? localDateTime(profilePayload.fetchedAt) : '';
     const historyFetchedAt = historyPayload.fetchedAt ? localDateTime(historyPayload.fetchedAt) : '';
+    const lastCheckedAt = checkPayload.checkedAt ? localDateTime(checkPayload.checkedAt) : '';
     const refreshed = profileFetchedAt ? 'Datos consultados: ' + profileFetchedAt : 'Datos públicos de MyAnimeList';
     const historyRefresh = historyFetchedAt ? 'Historial sincronizado: ' + historyFetchedAt : 'Historial de episodios';
 
-    const syncBanner = '<div class="anime-sync-banner"><span><strong>MyAnimeList:</strong> ' + safe(profileFetchedAt ? 'Actualizado ' + profileFetchedAt : 'sin fecha disponible') + '</span><span><strong>Historial:</strong> ' + safe(historyFetchedAt ? 'Actualizado ' + historyFetchedAt : 'sin fecha disponible') + '</span><small>Actualización automática cada hora</small></div>';
+    const syncBanner = '<div class="anime-sync-banner"><span><strong>Última chequeada:</strong> ' + safe(lastCheckedAt || 'pendiente de primera consulta') + '</span><span><strong>Datos del perfil:</strong> ' + safe(profileFetchedAt || 'sin fecha disponible') + '</span><span><strong>Historial:</strong> ' + safe(historyFetchedAt || 'sin fecha disponible') + '</span><small>Consulta automática cada hora. La hora de chequeo puede avanzar aunque MAL no entregue datos nuevos.</small></div>';
 
     container.innerHTML =
       syncBanner +
