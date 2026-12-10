@@ -554,3 +554,21 @@ html[data-theme="harvest"]{--season-accent:#c6a15f;--season-soft:#f0dfb4;--pink:
 .streamed-games-grid>a:hover{border-color:#b99bcf80;background:#b99bcf12}
 .streamed-games-grid>a span{flex:0 0 auto;color:#c69aff;font-size:9px;font-weight:500}
 @media(max-width:600px){.streamed-games-panel{padding:12px}.streamed-games-grid{grid-template-columns:1fr}.streamed-games-grid>a{padding:11px 12px}}
+
+
+/* Wishlist y código de amigo de Steam */
+.steam-wishlist-panel,.steam-friend-panel{margin-top:18px;padding:18px;border:1px solid #b783db35;border-radius:14px;background:linear-gradient(145deg,#171321dd,#100b18dd)}
+.steam-wishlist-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.steam-wishlist-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:9px;border:1px solid #ffffff12;border-radius:10px;background:#ffffff05;color:#ead8ff;text-decoration:none}
+.steam-wishlist-card img{display:block;width:100%;aspect-ratio:460/215;object-fit:cover;border-radius:6px}
+.steam-wishlist-card strong{font-size:11px;line-height:1.4}
+.steam-wishlist-card span{color:#c69aff;font-size:9px}
+.steam-friend-panel{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.steam-friend-panel h3{margin:0;color:#ead8ff;font:600 16px 'Space Grotesk',sans-serif}
+.steam-friend-panel h3 span{color:#c69aff}
+.steam-friend-panel p{margin:5px 0 0;color:var(--muted);font-size:10px}
+.steam-friend-code{display:flex;align-items:center;gap:10px}
+.steam-friend-code strong{color:#ead8ff;font:700 18px 'Space Grotesk',sans-serif;letter-spacing:.05em}
+.steam-friend-code button{padding:9px 12px;border:1px solid #b783db55;border-radius:8px;background:#b99bcf18;color:#ead8ff;font-size:10px;cursor:pointer}
+@media(max-width:700px){.steam-wishlist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steam-friend-panel{align-items:flex-start;flex-direction:column}.steam-friend-code{width:100%;justify-content:space-between}}
+@media(max-width:420px){.steam-wishlist-grid{grid-template-columns:1fr}}
