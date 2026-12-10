@@ -313,7 +313,7 @@ function loadTwitchCalendar(force = false) {
   fetch('data/twitch-streams.json?cache='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('No se encontró el JSON');return r.json();}).then(payload=>{
     twitchCalendarEntries=Array.isArray(payload.streams)?payload.streams:[];
     const stamp=payload.fetchedAt?new Date(payload.fetchedAt):null;
-    updated.textContent=stamp&&!Number.isNaN(stamp.getTime())?'Última sincronización: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp):'Los registros se sincronizan automáticamente cada hora desde Twitch.';
+    updated.textContent=stamp&&!Number.isNaN(stamp.getTime())?'Última sincronización: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp):'';
     renderMonth();renderStartPattern();renderVodStats();const today=dateKey(new Date());renderDetails(twitchCalendarEntries.some(x=>dateKey(x.createdAt)===today)?today:'');
   }).catch(()=>{
     twitchCalendarLoaded=false;title.textContent='Calendario no disponible';days.innerHTML='';
@@ -421,7 +421,7 @@ async function loadYouTubeStats() {
       historyBox.innerHTML = '<div class="youtube-history-heading"><h4>Historial de crecimiento</h4><p>El historial comenzará con la primera captura diaria.</p></div>';
     }
     const stamp = data.updatedAt ? new Date(data.updatedAt) : null;
-    updated.textContent = stamp && !Number.isNaN(stamp.getTime()) ? 'Última actualización: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp)+' · Frecuencia: cada hora' : 'Frecuencia: cada hora';
+    updated.textContent = stamp && !Number.isNaN(stamp.getTime()) ? 'Última actualización: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp)+'' : 'Frecuencia: cada hora';
   } catch (error) {
     youtubeStatsLoaded = false;
     summary.innerHTML = '<article class="youtube-stat"><small>ESTADÍSTICAS</small><strong>—</strong></article>';
@@ -550,7 +550,7 @@ async function loadSteamGames() {
       return '<article class="steam-games-row">'+(image?'<img src="'+safe(image)+'" alt="" loading="lazy">':'<span class="steam-games-rank">'+(index+1)+'</span>')+'<div class="steam-games-info"><strong>'+safe(game.name||'Juego de Steam')+'</strong>'+(game.familyShared?'<small class="steam-family-badge">Biblioteca familiar</small>':'')+'<div class="steam-games-track"><span style="width:'+Math.max(1,minutes/Math.max(1,Number(top?.playtimeForever)||1)*100)+'%"></span></div><small>'+(recent?'Últimas 2 semanas: '+hours(recent):'Sin actividad reciente registrada')+'</small></div><b>'+hours(minutes)+'</b></article>';
     }).join('')+'</div>' : '<p class="twitch-calendar-empty">No hay juegos con tiempo registrado. Comprueba que los detalles de juegos de tu perfil de Steam sean públicos.</p>';
     const stamp=data.fetchedAt?new Date(data.fetchedAt):null;
-    updated.textContent=stamp&&!Number.isNaN(stamp.getTime())?'Última sincronización: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp)+' · Actualización cada hora':'Actualización automática cada hora.';
+    updated.textContent=stamp&&!Number.isNaN(stamp.getTime())?'Última sincronización: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp)+'':'';
   } catch(error) {
     steamGamesLoaded=false;
     summary.innerHTML='<article><small>BIBLIOTECA DE STEAM</small><strong>—</strong></article>';
