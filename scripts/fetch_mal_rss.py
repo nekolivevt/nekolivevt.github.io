@@ -60,7 +60,7 @@ def item_image(node):
             if url.startswith("https://"):
                 return url
     description = child_text(node, {"description", "summary", "encoded"})
-    match = re.search(r'<img[^>]+src=["\\'](https://[^"\\']+)', description, re.I)
+    match = re.search(r"<img[^>]+src=['\\\"](https://[^'\\\" >]+)", description, re.I)
     return html.unescape(match.group(1)) if match else ""
 
 
