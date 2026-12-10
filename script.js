@@ -128,10 +128,11 @@ async function loadAnimeWidget() {
     };
     // El perfil es la fuente principal; el historial y la fecha de chequeo
     // son complementarios y no deben impedir que se muestren las estadísticas.
-    const [profilePayload, historyPayload, checkPayload] = await Promise.all([
+    const [profilePayload, historyPayload, checkPayload, rssPayload] = await Promise.all([
       fetchJson('data/mal-profile.json', null, true),
       fetchJson('data/mal-history.json', { entries: [] }),
-      fetchJson('data/mal-check.json', {})
+      fetchJson('data/mal-check.json', {}),
+      fetchJson('data/mal-rss.json', { feeds: {}, checkedAt: null })
     ]);
 
     const stats = profilePayload.stats || {};
@@ -154,7 +155,29 @@ async function loadAnimeWidget() {
       'Dropped': 'Abandonado',
       'Plan to Watch': 'Por ver'
     };
-    const recent = updates.slice(0,10).map(item => {
+    const rssItems = Object.values(rssPayload.feeds || {})
+      .flatMap(feed => (Array.isArray(feed.items) ? feed.items : []).map(item => ({
+        ...item,
+        feedTitle: feed.title || ('MyAnimeList · ' + (feed.type || 'RSS'))
+      })))
+      .sort((a, b) => {
+        const aDate = Date.parse(a.published || '') || 0;
+        const bDate = Date.parse(b.published || '') || 0;
+        return bDate - aDate;
+      })
+      .slice(0, 12);
+
+    const rssRecent = rssItems.map(item => {
+      const title = item.title || item.description || 'Actividad de MyAnimeList';
+      const url = safeMalLink(item.link || profileUrl);
+      const image = safeMalImage(item.image || '');
+      const dateText = item.published ? (localDateTime(item.published) || item.published) : 'Fecha no disponible';
+      const description = item.description && item.description !== title ? item.description : '';
+      const imageTag = image ? '<img src="' + image + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<span class="anime-update-placeholder" aria-hidden="true"></span>';
+      return '<article class="anime-update">' + imageTag + '<div class="anime-update-info"><small class="anime-update-source">' + safe(item.feedTitle) + '</small><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + safe(title) + '</a>' + (description ? '<small class="anime-update-description">' + safe(description) + '</small>' : '') + '<small class="anime-update-time">' + safe(dateText) + '</small></div></article>';
+    }).join('');
+
+    const profileRecent = updates.slice(0,10).map(item => {
       const entry = item.entry || item.anime || item;
       const title = entry.title || entry.name || 'Anime';
       const url = safeMalLink(entry.url || (entry.mal_id ? 'https://myanimelist.net/anime/' + encodeURIComponent(entry.mal_id) : profileUrl));
@@ -168,6 +191,7 @@ async function loadAnimeWidget() {
       const imageTag = image ? '<img src="' + image + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<span class="anime-update-placeholder" aria-hidden="true"></span>';
       return '<article class="anime-update">' + imageTag + '<div class="anime-update-info"><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + safe(title) + '</a><small>' + safe(progressText) + '</small><small class="anime-update-time">' + safe(timeText) + '</small></div><span class="anime-update-score">' + safe(score) + '</span></article>';
     }).join('');
+    const recent = rssRecent || profileRecent;
 
     const historyEntries = (Array.isArray(historyPayload.entries) ? historyPayload.entries : []).slice(0, 10).map(item => {
       const entry = item.entry || item;
@@ -181,7 +205,7 @@ async function loadAnimeWidget() {
 
     const profileFetchedAt = profilePayload.fetchedAt ? localDateTime(profilePayload.fetchedAt) : '';
     const historyFetchedAt = historyPayload.fetchedAt ? localDateTime(historyPayload.fetchedAt) : '';
-    const lastCheckedAt = checkPayload.checkedAt ? localDateTime(checkPayload.checkedAt) : '';
+    const lastCheckedAt = checkPayload.checkedAt ? localDateTime(checkPayload.checkedAt) : (rssPayload.checkedAt ? localDateTime(rssPayload.checkedAt) : '');
     const refreshed = profileFetchedAt ? 'Datos consultados: ' + profileFetchedAt : 'Datos públicos de MyAnimeList';
     const historyRefresh = historyFetchedAt ? 'Historial sincronizado: ' + historyFetchedAt : 'Historial de episodios';
 
