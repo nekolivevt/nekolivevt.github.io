@@ -317,7 +317,7 @@ function loadTwitchCalendar(force = false) {
     renderMonth();renderStartPattern();renderVodStats();const today=dateKey(new Date());renderDetails(twitchCalendarEntries.some(x=>dateKey(x.createdAt)===today)?today:'');
   }).catch(()=>{
     twitchCalendarLoaded=false;title.textContent='Calendario no disponible';days.innerHTML='';
-    details.innerHTML='<div class="twitch-calendar-details-heading"><h3>Registros del día</h3></div><p class="twitch-calendar-empty">Todavía no se han podido cargar los registros. La sincronización automática debe ejecutarse primero.</p>';
+    details.innerHTML='<div class="twitch-calendar-details-heading"><h3>Registros del día</h3></div><p class="twitch-calendar-empty">Todavía no se han podido cargar los registros.</p>';
     summary.innerHTML='<article class="twitch-calendar-stat"><small>HORAS ESTE MES</small><strong>—</strong></article><article class="twitch-calendar-stat"><small>STREAMS ESTE MES</small><strong>—</strong></article><article class="twitch-calendar-stat"><small>HORAS ESTE AÑO</small><strong>—</strong></article>';
     const pattern=document.getElementById('twitch-start-pattern');if(pattern)pattern.innerHTML='<p class="twitch-calendar-empty">No se pudo calcular la tendencia por ahora.</p>';
   });
@@ -421,7 +421,7 @@ async function loadYouTubeStats() {
       historyBox.innerHTML = '<div class="youtube-history-heading"><h4>Historial de crecimiento</h4><p>El historial comenzará con la primera captura diaria.</p></div>';
     }
     const stamp = data.updatedAt ? new Date(data.updatedAt) : null;
-    updated.textContent = stamp && !Number.isNaN(stamp.getTime()) ? 'Última actualización: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp)+'' : 'Frecuencia: cada hora';
+    updated.textContent = stamp && !Number.isNaN(stamp.getTime()) ? 'Última actualización: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp)+'' : '';
   } catch (error) {
     youtubeStatsLoaded = false;
     summary.innerHTML = '<article class="youtube-stat"><small>ESTADÍSTICAS</small><strong>—</strong></article>';
