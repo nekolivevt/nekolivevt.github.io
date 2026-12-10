@@ -43,6 +43,10 @@ jobs:
             git commit -m "Update YouTube channel statistics"
             git pull --rebase origin main
             git push
-            gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
-            echo "Reconstrucción de GitHub Pages solicitada."
           fi
+      - name: Rebuild GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+          echo "Reconstrucción de GitHub Pages solicitada."
