@@ -41,6 +41,8 @@ jobs:
         run: python scripts/fetch_mal_history.py
 
       - name: Commit updated MyAnimeList data
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
