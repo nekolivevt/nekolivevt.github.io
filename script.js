@@ -571,3 +571,69 @@ document.getElementById('steam-friend-copy')?.addEventListener('click', async ()
     if (button) button.textContent = '797991948';
   }
 });
+
+
+/* Música ambiental del sitio: volumen fijo al 25% y preferencia de silencio persistente */
+(() => {
+  const audio = new Audio('assets/%E3%83%91%E3%82%B9%E3%82%AB%E3%83%AB%20-%20Keiichi%20Okabe.mp3');
+  const storageKey = 'nekolive-site-music-muted-v1';
+  audio.loop = true;
+  audio.volume = 0.25;
+  audio.preload = 'auto';
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'site-music-toggle';
+  button.setAttribute('aria-live', 'polite');
+  document.body.appendChild(button);
+
+  let savedMuted = null;
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved === 'true') savedMuted = true;
+    else if (saved === 'false') savedMuted = false;
+  } catch (_) {}
+
+  function showState(state) {
+    const labels = {
+      playing: ['♫ Silenciar música', 'Silenciar música de fondo'],
+      muted: ['♫ Activar música', 'Activar música de fondo'],
+      blocked: ['♫ Activar música', 'El navegador bloqueó la reproducción automática. Pulsa para activar la música.']
+    };
+    const label = labels[state] || labels.muted;
+    button.textContent = label[0];
+    button.setAttribute('aria-label', label[1]);
+    button.title = label[1];
+    button.dataset.state = state;
+  }
+
+  async function playMusic() {
+    audio.muted = false;
+    audio.volume = 0.25;
+    try {
+      await audio.play();
+      try { localStorage.setItem(storageKey, 'false'); } catch (_) {}
+      showState('playing');
+    } catch (_) {
+      showState('blocked');
+    }
+  }
+
+  if (savedMuted === true) {
+    audio.muted = true;
+    showState('muted');
+  } else {
+    showState('blocked');
+    playMusic();
+  }
+
+  button.addEventListener('click', () => {
+    if (!audio.paused && !audio.muted) {
+      audio.muted = true;
+      try { localStorage.setItem(storageKey, 'true'); } catch (_) {}
+      showState('muted');
+      return;
+    }
+    playMusic();
+  });
+})();
