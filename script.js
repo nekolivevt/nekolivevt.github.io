@@ -155,8 +155,12 @@ async function loadAnimeWidget() {
       'Dropped': 'Abandonado',
       'Plan to Watch': 'Por ver'
     };
-    const rssItems = Object.values(rssPayload.feeds || {})
-      .flatMap(feed => (Array.isArray(feed.items) ? feed.items : []).map(item => ({
+    const rssItems = Object.entries(rssPayload.feeds || {})
+      // Actividad reciente muestra cambios en las listas de anime y manga.
+      // Los RSS "Recently Watched/Read" se reservan para el historial,
+      // evitando repetir aquí los mismos avances de episodios o capítulos.
+      .filter(([feedKey]) => feedKey === 'rw' || feedKey === 'rm')
+      .flatMap(([feedKey, feed]) => (Array.isArray(feed.items) ? feed.items : []).map(item => ({
         ...item,
         feedTitle: feed.title || ('MyAnimeList · ' + (feed.type || 'RSS'))
       })))
