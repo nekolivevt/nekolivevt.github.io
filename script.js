@@ -138,7 +138,7 @@ async function loadAnimeWidget() {
       const increment = Number(item.increment || 0);
       const watchedText = (item.episode ? 'Episodio ' + safe(item.episode) + ' · ' : '') + (increment === 1 ? 'Vio 1 episodio' : 'Vio ' + number(increment) + ' episodios');
       const dateText = localDateTime(item.date) || 'Fecha no disponible';
-      return '<article class="anime-update"><span class="anime-update-placeholder" aria-hidden="true"></span><div class="anime-update-info"><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + safe(title) + '</a><small>' + safe(watchedText) + '</small><small class="anime-update-time">' + safe(dateText) + '</small></div></article>';
+      return '<article class="anime-update anime-history-update"><div class="anime-update-info"><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + safe(title) + '</a><small>' + safe(watchedText) + '</small><small class="anime-update-time">' + safe(dateText) + '</small></div></article>';
     }).join('');
 
     const profileFetchedAt = profilePayload.fetchedAt ? localDateTime(profilePayload.fetchedAt) : '';
