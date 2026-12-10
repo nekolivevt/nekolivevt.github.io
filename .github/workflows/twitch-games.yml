@@ -1,13 +1,6 @@
 name: Track Twitch games and categories
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/fetch_twitch_games.py"
-      - ".github/workflows/twitch-games.yml"
 permissions:
   contents: write
 concurrency:
