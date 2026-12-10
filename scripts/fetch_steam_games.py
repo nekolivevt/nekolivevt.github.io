@@ -38,6 +38,7 @@ payload = steam_get("IPlayerService", "GetOwnedGames", {
     "steamid": steam_id,
     "include_appinfo": "true",
     "include_played_free_games": "true",
+    "include_family_licenses": "true",
 })
 response = payload.get("response", {})
 if "games" not in response:
@@ -56,6 +57,7 @@ for item in response.get("games", []):
         "name": item.get("name") or f"App {appid}",
         "playtimeForever": minutes,
         "playtimeTwoWeeks": int(item.get("playtime_2weeks", 0) or 0),
+        "familyShared": bool(item.get("family_shared", False)),
         "headerImage": f"https://cdn.akamai.steamstatic.com/steam/apps/{appid}/header.jpg" if appid else "",
         "storeUrl": f"https://store.steampowered.com/app/{appid}/" if appid else "",
     })
