@@ -1,7 +1,27 @@
 {
   "source": "https://myanimelist.net/history/NekoLiveVT/anime",
-  "fetchedAt": "2026-12-09T22:56:13Z",
+  "fetchedAt": "2026-12-10T08:01:37Z",
   "entries": [
+    {
+      "entry": {
+        "mal_id": 57592,
+        "name": "Dr. Stone: Science Future",
+        "url": "https://myanimelist.net/anime/57592"
+      },
+      "increment": 1,
+      "episode": "8",
+      "date": "2026-12-10T00:01:37Z"
+    },
+    {
+      "entry": {
+        "mal_id": 57592,
+        "name": "Dr. Stone: Science Future",
+        "url": "https://myanimelist.net/anime/57592"
+      },
+      "increment": 1,
+      "episode": "6",
+      "date": "2026-12-08T14:15:00Z"
+    },
     {
       "entry": {
         "mal_id": 57592,
@@ -81,26 +101,6 @@
       "increment": 1,
       "episode": "11",
       "date": "2026-12-01T07:22:00Z"
-    },
-    {
-      "entry": {
-        "mal_id": 56009,
-        "name": "Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku",
-        "url": "https://myanimelist.net/anime/56009"
-      },
-      "increment": 1,
-      "episode": "10",
-      "date": "2026-12-01T07:11:00Z"
-    },
-    {
-      "entry": {
-        "mal_id": 56009,
-        "name": "Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku",
-        "url": "https://myanimelist.net/anime/56009"
-      },
-      "increment": 1,
-      "episode": "9",
-      "date": "2026-12-01T07:04:00Z"
     }
   ]
 }

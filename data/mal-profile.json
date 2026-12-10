@@ -1,11 +1,11 @@
 {
   "source": "https://myanimelist.net/profile/NekoLiveVT",
-  "fetchedAt": "2026-12-09T22:56:13Z",
+  "fetchedAt": "2026-12-10T08:01:36Z",
   "stats": {
     "daysWatched": 82.4,
     "meanScore": 9.14,
     "totalEntries": 223,
-    "episodesWatched": 4838,
+    "episodesWatched": 4839,
     "watching": 4,
     "completed": 202,
     "onHold": 0,
@@ -19,11 +19,11 @@
         "url": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
         "imageUrl": "https://cdn.myanimelist.net/r/80x120/images/anime/1403/146479.jpg?s=194171cdcd8233d9d1737d8227c5831a"
       },
-      "progress": 7,
+      "progress": 8,
       "total": 12,
       "status": "Watching",
       "score": 8.0,
-      "date": "Today, 2:49 AM"
+      "date": "8 hours ago"
     },
     {
       "entry": {
