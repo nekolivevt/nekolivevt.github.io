@@ -146,7 +146,7 @@ async function loadAnimeWidget() {
     const refreshed = profileFetchedAt ? 'Datos consultados: ' + profileFetchedAt : 'Datos públicos de MyAnimeList';
     const historyRefresh = historyFetchedAt ? 'Historial sincronizado: ' + historyFetchedAt : 'Historial de episodios';
 
-    const syncBanner = '<div class="anime-sync-banner"><span><strong>MyAnimeList:</strong> ' + safe(profileFetchedAt ? 'Actualizado ' + profileFetchedAt : 'sin fecha disponible') + '</span><span><strong>Historial:</strong> ' + safe(historyFetchedAt ? 'Actualizado ' + historyFetchedAt : 'sin fecha disponible') + '</span><small>Actualización automática cada 12 horas</small></div>';
+    const syncBanner = '<div class="anime-sync-banner"><span><strong>MyAnimeList:</strong> ' + safe(profileFetchedAt ? 'Actualizado ' + profileFetchedAt : 'sin fecha disponible') + '</span><span><strong>Historial:</strong> ' + safe(historyFetchedAt ? 'Actualizado ' + historyFetchedAt : 'sin fecha disponible') + '</span><small>Actualización automática cada hora</small></div>';
 
     container.innerHTML =
       syncBanner +
@@ -246,7 +246,7 @@ function loadTwitchCalendar(force = false) {
   fetch('data/twitch-streams.json?cache='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('No se encontró el JSON');return r.json();}).then(payload=>{
     twitchCalendarEntries=Array.isArray(payload.streams)?payload.streams:[];
     const stamp=payload.fetchedAt?new Date(payload.fetchedAt):null;
-    updated.textContent=stamp&&!Number.isNaN(stamp.getTime())?'Última sincronización: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp):'Los registros se sincronizan automáticamente desde Twitch.';
+    updated.textContent=stamp&&!Number.isNaN(stamp.getTime())?'Última sincronización: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp):'Los registros se sincronizan automáticamente cada hora desde Twitch.';
     renderMonth();renderStartPattern();renderVodStats();const today=dateKey(new Date());renderDetails(twitchCalendarEntries.some(x=>dateKey(x.createdAt)===today)?today:'');
   }).catch(()=>{
     twitchCalendarLoaded=false;title.textContent='Calendario no disponible';days.innerHTML='';
@@ -354,7 +354,7 @@ async function loadYouTubeStats() {
       historyBox.innerHTML = '<div class="youtube-history-heading"><h4>Historial de crecimiento</h4><p>El historial comenzará con la primera captura diaria.</p></div>';
     }
     const stamp = data.updatedAt ? new Date(data.updatedAt) : null;
-    updated.textContent = stamp && !Number.isNaN(stamp.getTime()) ? 'Última actualización: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp)+' · Frecuencia: diaria' : 'Frecuencia: diaria';
+    updated.textContent = stamp && !Number.isNaN(stamp.getTime()) ? 'Última actualización: '+new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(stamp)+' · Frecuencia: cada hora' : 'Frecuencia: cada hora';
   } catch (error) {
     youtubeStatsLoaded = false;
     summary.innerHTML = '<article class="youtube-stat"><small>ESTADÍSTICAS</small><strong>—</strong></article>';
