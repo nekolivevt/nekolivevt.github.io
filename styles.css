@@ -72,6 +72,9 @@ main{min-height:calc(100vh - 150px)}
 .anime-widget-heading span{color:#a99ab7;font-size:10px}
 .anime-updates{display:grid;gap:10px}
 .anime-update{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#ffffff06}
+.anime-history-update{padding:8px 2px;border:0;border-bottom:1px solid #ffffff12;border-radius:0;background:transparent}
+.anime-history-update:last-child{border-bottom:0}
+.anime-history-update img{width:48px;height:64px;flex:0 0 48px;border-radius:7px}
 .anime-update img{width:48px;height:64px;flex:0 0 48px;object-fit:cover;border-radius:7px;background:#281a37}
 .anime-update-info{min-width:0;flex:1}
 .anime-update-info a{display:block;overflow:hidden;color:#ead8ff;font-size:13px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
@@ -79,7 +82,7 @@ main{min-height:calc(100vh - 150px)}
 .anime-update-score{flex:0 0 auto;color:#d7adff;font:600 13px 'Space Grotesk',sans-serif}
 .anime-widget-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:17px;color:#8d819a;font-size:10px}
 .anime-widget-foot a{color:#d2a9ff;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:600px){.anime-widget-shell{padding:12px;min-height:240px}.anime-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.anime-stat{padding:13px 11px}.anime-stat strong{font-size:21px}.anime-update{gap:10px;padding:9px}.anime-update img{width:42px;height:58px;flex-basis:42px}.anime-update-info a{font-size:11px}.anime-update-score{font-size:11px}}
+@media(max-width:600px){.anime-widget-shell{padding:12px;min-height:240px}.anime-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.anime-stat{padding:13px 11px}.anime-stat strong{font-size:21px}.anime-update{gap:10px;padding:9px}.anime-update img{width:42px;height:58px;flex-basis:42px}.anime-history-update{padding:7px 0}.anime-update-info a{font-size:11px}.anime-update-score{font-size:11px}}
 
 
 /* Secciones Acerca de y Apoyo */
