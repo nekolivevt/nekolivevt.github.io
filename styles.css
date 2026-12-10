@@ -439,3 +439,29 @@ main {
 .anime-sync-banner strong{color:#ecd9ff}
 .anime-sync-banner small{margin-left:auto;color:#a99ab7;font-size:10px}
 @media(max-width:600px){.anime-sync-banner{display:grid;gap:3px}.anime-sync-banner small{margin:3px 0 0}}
+
+
+/* Biblioteca Steam dentro de la pestaña Juegos */
+.steam-games-panel{margin-top:18px;padding:18px;border:1px solid #b783db35;border-radius:14px;background:linear-gradient(145deg,#171321dd,#100b18dd)}
+.steam-games-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.steam-games-heading h3{margin:0;color:#ead8ff;font:600 17px 'Space Grotesk',sans-serif}
+.steam-games-heading h3 span{color:#c69aff}
+.steam-games-heading p{margin:5px 0 0;color:var(--muted);font-size:10px}
+.steam-games-heading>a{flex:0 0 auto;color:#d2a9ff;font-size:10px;text-decoration:underline;text-underline-offset:3px}
+.steam-games-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.steam-games-summary article{min-width:0;padding:13px;border:1px solid #b783db30;border-radius:10px;background:#ffffff06}
+.steam-games-summary small{display:block;color:#a99ab7;font-size:8px;font-weight:700;letter-spacing:.08em}
+.steam-games-summary strong{display:block;margin-top:7px;color:#ead8ff;font:700 17px 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
+.steam-games-list{margin-top:13px}
+.steam-games-ranking{display:grid;gap:8px}
+.steam-games-row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:11px;padding:9px;border:1px solid #ffffff12;border-radius:9px;background:#ffffff05}
+.steam-games-row>img{display:block;width:110px;aspect-ratio:460/215;object-fit:cover;border-radius:5px}
+.steam-games-rank{color:#b99bcf;text-align:center;font:600 12px 'Space Grotesk',sans-serif}
+.steam-games-info{min-width:0}
+.steam-games-info strong{display:block;color:#ead8ff;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+.steam-games-info small{display:block;margin-top:5px;color:#a99ab7;font-size:9px}
+.steam-games-row>b{color:#d7adff;font:600 11px 'Space Grotesk',sans-serif;white-space:nowrap}
+.steam-games-track{height:5px;margin-top:7px;overflow:hidden;border-radius:99px;background:#ffffff12}
+.steam-games-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8750bc,#d49aff)}
+.steam-games-updated{margin:12px 0 0;color:#91839e;text-align:center;font-size:9px}
+@media(max-width:600px){.steam-games-panel{padding:12px}.steam-games-summary{gap:6px}.steam-games-summary article{padding:10px 8px}.steam-games-summary small{font-size:7px}.steam-games-summary strong{font-size:14px}.steam-games-row{grid-template-columns:82px minmax(0,1fr) auto;gap:8px;padding:7px}.steam-games-row>img{width:82px}.steam-games-row>b{font-size:10px}.steam-games-info strong{font-size:10px}.steam-games-heading h3{font-size:15px}}
