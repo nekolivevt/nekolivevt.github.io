@@ -72,7 +72,7 @@ main{min-height:calc(100vh - 150px)}
 .anime-widget-heading span{color:#a99ab7;font-size:10px}
 .anime-updates{display:grid;gap:10px}
 .anime-update{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#ffffff06}
-.anime-history-update{padding:8px 2px;border:0;border-bottom:1px solid #ffffff12;border-radius:0;background:transparent}
+.anime-history-update{gap:0;padding:8px 2px;border:0;border-bottom:1px solid #ffffff12;border-radius:0;background:transparent}
 .anime-history-update:last-child{border-bottom:0}
 .anime-history-update img{width:48px;height:64px;flex:0 0 48px;border-radius:7px}
 .anime-update img{width:48px;height:64px;flex:0 0 48px;object-fit:cover;border-radius:7px;background:#281a37}
