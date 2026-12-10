@@ -1,13 +1,6 @@
 name: Sync Twitch stream calendar
 on:
-  schedule:
-    - cron: "25 * * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/fetch_twitch_streams.py"
-      - ".github/workflows/twitch-calendar.yml"
 permissions:
   contents: write
 concurrency:
