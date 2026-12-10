@@ -85,7 +85,6 @@ games.sort(key=lambda game: (-game["playtimeForever"], game["name"].casefold()))
 now = datetime.now(timezone.utc)
 data = {
     "fetchedAt": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
-    "steamId": steam_id,
     "gameCount": len(games),
     "totalPlaytimeMinutes": sum(game["playtimeForever"] for game in games),
     "games": games,
