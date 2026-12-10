@@ -453,7 +453,7 @@ main {
 .steam-games-summary small{display:block;color:#a99ab7;font-size:8px;font-weight:700;letter-spacing:.08em}
 .steam-games-summary strong{display:block;margin-top:7px;color:#ead8ff;font:700 17px 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
 .steam-games-list{margin-top:13px}
-.steam-games-ranking{display:grid;gap:8px}
+.steam-games-ranking{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .steam-games-row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:11px;padding:9px;border:1px solid #ffffff12;border-radius:9px;background:#ffffff05}
 .steam-games-row>img{display:block;width:110px;aspect-ratio:460/215;object-fit:cover;border-radius:5px}
 .steam-games-rank{color:#b99bcf;text-align:center;font:600 12px 'Space Grotesk',sans-serif}
@@ -464,4 +464,4 @@ main {
 .steam-games-track{height:5px;margin-top:7px;overflow:hidden;border-radius:99px;background:#ffffff12}
 .steam-games-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8750bc,#d49aff)}
 .steam-games-updated{margin:12px 0 0;color:#91839e;text-align:center;font-size:9px}
-@media(max-width:600px){.steam-games-panel{padding:12px}.steam-games-summary{gap:6px}.steam-games-summary article{padding:10px 8px}.steam-games-summary small{font-size:7px}.steam-games-summary strong{font-size:14px}.steam-games-row{grid-template-columns:82px minmax(0,1fr) auto;gap:8px;padding:7px}.steam-games-row>img{width:82px}.steam-games-row>b{font-size:10px}.steam-games-info strong{font-size:10px}.steam-games-heading h3{font-size:15px}}
+@media(max-width:600px){.steam-games-ranking{grid-template-columns:1fr}.steam-games-panel{padding:12px}.steam-games-summary{gap:6px}.steam-games-summary article{padding:10px 8px}.steam-games-summary small{font-size:7px}.steam-games-summary strong{font-size:14px}.steam-games-row{grid-template-columns:82px minmax(0,1fr) auto;gap:8px;padding:7px}.steam-games-row>img{width:82px}.steam-games-row>b{font-size:10px}.steam-games-info strong{font-size:10px}.steam-games-heading h3{font-size:15px}}
