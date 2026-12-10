@@ -213,7 +213,7 @@ async function loadAnimeWidget() {
     const refreshed = profileFetchedAt ? 'Datos consultados: ' + profileFetchedAt : 'Datos públicos de MyAnimeList';
     const historyRefresh = historyFetchedAt ? 'Historial sincronizado: ' + historyFetchedAt : 'Historial de episodios';
 
-    const syncBanner = '<div class="anime-sync-banner"><span><strong>Última chequeada:</strong> ' + safe(lastCheckedAt || 'pendiente de primera consulta') + '</span><span><strong>Datos del perfil:</strong> ' + safe(profileFetchedAt || 'sin fecha disponible') + '</span><span><strong>Historial:</strong> ' + safe(historyFetchedAt || 'sin fecha disponible') + '</span><small>Consulta automática cada hora. La hora de chequeo puede avanzar aunque MAL no entregue datos nuevos.</small></div>';
+    const syncBanner = '<div class="anime-sync-banner"><span><strong>Última chequeada:</strong> ' + safe(lastCheckedAt || 'pendiente de primera consulta') + '</span><span><strong>Datos del perfil:</strong> ' + safe(profileFetchedAt || 'sin fecha disponible') + '</span><span><strong>Historial:</strong> ' + safe(historyFetchedAt || 'sin fecha disponible') + '</span></div>';
 
     container.innerHTML =
       syncBanner +
