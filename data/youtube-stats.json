@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-09T22:53:28Z",
+  "updatedAt": "2026-12-10T08:01:34Z",
   "channels": [
     {
       "id": "UCNksY1LyJ4ntepqUY5Xw-IQ",
       "name": "Nekolive Akuma",
       "url": "https://www.youtube.com/@nekolivevt",
-      "views": 737219,
+      "views": 739909,
       "subscribers": 7100,
       "videos": 641,
       "hiddenSubscriberCount": false
@@ -14,8 +14,8 @@
       "id": "UC9g-XYbnYCXE0tQV_qASubA",
       "name": "Nekolive Black Lilith",
       "url": "https://www.youtube.com/@nekoliveVTBlack",
-      "views": 118469,
-      "subscribers": 1340,
+      "views": 118480,
+      "subscribers": 1350,
       "videos": 118,
       "hiddenSubscriberCount": false
     },
@@ -23,8 +23,8 @@
       "id": "UCGaDzCRN4rH_X0FVWc4FCOg",
       "name": "Nekolive VODs y Gameplays",
       "url": "https://www.youtube.com/@nekoliveVODs",
-      "views": 22727,
-      "subscribers": 807,
+      "views": 23461,
+      "subscribers": 808,
       "videos": 159,
       "hiddenSubscriberCount": false
     },
@@ -33,15 +33,15 @@
       "name": "Nekolive ASMR",
       "url": "https://www.youtube.com/@nekoliveasmr",
       "id": "UCIochNvlA8fFQqcEVkecX0g",
-      "views": 10204,
-      "subscribers": 489,
+      "views": 10211,
+      "subscribers": 492,
       "videos": 3,
       "hiddenSubscriberCount": false
     }
   ],
   "totals": {
-    "views": 888619,
-    "subscribers": 9736,
+    "views": 892061,
+    "subscribers": 9750,
     "videos": 921
   },
   "history": [
@@ -76,6 +76,41 @@
           "id": "UCIochNvlA8fFQqcEVkecX0g",
           "views": 10204,
           "subscribers": 489,
+          "videos": 3
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "capturedAt": "2026-12-10T08:01:34Z",
+      "totals": {
+        "views": 892061,
+        "subscribers": 9750,
+        "videos": 921
+      },
+      "channels": [
+        {
+          "id": "UCNksY1LyJ4ntepqUY5Xw-IQ",
+          "views": 739909,
+          "subscribers": 7100,
+          "videos": 641
+        },
+        {
+          "id": "UC9g-XYbnYCXE0tQV_qASubA",
+          "views": 118480,
+          "subscribers": 1350,
+          "videos": 118
+        },
+        {
+          "id": "UCGaDzCRN4rH_X0FVWc4FCOg",
+          "views": 23461,
+          "subscribers": 808,
+          "videos": 159
+        },
+        {
+          "id": "UCIochNvlA8fFQqcEVkecX0g",
+          "views": 10211,
+          "subscribers": 492,
           "videos": 3
         }
       ]
