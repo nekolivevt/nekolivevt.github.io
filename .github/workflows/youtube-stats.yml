@@ -10,6 +10,7 @@ on:
       - ".github/workflows/youtube-stats.yml"
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: youtube-stats-sync
   cancel-in-progress: false
@@ -40,4 +41,6 @@ jobs:
             git commit -m "Update YouTube channel statistics"
             git pull --rebase origin main
             git push
+            gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+            echo "Reconstrucción de GitHub Pages solicitada."
           fi
