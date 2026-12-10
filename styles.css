@@ -517,3 +517,27 @@ html[data-theme="autumn"]{--season-accent:#c78b58;--season-soft:#efd2a4;--pink:#
 html[data-theme="halloween"]{--season-accent:#d88745;--season-soft:#e4b5ff;--pink:#a879d2;--season-glow:rgba(216,135,69,.22)}
 html[data-theme="harvest"]{--season-accent:#c6a15f;--season-soft:#f0dfb4;--pink:#c99ab9;--season-glow:rgba(198,161,95,.2)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Línea del tiempo centrada con tarjetas alternadas en zigzag */
+.milestones-timeline{max-width:1040px;padding:8px 0 8px}
+.milestones-timeline:before{left:50%;top:14px;bottom:20px;transform:translateX(-50%);background:linear-gradient(180deg,var(--season-accent),var(--pink),var(--season-accent))}
+.milestone-item{width:50%;margin:0 0 22px;padding:0 48px 0 0}
+.milestone-item:nth-child(even){margin-left:50%;padding:0 0 0 48px}
+.milestone-marker{left:auto;right:-19px;top:18px}
+.milestone-item:nth-child(even) .milestone-marker{left:-19px;right:auto}
+.milestone-card{min-height:100%;background:linear-gradient(135deg,#1b1426ed,#110d19ed)}
+.milestone-card:hover{transform:translateY(-3px)}
+.milestone-featured .milestone-marker,.milestone-current .milestone-marker{left:auto;right:-22px}
+.milestone-item:nth-child(even).milestone-featured .milestone-marker,
+.milestone-item:nth-child(even).milestone-current .milestone-marker{left:-22px;right:auto}
+@media(max-width:600px){
+  .milestones-timeline{padding:8px 0 8px 32px}
+  .milestones-timeline:before{left:13px;transform:none}
+  .milestone-item,.milestone-item:nth-child(even){width:100%;margin:0 0 18px;padding:0}
+  .milestone-marker,.milestone-item:nth-child(even) .milestone-marker{left:-32px;right:auto;width:30px;height:30px;top:18px;font-size:8px}
+  .milestone-featured .milestone-marker,.milestone-current .milestone-marker,
+  .milestone-item:nth-child(even).milestone-featured .milestone-marker,
+  .milestone-item:nth-child(even).milestone-current .milestone-marker{left:-35px;right:auto;width:36px;height:36px;font-size:9px}
+  .milestone-card{padding:16px}
+}
