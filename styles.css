@@ -541,3 +541,8 @@ html[data-theme="harvest"]{--season-accent:#c6a15f;--season-soft:#f0dfb4;--pink:
   .milestone-item:nth-child(even).milestone-current .milestone-marker{left:-35px;right:auto;width:36px;height:36px;font-size:9px}
   .milestone-card{padding:16px}
 }
+
+/* MyAnimeList RSS activity */
+.anime-update-source{display:inline-flex!important;width:max-content;max-width:100%;margin:0 0 5px!important;padding:3px 7px;border:1px solid #b783db55;border-radius:999px;background:#b783db14;color:#d9b9f5!important;font-size:9px!important;letter-spacing:.04em}
+.anime-update-description{display:-webkit-box!important;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;color:#b8a9c5!important;line-height:1.45!important}
+.anime-update-info{overflow:hidden}
