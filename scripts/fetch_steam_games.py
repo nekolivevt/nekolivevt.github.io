@@ -46,6 +46,25 @@ if "games" not in response:
         "Steam no devolvió la biblioteca. Comprueba que los detalles de juegos del perfil sean públicos."
     )
 
+def get_header_image(appid):
+    legacy_url = f"https://cdn.akamai.steamstatic.com/steam/apps/{appid}/header.jpg"
+    try:
+        query = urllib.parse.urlencode({"appids": str(appid), "filters": "basic"})
+        request = urllib.request.Request(
+            f"https://store.steampowered.com/api/appdetails?{query}",
+            headers={"Accept": "application/json", "User-Agent": "NekoliveVT-Steam-Stats/1.0"},
+        )
+        with urllib.request.urlopen(request, timeout=20) as response:
+            details = json.load(response)
+        app = details.get(str(appid), {})
+        image = (app.get("data") or {}).get("header_image")
+        if app.get("success") and isinstance(image, str) and image.startswith("https://"):
+            return image
+    except Exception as error:
+        print(f"No se pudo consultar la portada de Steam para {appid}: {error}")
+    return legacy_url
+
+
 games = []
 for item in response.get("games", []):
     minutes = int(item.get("playtime_forever", 0) or 0)
@@ -58,7 +77,7 @@ for item in response.get("games", []):
         "playtimeForever": minutes,
         "playtimeTwoWeeks": int(item.get("playtime_2weeks", 0) or 0),
         "familyShared": bool(item.get("family_shared", False)),
-        "headerImage": f"https://cdn.akamai.steamstatic.com/steam/apps/{appid}/header.jpg" if appid else "",
+        "headerImage": get_header_image(appid) if appid else "",
         "storeUrl": f"https://store.steampowered.com/app/{appid}/" if appid else "",
     })
 
