@@ -1,0 +1,44 @@
+name: Sync Steam playtime
+on:
+  schedule:
+    - cron: "35 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fetch_steam_games.py"
+      - ".github/workflows/steam-games.yml"
+permissions:
+  contents: write
+concurrency:
+  group: steam-games-sync
+  cancel-in-progress: false
+jobs:
+  update-steam-library:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch public Steam playtime
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          STEAM_VANITY_URL: nekolivevt
+        run: python scripts/fetch_steam_games.py
+      - name: Commit updated Steam library
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/steam-games.json
+          if git diff --cached --quiet; then
+            echo "Las horas jugadas de Steam no han cambiado."
+          else
+            git commit -m "Update Steam playtime library"
+            git pull --rebase origin main
+            git push
+          fi
