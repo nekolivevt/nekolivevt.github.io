@@ -56,8 +56,6 @@ jobs:
             for attempt in 1 2 3; do
               git pull --rebase origin main
               if git push; then
-                gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
-                echo "Reconstrucción de GitHub Pages solicitada."
                 exit 0
               fi
               echo "Push rechazado por una actualización simultánea; reintentando ($attempt/3)..."
@@ -66,3 +64,10 @@ jobs:
             echo "No se pudo publicar la actualización de MyAnimeList tras 3 intentos."
             exit 1
           fi
+
+      - name: Rebuild GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+          echo "Reconstrucción de GitHub Pages solicitada."
