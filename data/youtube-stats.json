@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T16:42:29Z",
+  "updatedAt": "2026-12-10T16:42:50Z",
   "channels": [
     {
       "id": "UCNksY1LyJ4ntepqUY5Xw-IQ",
@@ -33,14 +33,14 @@
       "name": "Nekolive ASMR",
       "url": "https://www.youtube.com/@nekoliveasmr",
       "id": "UCIochNvlA8fFQqcEVkecX0g",
-      "views": 10234,
+      "views": 10211,
       "subscribers": 492,
       "videos": 3,
       "hiddenSubscriberCount": false
     }
   ],
   "totals": {
-    "views": 892329,
+    "views": 892306,
     "subscribers": 9760,
     "videos": 922
   },
@@ -82,9 +82,9 @@
     },
     {
       "date": "2026-12-10",
-      "capturedAt": "2026-12-10T16:42:29Z",
+      "capturedAt": "2026-12-10T16:42:50Z",
       "totals": {
-        "views": 892329,
+        "views": 892306,
         "subscribers": 9760,
         "videos": 922
       },
@@ -109,7 +109,7 @@
         },
         {
           "id": "UCIochNvlA8fFQqcEVkecX0g",
-          "views": 10234,
+          "views": 10211,
           "subscribers": 492,
           "videos": 3
         }
