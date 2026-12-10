@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-10T08:01:34Z",
+  "updatedAt": "2026-12-10T16:41:36Z",
   "channels": [
     {
       "id": "UCNksY1LyJ4ntepqUY5Xw-IQ",
       "name": "Nekolive Akuma",
       "url": "https://www.youtube.com/@nekolivevt",
       "views": 739909,
-      "subscribers": 7100,
+      "subscribers": 7110,
       "videos": 641,
       "hiddenSubscriberCount": false
     },
@@ -23,9 +23,9 @@
       "id": "UCGaDzCRN4rH_X0FVWc4FCOg",
       "name": "Nekolive VODs y Gameplays",
       "url": "https://www.youtube.com/@nekoliveVODs",
-      "views": 23461,
+      "views": 23706,
       "subscribers": 808,
-      "videos": 159,
+      "videos": 160,
       "hiddenSubscriberCount": false
     },
     {
@@ -33,16 +33,16 @@
       "name": "Nekolive ASMR",
       "url": "https://www.youtube.com/@nekoliveasmr",
       "id": "UCIochNvlA8fFQqcEVkecX0g",
-      "views": 10211,
+      "views": 10234,
       "subscribers": 492,
       "videos": 3,
       "hiddenSubscriberCount": false
     }
   ],
   "totals": {
-    "views": 892061,
-    "subscribers": 9750,
-    "videos": 921
+    "views": 892329,
+    "subscribers": 9760,
+    "videos": 922
   },
   "history": [
     {
@@ -82,17 +82,17 @@
     },
     {
       "date": "2026-12-10",
-      "capturedAt": "2026-12-10T08:01:34Z",
+      "capturedAt": "2026-12-10T16:41:36Z",
       "totals": {
-        "views": 892061,
-        "subscribers": 9750,
-        "videos": 921
+        "views": 892329,
+        "subscribers": 9760,
+        "videos": 922
       },
       "channels": [
         {
           "id": "UCNksY1LyJ4ntepqUY5Xw-IQ",
           "views": 739909,
-          "subscribers": 7100,
+          "subscribers": 7110,
           "videos": 641
         },
         {
@@ -103,13 +103,13 @@
         },
         {
           "id": "UCGaDzCRN4rH_X0FVWc4FCOg",
-          "views": 23461,
+          "views": 23706,
           "subscribers": 808,
-          "videos": 159
+          "videos": 160
         },
         {
           "id": "UCIochNvlA8fFQqcEVkecX0g",
-          "views": 10211,
+          "views": 10234,
           "subscribers": 492,
           "videos": 3
         }
