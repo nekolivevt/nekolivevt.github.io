@@ -2,7 +2,7 @@ name: Sync MyAnimeList history
 
 on:
   schedule:
-    - cron: "20 * * * *"
+    - cron: "42 * * * *"
   workflow_dispatch:
   push:
     branches:
