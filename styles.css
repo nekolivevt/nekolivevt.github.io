@@ -580,3 +580,11 @@ html[data-theme="harvest"]{--season-accent:#c6a15f;--season-soft:#f0dfb4;--pink:
 .steam-wishlist-link:hover{transform:translateY(-2px) scale(1.03);filter:brightness(1.12);box-shadow:0 0 14px #d9aaff,0 0 32px #b783dbaa,inset 0 1px 0 #ffffff}
 @keyframes steam-wishlist-glow{0%,100%{box-shadow:0 0 9px #c58aff88,0 0 20px #b783db44,inset 0 1px 0 #ffffffbb}50%{box-shadow:0 0 15px #e0b7ffdd,0 0 32px #b783db99,inset 0 1px 0 #ffffff}}
 @media(prefers-reduced-motion:reduce){.steam-wishlist-link{animation:none;transition:none}}
+
+
+/* Control flotante de música ambiental */
+.site-music-toggle{position:fixed;right:24px;bottom:86px;z-index:999;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:11px 16px;border:1px solid #d9b5ff88;border-radius:999px;background:linear-gradient(110deg,#241532f2,#3a2052f2);color:#f0ddff;font:700 12px 'DM Sans',sans-serif;letter-spacing:.01em;box-shadow:0 8px 26px #0008,0 0 18px #b783db44;backdrop-filter:blur(12px);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.site-music-toggle:hover{transform:translateY(-2px);border-color:#e7caff;box-shadow:0 10px 30px #0009,0 0 22px #c58aff77}
+.site-music-toggle:focus-visible{outline:2px solid #f0dfff;outline-offset:3px}
+.site-music-toggle[data-state="playing"]{background:linear-gradient(110deg,#39204fef,#542b68ef)}
+@media(max-width:600px){.site-music-toggle{right:14px;bottom:78px;min-height:40px;padding:10px 13px;font-size:11px}}
