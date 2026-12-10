@@ -505,7 +505,7 @@ async function loadSteamGames() {
     list.innerHTML = games.length ? '<div class="steam-games-ranking">'+games.map((game,index)=>{
       const minutes=Number(game.playtimeForever)||0;
       const recent=Number(game.playtimeTwoWeeks)||0;
-      const image=/^https:\/\/cdn\.akamai\.steamstatic\.com\//.test(game.headerImage||'')?game.headerImage:'';
+      const image=/^https:\/\/(?:cdn|shared)\.akamai\.steamstatic\.com\//.test(game.headerImage||'')?game.headerImage:'';
       return '<article class="steam-games-row">'+(image?'<img src="'+safe(image)+'" alt="" loading="lazy">':'<span class="steam-games-rank">'+(index+1)+'</span>')+'<div class="steam-games-info"><strong>'+safe(game.name||'Juego de Steam')+'</strong>'+(game.familyShared?'<small class="steam-family-badge">Biblioteca familiar</small>':'')+'<div class="steam-games-track"><span style="width:'+Math.max(1,minutes/Math.max(1,Number(top?.playtimeForever)||1)*100)+'%"></span></div><small>'+(recent?'Últimas 2 semanas: '+hours(recent):'Sin actividad reciente registrada')+'</small></div><b>'+hours(minutes)+'</b></article>';
     }).join('')+'</div>' : '<p class="twitch-calendar-empty">No hay juegos con tiempo registrado. Comprueba que los detalles de juegos de tu perfil de Steam sean públicos.</p>';
     const stamp=data.fetchedAt?new Date(data.fetchedAt):null;
