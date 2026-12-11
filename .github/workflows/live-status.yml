@@ -1,9 +1,6 @@
 name: Sync live status
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/live-status.yml'
 permissions:
   contents: write
 concurrency:
