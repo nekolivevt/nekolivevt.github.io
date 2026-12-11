@@ -1,9 +1,6 @@
 name: Track Twitch games and categories
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/twitch-games.yml'
 permissions:
   contents: write
 concurrency:
