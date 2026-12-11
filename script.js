@@ -113,62 +113,25 @@ async function loadAnimeWidget() {
   };
 
   try {
-    const fetchJson = async (path, fallback, required = false) => {
+    const fetchJson = async (path, fallback) => {
       try {
         const response = await fetch(path + '?cache=' + Date.now(), { cache: 'no-store' });
-        if (!response.ok) {
-          if (required) throw new Error('No se pudo consultar el perfil público de MyAnimeList.');
-          return fallback;
-        }
-        return await response.json();
-      } catch (error) {
-        if (required) throw error;
-        return fallback;
-      }
+        return response.ok ? await response.json() : fallback;
+      } catch { return fallback; }
     };
-    // El perfil es la fuente principal; el historial y la fecha de chequeo
-    // son complementarios y no deben impedir que se muestren las estadísticas.
-    const [profilePayload, historyPayload, checkPayload, rssPayload] = await Promise.all([
-      fetchJson('data/mal-profile.json', null, true),
+    const [historyPayload, checkPayload, rssPayload] = await Promise.all([
       fetchJson('data/mal-history.json', { entries: [] }),
       fetchJson('data/mal-check.json', {}),
       fetchJson('data/mal-rss.json', { feeds: {}, checkedAt: null })
     ]);
 
-    const stats = profilePayload.stats || {};
-    const updates = Array.isArray(profilePayload.updates) ? profilePayload.updates : [];
-    const statCards = [
-      ['ANIME EN LISTA', stats.totalEntries],
-      ['COMPLETADOS', stats.completed],
-      ['VIENDO', stats.watching],
-      ['POR VER', stats.planToWatch],
-      ['EPISODIOS VISTOS', stats.episodesWatched],
-      ['DÍAS VIENDO', stats.daysWatched],
-      ['PROMEDIO', stats.meanScore]
-    ];
-    const cards = statCards.map(([label,value]) => '<div class="anime-stat"><small>' + label + '</small><strong>' + number(value) + '</strong></div>').join('');
-
-    const statusNames = {
-      'Watching': 'Viendo',
-      'Completed': 'Completado',
-      'On-Hold': 'En pausa',
-      'Dropped': 'Abandonado',
-      'Plan to Watch': 'Por ver'
-    };
     const rssItems = Object.entries(rssPayload.feeds || {})
-      // Actividad reciente muestra cambios en las listas de anime y manga.
-      // Los RSS "Recently Watched/Read" se reservan para el historial,
-      // evitando repetir aquí los mismos avances de episodios o capítulos.
       .filter(([feedKey]) => feedKey === 'rw' || feedKey === 'rm')
       .flatMap(([feedKey, feed]) => (Array.isArray(feed.items) ? feed.items : []).map(item => ({
         ...item,
         feedTitle: feed.title || ('MyAnimeList · ' + (feed.type || 'RSS'))
       })))
-      .sort((a, b) => {
-        const aDate = Date.parse(a.published || '') || 0;
-        const bDate = Date.parse(b.published || '') || 0;
-        return bDate - aDate;
-      })
+      .sort((a, b) => (Date.parse(b.published || '') || 0) - (Date.parse(a.published || '') || 0))
       .slice(0, 12);
 
     const rssRecent = rssItems.map(item => {
@@ -181,55 +144,34 @@ async function loadAnimeWidget() {
       return '<article class="anime-update">' + imageTag + '<div class="anime-update-info"><small class="anime-update-source">' + safe(item.feedTitle) + '</small><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + safe(title) + '</a>' + (description ? '<small class="anime-update-description">' + safe(description) + '</small>' : '') + '<small class="anime-update-time">' + safe(dateText) + '</small></div></article>';
     }).join('');
 
-    const profileRecent = updates.slice(0,10).map(item => {
-      const entry = item.entry || item.anime || item;
-      const title = entry.title || entry.name || 'Anime';
-      const url = safeMalLink(entry.url || (entry.mal_id ? 'https://myanimelist.net/anime/' + encodeURIComponent(entry.mal_id) : profileUrl));
-      const image = safeMalImage(entry.imageUrl || entry.images?.large || entry.images?.medium || '');
-      const progress = item.progress;
-      const total = item.total;
-      const status = statusNames[item.status] || item.status || 'Actualizado';
-      const progressText = progress == null ? status : status + ' · ' + number(progress) + (total == null ? ' episodios' : ' / ' + number(total) + ' episodios');
-      const score = item.score != null && item.score > 0 ? '★ ' + number(item.score) : '';
-      const timeText = item.date ? 'Actualizado: ' + item.date : 'Fecha no disponible';
-      const imageTag = image ? '<img src="' + image + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<span class="anime-update-placeholder" aria-hidden="true"></span>';
-      return '<article class="anime-update">' + imageTag + '<div class="anime-update-info"><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + safe(title) + '</a><small>' + safe(progressText) + '</small><small class="anime-update-time">' + safe(timeText) + '</small></div><span class="anime-update-score">' + safe(score) + '</span></article>';
-    }).join('');
-    const recent = rssItems.length ? rssRecent : profileRecent;
-
     const historyEntries = (Array.isArray(historyPayload.entries) ? historyPayload.entries : []).slice(0, 10).map(item => {
       const entry = item.entry || item;
       const title = entry.name || entry.title || item.title || 'Anime';
-      const url = safeMalLink(entry.url || item.url || (entry.mal_id ? 'https://myanimelist.net/anime/' + encodeURIComponent(entry.mal_id) : profileUrl));
+      const url = safeMalLink(entry.url || item.url);
       const increment = Number(item.increment || 0);
       const watchedText = (item.episode ? 'Episodio ' + safe(item.episode) + ' · ' : '') + (increment === 1 ? 'Vio 1 episodio' : 'Vio ' + number(increment) + ' episodios');
       const dateText = localDateTime(item.date) || 'Fecha no disponible';
       return '<article class="anime-update anime-history-update"><div class="anime-update-info"><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + safe(title) + '</a><small>' + safe(watchedText) + '</small><small class="anime-update-time">' + safe(dateText) + '</small></div></article>';
     }).join('');
 
-    const profileFetchedAt = profilePayload.fetchedAt ? localDateTime(profilePayload.fetchedAt) : '';
-    const historyFetchedAt = historyPayload.fetchedAt ? localDateTime(historyPayload.fetchedAt) : '';
     const lastCheckedAt = checkPayload.checkedAt ? localDateTime(checkPayload.checkedAt) : (rssPayload.checkedAt ? localDateTime(rssPayload.checkedAt) : '');
-    const refreshed = profileFetchedAt ? 'Datos consultados: ' + profileFetchedAt : 'Datos públicos de MyAnimeList';
-    const historyRefresh = historyFetchedAt ? 'Historial sincronizado: ' + historyFetchedAt : 'Historial de episodios';
-
-    const syncBanner = '<div class="anime-sync-banner"><span><strong>Última chequeada:</strong> ' + safe(lastCheckedAt || 'pendiente de primera consulta') + '</span><span><strong>Datos del perfil:</strong> ' + safe(profileFetchedAt || 'sin fecha disponible') + '</span><span><strong>Historial:</strong> ' + safe(historyFetchedAt || 'sin fecha disponible') + '</span></div>';
+    const rssFetchedAt = rssPayload.checkedAt ? localDateTime(rssPayload.checkedAt) : '';
+    const historyFetchedAt = historyPayload.fetchedAt ? localDateTime(historyPayload.fetchedAt) : '';
+    const syncBanner = '<div class="anime-sync-banner"><span><strong>Última comprobación:</strong> ' + safe(lastCheckedAt || 'Pendiente') + '</span><span><strong>RSS:</strong> ' + safe(rssFetchedAt || 'Sin fecha') + '</span><span><strong>Historial:</strong> ' + safe(historyFetchedAt || 'Sin fecha') + '</span></div>';
 
     container.innerHTML =
       syncBanner +
-      '<div class="anime-stats-grid">' + cards + '</div>' +
-      '<div class="anime-widget-heading"><h3>Actividad reciente</h3><span>Últimas actualizaciones de MAL</span></div>' +
-      (recent ? '<div class="anime-updates">' + recent + '</div>' : '<p class="anime-empty">No hay actualizaciones públicas para mostrar.</p>') +
-      '<div class="anime-widget-foot"><span>' + safe(refreshed) + '</span><a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">Abrir perfil completo ↗</a></div>' +
-      '<div class="anime-widget-heading" style="margin-top:28px"><h3>Historial de episodios</h3><span>Últimos 10 registros</span></div>' +
+      '<div class="anime-widget-heading"><h3>Actividad reciente · RSS</h3><span>Últimas actualizaciones de mis listas</span></div>' +
+      (rssRecent ? '<div class="anime-updates">' + rssRecent + '</div>' : '<p class="anime-empty">No hay actividad RSS reciente para mostrar.</p>') +
+      '<div class="anime-widget-foot"><span>Actividad obtenida de los feeds públicos de MyAnimeList.</span><a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">Abrir perfil en MAL ↗</a></div>' +
+      '<div class="anime-widget-heading anime-history-heading"><h3>Historial de episodios</h3><span>Últimos 10 registros</span></div>' +
       (historyEntries ? '<div class="anime-updates">' + historyEntries + '</div>' : '<p class="anime-empty">Todavía no hay registros de episodios disponibles para mostrar.</p>') +
-      '<div class="anime-widget-foot"><span>' + safe(historyRefresh) + '</span><a href="https://myanimelist.net/history/NekoLiveVT/anime" target="_blank" rel="noopener noreferrer">Ver historial completo ↗</a></div>';
+      '<div class="anime-widget-foot"><span>' + safe(historyFetchedAt ? 'Historial sincronizado: ' + historyFetchedAt : 'Historial de episodios') + '</span><a href="https://myanimelist.net/history/NekoLiveVT/anime" target="_blank" rel="noopener noreferrer">Ver historial completo ↗</a></div>';
   } catch (error) {
     animeWidgetLoaded = false;
-    container.innerHTML = '<p class="anime-error">No se pudo cargar la actividad en este momento. Puedes consultar mi perfil directamente en <a href="' + profileUrl + '" target="_blank" rel="noopener noreferrer">MyAnimeList ↗</a>.</p>';
+    container.innerHTML = '<p class="anime-error">No se pudo cargar el RSS o el historial en este momento. Puedes consultar tu actividad directamente en <a href="https://myanimelist.net/profile/NekoLiveVT" target="_blank" rel="noopener noreferrer">MyAnimeList ↗</a>.</p>';
   }
 }
-
 
 let twitchCalendarLoaded = false;
 let twitchCalendarEntries = [];
