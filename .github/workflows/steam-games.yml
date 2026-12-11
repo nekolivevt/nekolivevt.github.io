@@ -37,11 +37,7 @@ jobs:
           for attempt in 1 2 3; do
             echo "Sincronización de Steam: intento $attempt de 3."
             python scripts/fetch_steam_games.py
-            python scripts/fetch_steam_wishlist.py || echo "No se pudo actualizar la wishlist; se conserva la copia anterior."
-            if [ ! -f data/steam-wishlist.json ]; then
-              printf '{ "fetchedAt": null, "gameCount": 0, "games": [] }\n' > data/steam-wishlist.json
-            fi
-            git add data/steam-games.json data/steam-wishlist.json
+            git add data/steam-games.json
 
             if git diff --cached --quiet; then
               echo "La biblioteca de Steam ya está actualizada."
