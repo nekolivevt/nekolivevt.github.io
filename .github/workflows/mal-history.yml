@@ -2,6 +2,9 @@ name: Sync MyAnimeList history
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mal-history.yml'
 permissions:
   contents: write
   pages: write
