@@ -1,9 +1,6 @@
 name: Sync YouTube channel statistics
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/youtube-stats.yml'
 permissions:
   contents: write
   pages: write
