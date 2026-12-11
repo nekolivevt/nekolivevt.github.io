@@ -112,6 +112,34 @@ def main():
     streams = data.setdefault("streams", [])
     active_id = data.get("activeStreamId")
 
+    # Incorporar VODs nuevos del archivo general sin borrar el historial de categorías.
+    if ARCHIVE.exists():
+        archive = json.loads(ARCHIVE.read_text(encoding="utf-8"))
+        known_ids = {str(item.get("id")) for item in streams}
+        for vod in archive.get("streams", []):
+            vod_id = str(vod.get("id") or "")
+            if not vod_id or vod_id in known_ids:
+                continue
+            title = vod.get("title") or "Transmisión de Twitch"
+            category = title_category(title)
+            totals = []
+            duration = int(vod.get("durationSeconds") or 0)
+            if category and duration:
+                totals.append({"name": category, "seconds": duration, "estimated": True})
+            elif re.search(r"reaccion|reaction", title, re.I) and duration:
+                totals.append({"name": "Just Chatting", "seconds": duration, "estimated": True})
+            streams.append({
+                "id": vod_id,
+                "title": title,
+                "url": vod.get("url") or f"https://www.twitch.tv/videos/{vod_id}",
+                "startedAt": vod.get("createdAt"),
+                "endedAt": vod.get("endedAt"),
+                "categoryTotals": totals,
+                "estimated": True,
+                "samples": []
+            })
+            known_ids.add(vod_id)
+
     if live:
         current = live[0]
         stream_id = str(current["id"])
