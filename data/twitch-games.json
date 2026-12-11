@@ -1,8 +1,18 @@
 {
   "channel": "nekolivevt",
   "channelUrl": "https://www.twitch.tv/nekolivevt",
-  "fetchedAt": "2026-12-11T05:28:53Z",
+  "fetchedAt": "2026-12-11T05:29:41Z",
   "streams": [
+    {
+      "id": "2955222282",
+      "title": "THE GAME AWARDS 2026 los goty",
+      "url": "https://www.twitch.tv/videos/2955222282",
+      "startedAt": "2026-12-11T00:50:47Z",
+      "endedAt": "2026-12-11T04:16:53Z",
+      "categoryTotals": [],
+      "estimated": true,
+      "samples": []
+    },
     {
       "id": "2952505827",
       "title": "「Hollow Knight: Silksong」 INTENTANDO ALMA DE ACERO 100% NO HIT SPEEDRUN 4K PRO TOP 1 POV",
