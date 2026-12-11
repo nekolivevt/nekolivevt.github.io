@@ -55,11 +55,6 @@ jobs:
           echo "No se pudo publicar la actualización RSS."
           exit 1
 
-      - name: Scrape public MyAnimeList profile directly (optional fallback)
-        id: mal_profile
-        continue-on-error: true
-        run: python scripts/fetch_mal_profile.py
-
       - name: Scrape public MyAnimeList episode history directly (optional fallback)
         id: fetch_history
         continue-on-error: true
@@ -71,11 +66,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/mal-history.json data/mal-profile.json
+          git add data/mal-history.json
           if git diff --cached --quiet; then
             echo "El historial no ha cambiado."
           else
-            git commit -m "Update direct MyAnimeList profile and episode data"
+            git commit -m "Update direct MyAnimeList episode history"
             # Otra sincronización puede actualizar main al mismo tiempo.
             # Reintentar con rebase evita perder esta actualización por una carrera.
             for attempt in 1 2 3; do
@@ -93,7 +88,6 @@ jobs:
       - name: Record check time even if MAL has no new data
         if: always()
         env:
-          PROFILE_RESULT: ${{ steps.mal_profile.outcome }}
           HISTORY_RESULT: ${{ steps.fetch_history.outcome }}
         run: |
           mkdir -p data
@@ -102,7 +96,6 @@ jobs:
           from datetime import datetime, timezone
           payload = {
               "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-              "profileResult": os.getenv("PROFILE_RESULT", "unknown"),
               "historyResult": os.getenv("HISTORY_RESULT", "unknown")
           }
           with open("data/mal-check.json", "w", encoding="utf-8") as f:
