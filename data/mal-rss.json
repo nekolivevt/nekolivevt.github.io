@@ -1,19 +1,27 @@
 {
   "username": "NekoLiveVT",
-  "checkedAt": "2026-12-10T23:03:50Z",
+  "checkedAt": "2026-12-11T05:35:09Z",
   "feeds": {
     "rw": {
       "type": "rw",
       "source": "https://myanimelist.net/rss.php?type=rw&u=NekoLiveVT",
       "title": "NekoLiveVT's Anime from MyAnimeList.net",
-      "fetchedAt": "2026-12-10T17:37:31Z",
+      "fetchedAt": "2026-12-11T05:35:09Z",
       "items": [
         {
           "title": "Dr. Stone: Science Future - TV",
           "link": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
-          "description": "Watching - 8 of 12 episodes",
-          "published": "Wed, 09 Dec 2026 15:42:16 -0800",
+          "description": "Watching - 10 of 12 episodes",
+          "published": "Thu, 10 Dec 2026 13:48:12 -0800",
           "guid": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "image": ""
+        },
+        {
+          "title": "Tensei shitara Ken deshita II - TV",
+          "link": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
+          "description": "Watching - 8 of 12 episodes",
+          "published": "Thu, 10 Dec 2026 09:46:29 -0800",
+          "guid": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
           "image": ""
         },
         {
@@ -46,14 +54,6 @@
           "description": "Plan to Watch - 0 of 13 episodes",
           "published": "Sun, 22 Nov 2026 02:12:26 -0800",
           "guid": "https://myanimelist.net/anime/46102/Odd_Taxi",
-          "image": ""
-        },
-        {
-          "title": "Tensei shitara Ken deshita II - TV",
-          "link": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
-          "description": "Watching - 7 of 12 episodes",
-          "published": "Wed, 11 Nov 2026 12:05:48 -0800",
-          "guid": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
           "image": ""
         },
         {
@@ -130,15 +130,38 @@
         }
       ],
       "status": "ok",
-      "lastError": "",
-      "lastCheckedAt": "2026-12-10T23:03:50Z"
+      "lastError": ""
     },
     "rwe": {
       "type": "rwe",
       "source": "https://myanimelist.net/rss.php?type=rwe&u=NekoLiveVT",
       "title": "NekoLiveVT's Recently Watched Anime from MyAnimeList.net",
-      "fetchedAt": "2026-12-10T17:37:31Z",
+      "fetchedAt": "2026-12-11T05:35:09Z",
       "items": [
+        {
+          "title": "Dr. Stone: Science Future",
+          "link": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "description": "Watching - 10 of 12 episodes",
+          "published": "Thu, 10 Dec 2026 13:48:12 -0800",
+          "guid": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "image": ""
+        },
+        {
+          "title": "Dr. Stone: Science Future",
+          "link": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "description": "Watching - 9 of 12 episodes",
+          "published": "Thu, 10 Dec 2026 13:24:29 -0800",
+          "guid": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "image": ""
+        },
+        {
+          "title": "Tensei shitara Ken deshita II",
+          "link": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
+          "description": "Watching - 8 of 12 episodes",
+          "published": "Thu, 10 Dec 2026 09:46:29 -0800",
+          "guid": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
+          "image": ""
+        },
         {
           "title": "Dr. Stone: Science Future",
           "link": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
@@ -274,41 +297,16 @@
           "published": "Wed, 11 Nov 2026 12:42:45 -0800",
           "guid": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
           "image": ""
-        },
-        {
-          "title": "Tensei shitara Ken deshita II",
-          "link": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
-          "description": "Watching - 7 of 12 episodes",
-          "published": "Wed, 11 Nov 2026 12:05:48 -0800",
-          "guid": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
-          "image": ""
-        },
-        {
-          "title": "Tensei shitara Ken deshita II",
-          "link": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
-          "description": "Watching - 6 of 12 episodes",
-          "published": "Mon, 09 Nov 2026 02:28:24 -0800",
-          "guid": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
-          "image": ""
-        },
-        {
-          "title": "Tensei shitara Ken deshita II",
-          "link": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
-          "description": "Watching - 5 of 12 episodes",
-          "published": "Mon, 09 Nov 2026 02:28:24 -0800",
-          "guid": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
-          "image": ""
         }
       ],
       "status": "ok",
-      "lastError": "",
-      "lastCheckedAt": "2026-12-10T23:03:50Z"
+      "lastError": ""
     },
     "rm": {
       "type": "rm",
       "source": "https://myanimelist.net/rss.php?type=rm&u=NekoLiveVT",
       "title": "NekoLiveVT's Manga from MyAnimeList.net",
-      "fetchedAt": "2026-12-10T17:37:32Z",
+      "fetchedAt": "2026-12-11T05:35:09Z",
       "items": [
         {
           "title": "One Piece - Manga",
@@ -360,14 +358,13 @@
         }
       ],
       "status": "ok",
-      "lastError": "",
-      "lastCheckedAt": "2026-12-10T23:03:50Z"
+      "lastError": ""
     },
     "rrm": {
       "type": "rrm",
       "source": "https://myanimelist.net/rss.php?type=rrm&u=NekoLiveVT",
       "title": "NekoLiveVT's Recently Read Manga from MyAnimeList.net",
-      "fetchedAt": "2026-12-10T17:37:32Z",
+      "fetchedAt": "2026-12-11T05:35:10Z",
       "items": [
         {
           "title": "One Piece",
@@ -531,8 +528,7 @@
         }
       ],
       "status": "ok",
-      "lastError": "",
-      "lastCheckedAt": "2026-12-10T23:03:50Z"
+      "lastError": ""
     }
   }
 }
