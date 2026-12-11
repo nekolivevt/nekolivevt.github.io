@@ -1,6 +1,9 @@
 name: Sync MyAnimeList history
 
 on:
+  schedule:
+    - cron: '57 */3 * * *'
+      timezone: America/Mexico_City
   workflow_dispatch:
 permissions:
   contents: write
