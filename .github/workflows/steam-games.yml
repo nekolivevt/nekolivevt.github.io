@@ -1,6 +1,9 @@
 name: Sync Steam playtime
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/steam-games.yml'
 permissions:
   contents: write
   pages: write
