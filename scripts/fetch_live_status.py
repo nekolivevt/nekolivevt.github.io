@@ -109,14 +109,7 @@ def main():
     except (AttributeError, ValueError):
         previous_dt = None
 
-    # En estado offline no hace falta publicar commits repetidos. Mientras haya
-    # directo, renovamos la marca cada 10 minutos para mantener fresco el widget.
-    any_live = twitch["isLive"] or youtube["isLive"]
-    refresh_due = previous_dt is None or (now_dt - previous_dt).total_seconds() >= 600
-    if same_state and (not any_live or not refresh_due):
-        print("El estado no cambió; se conserva el último archivo publicado.")
-        return
-
+    # Cada ejecución manual actualiza fetchedAt, aunque el estado siga offline.
     now = now_dt.isoformat(timespec="seconds").replace("+00:00", "Z")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps({
