@@ -1,5 +1,8 @@
 name: Sync YouTube channel statistics
 on:
+  schedule:
+    - cron: '47 */3 * * *'
+      timezone: America/Mexico_City
   workflow_dispatch:
 permissions:
   contents: write
