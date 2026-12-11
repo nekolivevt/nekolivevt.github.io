@@ -746,13 +746,27 @@
     (() => {
       const counter = document.getElementById('site-visit-count');
       if (!counter) return;
-      fetch('https://nekolivevt.goatcounter.com/counter//.json')
-        .then(response => {
-          if (!response.ok) throw new Error('No se pudo consultar el contador');
-          return response.json();
-        })
-        .then(data => { counter.textContent = data.count || '0'; })
-        .catch(() => { counter.textContent = 'No disponible'; });
+      const loadCount = () => {
+        if (!window.goatcounter || typeof window.goatcounter.visit_count !== 'function') return false;
+        window.goatcounter.visit_count({
+          append: '#site-visit-count',
+          path: 'TOTAL',
+          no_branding: true
+        });
+        return true;
+      };
+      if (!loadCount()) {
+        let attempts = 0;
+        const wait = window.setInterval(() => {
+          attempts += 1;
+          if (loadCount() || attempts >= 50) {
+            window.clearInterval(wait);
+            if (attempts >= 50 && !window.goatcounter?.visit_count) {
+              counter.textContent = 'No disponible';
+            }
+          }
+        }, 200);
+      }
     })();
   </script>
 </body>
