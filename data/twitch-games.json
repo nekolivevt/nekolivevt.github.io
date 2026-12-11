@@ -1,8 +1,24 @@
 {
   "channel": "nekolivevt",
   "channelUrl": "https://www.twitch.tv/nekolivevt",
-  "fetchedAt": "2026-12-11T05:29:41Z",
+  "fetchedAt": "2026-12-11T23:53:59Z",
   "streams": [
+    {
+      "id": "2955821042",
+      "title": "「Hollow Knight: Silksong」  DLC SEA OF SORROW - Parte 1",
+      "url": "https://www.twitch.tv/videos/2955821042",
+      "startedAt": "2026-12-11T18:30:40Z",
+      "endedAt": "2026-12-11T21:44:39Z",
+      "categoryTotals": [
+        {
+          "name": "Hollow Knight: Silksong",
+          "seconds": 11639,
+          "estimated": true
+        }
+      ],
+      "estimated": true,
+      "samples": []
+    },
     {
       "id": "2955222282",
       "title": "THE GAME AWARDS 2026 los goty",
