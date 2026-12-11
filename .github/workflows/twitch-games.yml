@@ -1,5 +1,8 @@
 name: Track Twitch games and categories
 on:
+  schedule:
+    - cron: '37 */3 * * *'
+      timezone: America/Mexico_City
   workflow_dispatch:
 permissions:
   contents: write
