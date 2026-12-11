@@ -1,9 +1,6 @@
 name: Sync Twitch stream calendar
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/twitch-calendar.yml'
 permissions:
   contents: write
 concurrency:
