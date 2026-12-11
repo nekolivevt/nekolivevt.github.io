@@ -738,8 +738,22 @@
     <a class="brand" href="#inicio"><span class="brand-mark">N</span><span>NEKOLIVE<span class="accent">VT</span></span></a>
     <p>Hecho con ✦ para los nekomins.</p>
     <span>© <span id="year"></span> NekoliveVT</span>
+    <div class="site-visit-counter" aria-live="polite"><span class="site-visit-icon" aria-hidden="true">◉</span><span class="site-visit-label">VISITAS AL SITIO</span><strong id="site-visit-count">Cargando…</strong></div>
   </footer>
   <button class="back-to-top" type="button" aria-label="Volver arriba" title="Volver arriba">↑</button>
   <script src="script.js?v=mal-rss-history-1"></script>
+  <script>
+    (() => {
+      const counter = document.getElementById('site-visit-count');
+      if (!counter) return;
+      fetch('https://nekolivevt.goatcounter.com/counter//.json')
+        .then(response => {
+          if (!response.ok) throw new Error('No se pudo consultar el contador');
+          return response.json();
+        })
+        .then(data => { counter.textContent = data.count || '0'; })
+        .catch(() => { counter.textContent = 'No disponible'; });
+    })();
+  </script>
 </body>
 </html>
