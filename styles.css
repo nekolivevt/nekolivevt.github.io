@@ -567,7 +567,7 @@ html[data-theme="harvest"]{--season-accent:#c6a15f;--season-soft:#f0dfb4;--pink:
 @media(max-width:600px){.steam-wishlist-link{min-height:60px;padding:15px 18px;font-size:13px;gap:10px}}
 
 .steam-friend-panel{margin-top:18px;padding:18px;border:1px solid #b783db35;border-radius:14px;background:linear-gradient(145deg,#171321dd,#100b18dd)}
-.steam-friend-panel{display:flex;align-items:center;justify-content:flex-start;gap:22px}
+.steam-friend-panel{display:flex;align-items:center;justify-content:center;gap:22px}
 .steam-friend-panel h3{margin:0;color:#ead8ff;font:600 16px 'Space Grotesk',sans-serif}
 .steam-friend-panel h3 span{color:#c69aff}
 .steam-friend-panel p{margin:3px 0 0;color:#d9c5ee;font-size:15px;font-weight:600;line-height:1.3}
