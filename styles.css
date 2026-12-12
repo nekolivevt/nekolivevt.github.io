@@ -900,3 +900,16 @@ body:not(.sidebar-open) .menu-toggle{
 .social-card.linktree .social-icon,.social-card.throne .social-icon,.social-card.kofi .social-icon{color:#d5adff}
 .social-card:hover .social-icon{filter:drop-shadow(0 0 8px currentColor)}
 @media(min-width:761px){#redes .social-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}#redes .social-card{min-width:0;padding:17px;gap:13px}#redes .social-card b{font-size:14px}#redes .social-card small{font-size:10px}}
+
+
+/* Avatares circulares de los cuatro canales de YouTube. */
+.youtube-channel-stat-identity{display:flex;align-items:center;gap:10px;min-width:0}
+.youtube-channel-avatar,.channel-avatar{display:block;flex:0 0 auto;width:42px;height:42px;aspect-ratio:1;border-radius:50%;object-fit:cover;border:2px solid #bd8af0;box-shadow:0 0 0 3px #a970ff20,0 0 15px #a970ff35;background:#21152f}
+.youtube-channel-stat-identity h4{overflow-wrap:anywhere}
+.channel-top{justify-content:flex-start!important;gap:12px}
+.channel-top .channel-label{margin-left:auto}
+.channel-avatar{width:48px;height:48px}
+.social-card.tiktok .social-icon{color:#f3a5df;background:linear-gradient(135deg,#25f4ee18,#fe2c551c)}
+.social-card.tiktok .social-icon svg{fill:currentColor;stroke:none}
+.social-card.linktree{order:99}
+@media(max-width:600px){.youtube-channel-avatar{width:38px;height:38px}.channel-avatar{width:44px;height:44px}}
