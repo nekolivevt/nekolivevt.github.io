@@ -1,18 +1,18 @@
 {
   "username": "NekoLiveVT",
-  "checkedAt": "2026-12-11T05:35:09Z",
+  "checkedAt": "2026-12-12T00:02:49Z",
   "feeds": {
     "rw": {
       "type": "rw",
       "source": "https://myanimelist.net/rss.php?type=rw&u=NekoLiveVT",
       "title": "NekoLiveVT's Anime from MyAnimeList.net",
-      "fetchedAt": "2026-12-11T05:35:09Z",
+      "fetchedAt": "2026-12-12T00:02:49Z",
       "items": [
         {
           "title": "Dr. Stone: Science Future - TV",
           "link": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
-          "description": "Watching - 10 of 12 episodes",
-          "published": "Thu, 10 Dec 2026 13:48:12 -0800",
+          "description": "Watching - 11 of 12 episodes",
+          "published": "Fri, 11 Dec 2026 14:21:53 -0800",
           "guid": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
           "image": ""
         },
@@ -136,8 +136,16 @@
       "type": "rwe",
       "source": "https://myanimelist.net/rss.php?type=rwe&u=NekoLiveVT",
       "title": "NekoLiveVT's Recently Watched Anime from MyAnimeList.net",
-      "fetchedAt": "2026-12-11T05:35:09Z",
+      "fetchedAt": "2026-12-12T00:02:49Z",
       "items": [
+        {
+          "title": "Dr. Stone: Science Future",
+          "link": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "description": "Watching - 11 of 12 episodes",
+          "published": "Fri, 11 Dec 2026 14:21:53 -0800",
+          "guid": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
+          "image": ""
+        },
         {
           "title": "Dr. Stone: Science Future",
           "link": "https://myanimelist.net/anime/57592/Dr_Stone__Science_Future",
@@ -289,14 +297,6 @@
           "published": "Thu, 12 Nov 2026 14:26:42 -0800",
           "guid": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
           "image": ""
-        },
-        {
-          "title": "Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku",
-          "link": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
-          "description": "Completed - 5 of 12 episodes",
-          "published": "Wed, 11 Nov 2026 12:42:45 -0800",
-          "guid": "https://myanimelist.net/anime/56009/Yuusha-kei_ni_Shosu__Choubatsu_Yuusha_9004-tai_Keimu_Kiroku",
-          "image": ""
         }
       ],
       "status": "ok",
@@ -306,7 +306,7 @@
       "type": "rm",
       "source": "https://myanimelist.net/rss.php?type=rm&u=NekoLiveVT",
       "title": "NekoLiveVT's Manga from MyAnimeList.net",
-      "fetchedAt": "2026-12-11T05:35:09Z",
+      "fetchedAt": "2026-12-12T00:02:49Z",
       "items": [
         {
           "title": "One Piece - Manga",
@@ -364,7 +364,7 @@
       "type": "rrm",
       "source": "https://myanimelist.net/rss.php?type=rrm&u=NekoLiveVT",
       "title": "NekoLiveVT's Recently Read Manga from MyAnimeList.net",
-      "fetchedAt": "2026-12-11T05:35:10Z",
+      "fetchedAt": "2026-12-12T00:02:50Z",
       "items": [
         {
           "title": "One Piece",
