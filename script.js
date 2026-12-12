@@ -359,7 +359,7 @@ async function loadAnimeWidget() {
         if (!response.ok) continue;
         const payload = await response.json();
         const imageUrl = payload?.data?.images?.webp?.large_image_url || payload?.data?.images?.jpg?.large_image_url || '';
-        if (!/^https:\\/\\/cdn\\.myanimelist\\.net\\//i.test(imageUrl)) continue;
+        if (!/^https:\/\/cdn\.myanimelist\.net\//i.test(imageUrl)) continue;
         container.querySelectorAll('.anime-update-placeholder[data-mal-kind="' + resource.kind + '"][data-mal-id="' + resource.id + '"]').forEach(placeholder => {
           const image = document.createElement('img');
           image.className = 'anime-update-image';
