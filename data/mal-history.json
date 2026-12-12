@@ -1,6 +1,6 @@
 {
   "source": "https://myanimelist.net/history/NekoLiveVT/anime",
-  "fetchedAt": "2026-12-11T05:36:46Z",
+  "fetchedAt": "2026-12-12T00:03:53Z",
   "entries": [
     {
       "entry": {
@@ -10,8 +10,8 @@
         "imageUrl": ""
       },
       "increment": 1,
-      "episode": "10",
-      "date": "2026-12-10T21:35:24Z"
+      "episode": "11",
+      "date": "2026-12-11T22:02:52Z"
     },
     {
       "entry": {
@@ -21,19 +21,19 @@
         "imageUrl": ""
       },
       "increment": 1,
-      "episode": "9",
-      "date": "2026-12-10T21:35:24Z"
+      "episode": "8",
+      "date": "2026-12-09T15:42:00Z"
     },
     {
       "entry": {
-        "mal_id": 53913,
-        "name": "Tensei shitara Ken deshita II",
-        "url": "https://myanimelist.net/anime/53913",
+        "mal_id": 57592,
+        "name": "Dr. Stone: Science Future",
+        "url": "https://myanimelist.net/anime/57592",
         "imageUrl": ""
       },
       "increment": 1,
-      "episode": "8",
-      "date": "2026-12-10T17:35:24Z"
+      "episode": "7",
+      "date": "2026-12-09T02:49:00Z"
     },
     {
       "entry": {
