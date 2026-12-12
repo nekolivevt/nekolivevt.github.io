@@ -559,7 +559,13 @@ html[data-theme="harvest"]{--season-accent:#c6a15f;--season-soft:#f0dfb4;--pink:
 
 
 /* Acceso directo a Steam y código de amigo */
-.steam-wishlist-panel{display:flex;justify-content:center;align-items:center;margin-top:18px;padding:18px}
+.steam-wishlist-panel{display:flex;justify-content:center;align-items:center;margin:20px 0 22px;padding:8px 12px}
+.steam-wishlist-link{display:flex;align-items:center;justify-content:center;gap:16px;width:min(100%,560px);min-height:66px;padding:18px 28px;border:2px solid #d8b7ff;border-radius:16px;background:linear-gradient(110deg,#f0d7ff 0%,#c99aff 48%,#a9c9ff 100%);color:#20102f!important;font-size:16px;font-weight:900;letter-spacing:.055em;text-align:center;text-decoration:none!important;box-shadow:0 0 14px #c58affbb,0 0 34px #8d68d966,inset 0 2px 0 #ffffffdd;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.steam-wishlist-label{font-size:inherit;font-weight:900;line-height:1.25}
+.steam-wishlist-arrow{font-size:23px;line-height:1}
+.steam-wishlist-link:hover{transform:translateY(-3px) scale(1.025);filter:brightness(1.08);box-shadow:0 0 20px #dfbaff,0 0 42px #a783dbcc,inset 0 2px 0 #ffffff}
+@media(max-width:600px){.steam-wishlist-link{min-height:60px;padding:15px 18px;font-size:13px;gap:10px}}
+
 .steam-friend-panel{margin-top:18px;padding:18px;border:1px solid #b783db35;border-radius:14px;background:linear-gradient(145deg,#171321dd,#100b18dd)}
 .steam-friend-panel{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .steam-friend-panel h3{margin:0;color:#ead8ff;font:600 16px 'Space Grotesk',sans-serif}
