@@ -215,7 +215,9 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
   window.addEventListener('popstate', () => showPanel(location.hash.slice(1), false));
   window.addEventListener('hashchange', () => showPanel(location.hash.slice(1), false));
-  showPanel(location.hash.slice(1) || 'inicio', false);
+  // Cada visita nueva comienza en Inicio; los hashes se usan durante la navegación interna.
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  showPanel('inicio', false);
 })();
 
 
