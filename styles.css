@@ -285,10 +285,12 @@ main{min-height:calc(100vh - 150px)}
 .youtube-stat small,.youtube-channel-stat-values small{display:block;color:#a99ab7;font-size:8px;font-weight:700;letter-spacing:.08em;line-height:1.5}
 .youtube-stat strong{display:block;margin-top:8px;color:#ead8ff;font:700 21px 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
 .youtube-stats-channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
-.youtube-channel-stat{min-width:0;padding:15px;border:1px solid #b783db2b;border-radius:12px;background:#ffffff05}
-.youtube-channel-stat-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.youtube-channel-stat{display:block;min-width:0;padding:15px;border:1px solid #b783db2b;border-radius:12px;background:#ffffff05;color:inherit;text-decoration:none;transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
+.youtube-channel-stat:hover,.youtube-channel-stat:focus-visible{border-color:#bd8af0aa;background:#b783db10;transform:translateY(-2px);box-shadow:0 8px 24px #8d52bd20;outline:none}
+.youtube-channel-stat-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .youtube-channel-stat-top h4{margin:0;color:#ead8ff;font:600 13px 'Space Grotesk',sans-serif}
-.youtube-channel-stat-top a{flex:0 0 auto;color:#d2a9ff;font-size:9px;text-decoration:underline;text-underline-offset:3px}
+.youtube-channel-stat-link{flex:0 0 auto;color:#d2a9ff;font-size:9px;text-decoration:underline;text-underline-offset:3px}
+.youtube-channel-stat-description{margin:0 0 13px;color:#bda6d1;font-size:10px;line-height:1.5}
 .youtube-channel-stat-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .youtube-channel-stat-values>div{min-width:0}
 .youtube-channel-stat-values strong{display:block;margin-top:5px;color:#ead8ff;font:700 17px 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
