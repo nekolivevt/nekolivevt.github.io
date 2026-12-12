@@ -26,6 +26,65 @@ document.addEventListener('visibilitychange', () => {
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
+/* Mini Bocchi flotando por la pantalla, estilo salvapantallas DVD. */
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const mover = document.createElement('div');
+  mover.className = 'bocchi-dvd-float';
+  mover.setAttribute('aria-hidden', 'true');
+  const bocchi = document.createElement('img');
+  bocchi.src = 'assets/bocchitomato.webp';
+  bocchi.alt = '';
+  bocchi.draggable = false;
+  mover.appendChild(bocchi);
+  document.body.appendChild(mover);
+
+  let x = 90;
+  let y = 130;
+  let vx = 62;
+  let vy = 47;
+  let lastTime = 0;
+  let hueIndex = 0;
+  const hues = [0, 55, 115, 175, 225, 285, 330];
+
+  function changeColor() {
+    hueIndex = (hueIndex + 1) % hues.length;
+    bocchi.style.setProperty('--bocchi-hue', hues[hueIndex] + 'deg');
+  }
+
+  function frame(time) {
+    if (!document.hidden) {
+      const width = mover.offsetWidth;
+      const height = mover.offsetHeight;
+      const maxX = Math.max(0, window.innerWidth - width);
+      const maxY = Math.max(0, window.innerHeight - height);
+      const delta = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 0;
+      x += vx * delta;
+      y += vy * delta;
+
+      let collided = false;
+      if (x <= 0) { x = 0; vx = Math.abs(vx); collided = true; }
+      else if (x >= maxX) { x = maxX; vx = -Math.abs(vx); collided = true; }
+      if (y <= 0) { y = 0; vy = Math.abs(vy); collided = true; }
+      else if (y >= maxY) { y = maxY; vy = -Math.abs(vy); collided = true; }
+      if (collided) changeColor();
+
+      mover.style.left = x + 'px';
+      mover.style.top = y + 'px';
+    }
+    lastTime = time;
+    window.requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', () => {
+    x = Math.min(x, Math.max(0, window.innerWidth - mover.offsetWidth));
+    y = Math.min(y, Math.max(0, window.innerHeight - mover.offsetHeight));
+  });
+  window.requestAnimationFrame(frame);
+})();
+
+
 (() => {
   const panels = [...document.querySelectorAll('main > .page-panel')];
   const tabs = [...document.querySelectorAll('.topbar nav a')];
