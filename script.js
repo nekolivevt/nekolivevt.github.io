@@ -302,12 +302,12 @@ async function loadAnimeWidget() {
         feedTitle: feed.title || ('MyAnimeList · ' + (feed.type || 'RSS'))
       })))
       // No mostrar listas pendientes: Plan to Watch (anime) ni Plan to Read (manga).
-      .filter(item => !/^\\s*Plan to (?:Watch|Read)\\b/i.test(item.description || ''))
+      .filter(item => !/^\s*Plan to (?:Watch|Read)\b/i.test(item.description || ''))
       .sort((a, b) => (Date.parse(b.published || '') || 0) - (Date.parse(a.published || '') || 0))
       .slice(0, 12);
 
     const malResource = item => {
-      const match = String(item.link || item.url || '').match(/myanimelist\\.net\\/(anime|manga)\\/(\\d+)/i);
+      const match = String(item.link || item.url || '').match(/myanimelist\.net\/(anime|manga)\/(\d+)/i);
       return match ? { kind: match[1].toLowerCase(), id: match[2] } : null;
     };
     const rssRecent = rssItems.map(item => {
