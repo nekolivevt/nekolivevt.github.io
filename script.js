@@ -147,6 +147,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     sidebar.setAttribute('aria-hidden', 'false');
     menuToggle.setAttribute('aria-expanded', 'true');
     menuToggle.setAttribute('aria-label', 'Cerrar menú de navegación');
+    menuToggle.style.setProperty('display', 'none', 'important');
     document.body.classList.add('sidebar-open');
   }
   function closeSidebar() {
@@ -158,6 +159,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     sidebar.setAttribute('aria-hidden', 'true');
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Abrir menú de navegación');
+    menuToggle.style.setProperty('display', 'grid', 'important');
     document.body.classList.remove('sidebar-open');
   }
   menuToggle?.addEventListener('click', () => {
