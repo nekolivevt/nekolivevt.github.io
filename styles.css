@@ -885,3 +885,18 @@ body.sidebar-open .menu-toggle{
 body:not(.sidebar-open) .menu-toggle{
   display:grid!important;
 }
+
+
+/* Iconos SVG oficiales/lineales para las tarjetas de redes. */
+.social-icon svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.social-card.youtube .social-icon svg,.social-card.twitch .social-icon svg,.social-card.facebook .social-icon svg,.social-card.kick .social-icon svg{fill:currentColor;stroke:none}
+.social-card.youtube .social-icon{color:#ff6b83;background:#ff526b14}
+.social-card.twitch .social-icon{color:#b98aff;background:#914de51a}
+.social-card.instagram .social-icon{color:#e7a1d0;background:#d45ba51a}
+.social-card.x-social .social-icon{color:#f0e8fa}
+.social-card.discord .social-icon{color:#aeb5ff;background:#6976e51a}
+.social-card.facebook .social-icon{color:#8eb5ff;background:#3979e51a}
+.social-card.kick .social-icon{color:#8be7a5;background:#31b85b16}
+.social-card.linktree .social-icon,.social-card.throne .social-icon,.social-card.kofi .social-icon{color:#d5adff}
+.social-card:hover .social-icon{filter:drop-shadow(0 0 8px currentColor)}
+@media(min-width:761px){#redes .social-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}#redes .social-card{min-width:0;padding:17px;gap:13px}#redes .social-card b{font-size:14px}#redes .social-card small{font-size:10px}}
