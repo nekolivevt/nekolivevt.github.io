@@ -829,3 +829,50 @@ header.topbar nav#site-sidebar[aria-label="Navegación principal"]>a{
 .menu-toggle-icon svg{stroke-width:2!important}
 .site-visitor-counter[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.menu-toggle{transition:none!important}}
+
+
+/* Menú compacto tipo lista y botón hamburguesa flotante circular */
+header.topbar nav#site-sidebar[aria-label="Navegación principal"]{
+  gap:0!important;
+}
+header.topbar nav#site-sidebar[aria-label="Navegación principal"]>a{
+  min-height:34px!important;
+  padding:6px 10px!important;
+  margin:0!important;
+  gap:11px!important;
+  border-radius:8px!important;
+  line-height:1.25!important;
+}
+header.topbar nav#site-sidebar[aria-label="Navegación principal"]>a .nav-icon{
+  width:21px!important;
+  height:21px!important;
+  flex-basis:21px!important;
+}
+.menu-toggle{
+  position:fixed!important;
+  top:16px!important;
+  left:16px!important;
+  z-index:115!important;
+  width:50px!important;
+  height:50px!important;
+  min-width:50px!important;
+  padding:0!important;
+  border-radius:50%!important;
+  display:grid!important;
+  place-items:center!important;
+  background:linear-gradient(145deg,#45265f,#1a1028 78%)!important;
+  border:1px solid #d7b0ff!important;
+  box-shadow:0 0 0 3px #b783db20,0 0 16px #bd7aff88,0 5px 18px #0008,inset 0 1px 0 #ffffff35!important;
+}
+.menu-toggle-icon,.menu-toggle-icon svg{
+  width:25px!important;
+  height:25px!important;
+}
+.menu-toggle-icon svg{stroke-width:2.1!important}
+.menu-toggle:hover,.menu-toggle:focus-visible{
+  box-shadow:0 0 0 4px #c99aff35,0 0 24px #c084fccc,0 6px 20px #0009,inset 0 1px 0 #ffffff55!important;
+  transform:scale(1.07)!important;
+}
+@media(max-width:600px){
+  .menu-toggle{top:12px!important;left:12px!important;width:48px!important;height:48px!important;min-width:48px!important}
+}
