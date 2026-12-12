@@ -579,3 +579,27 @@ document.getElementById('steam-friend-copy')?.addEventListener('click', async ()
     playMusic();
   });
 })();
+
+
+/* Contador público: expone únicamente el total de visitas, nunca el panel privado */
+(() => {
+  const target = document.getElementById('goatcounter-total');
+  if (!target) return;
+  let attempts = 0;
+  const showCounter = () => {
+    if (window.goatcounter && typeof window.goatcounter.visit_count === 'function') {
+      target.innerHTML = '';
+      window.goatcounter.visit_count({
+        append: '#goatcounter-total',
+        path: 'TOTAL',
+        no_branding: true,
+        style: 'div { border: 0; background: transparent; color: #f0dfff; padding: 0; margin: 0; font: 700 15px sans-serif; } #gcvc-for { display: none; } #gcvc-views { color: #f0dfff; font-weight: 700; }'
+      });
+      return;
+    }
+    attempts += 1;
+    if (attempts < 50) window.setTimeout(showCounter, 100);
+    else target.innerHTML = '<span class="site-visitor-loading">No disponible</span>';
+  };
+  showCounter();
+})();
