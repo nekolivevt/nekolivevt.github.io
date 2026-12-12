@@ -594,3 +594,13 @@ html[data-theme="harvest"]{--season-accent:#c6a15f;--season-soft:#f0dfb4;--pink:
 @media(max-width:600px){.site-music-toggle{right:14px;bottom:78px;min-height:40px;padding:10px 13px;font-size:11px}}
 
 
+
+
+/* Contador público de visitas de GoatCounter: solo muestra el total del sitio */
+.site-visitor-counter{display:flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid #a46bdc55;border-radius:12px;background:linear-gradient(120deg,#1c1329,#100c17);box-shadow:0 0 22px #9d5bff12;color:#d9c5ee;font-size:10px;letter-spacing:.08em}
+.site-visitor-label{font-weight:700;color:#b99ad7}
+#goatcounter-total{display:inline-flex;align-items:center;min-width:24px;color:#f0dfff;font:700 15px 'Space Grotesk',sans-serif;letter-spacing:.02em}
+#goatcounter-total #gcvc-for{display:none}
+#goatcounter-total #gcvc-views{font:700 15px 'Space Grotesk',sans-serif;color:#f0dfff}
+.site-visitor-loading{color:#a997b8;font:500 11px 'DM Sans',sans-serif;letter-spacing:0}
+@media(max-width:760px){.site-visitor-counter{order:4;width:100%;justify-content:center}}
