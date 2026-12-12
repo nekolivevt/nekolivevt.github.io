@@ -298,18 +298,28 @@ async function loadAnimeWidget() {
       .filter(([feedKey]) => feedKey === 'rw' || feedKey === 'rm')
       .flatMap(([feedKey, feed]) => (Array.isArray(feed.items) ? feed.items : []).map(item => ({
         ...item,
+        feedKey,
         feedTitle: feed.title || ('MyAnimeList · ' + (feed.type || 'RSS'))
       })))
+      // No mostrar listas pendientes: Plan to Watch (anime) ni Plan to Read (manga).
+      .filter(item => !/^\\s*Plan to (?:Watch|Read)\\b/i.test(item.description || ''))
       .sort((a, b) => (Date.parse(b.published || '') || 0) - (Date.parse(a.published || '') || 0))
       .slice(0, 12);
 
+    const malResource = item => {
+      const match = String(item.link || item.url || '').match(/myanimelist\\.net\\/(anime|manga)\\/(\\d+)/i);
+      return match ? { kind: match[1].toLowerCase(), id: match[2] } : null;
+    };
     const rssRecent = rssItems.map(item => {
       const title = item.title || item.description || 'Actividad de MyAnimeList';
       const url = safeMalLink(item.link || profileUrl);
       const image = safeMalImage(item.image || '');
+      const resource = malResource(item);
       const dateText = item.published ? (localDateTime(item.published) || item.published) : 'Fecha no disponible';
       const description = item.description && item.description !== title ? item.description : '';
-      const imageTag = image ? '<img src="' + image + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<span class="anime-update-placeholder" aria-hidden="true"></span>';
+      const imageTag = image
+        ? '<img class="anime-update-image" src="' + image + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+        : '<span class="anime-update-placeholder"' + (resource ? ' data-mal-kind="' + resource.kind + '" data-mal-id="' + resource.id + '"' : '') + ' aria-hidden="true"></span>';
       return '<article class="anime-update">' + imageTag + '<div class="anime-update-info"><small class="anime-update-source">' + safe(item.feedTitle) + '</small><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + safe(title) + '</a>' + (description ? '<small class="anime-update-description">' + safe(description) + '</small>' : '') + '<small class="anime-update-time">' + safe(dateText) + '</small></div></article>';
     }).join('');
 
@@ -317,10 +327,9 @@ async function loadAnimeWidget() {
       const entry = item.entry || item;
       const title = entry.name || entry.title || item.title || 'Anime';
       const url = safeMalLink(entry.url || item.url);
-      const increment = Number(item.increment || 0);
-      const watchedText = (item.episode ? 'Episodio ' + safe(item.episode) + ' · ' : '') + (increment === 1 ? 'Vio 1 episodio' : 'Vio ' + number(increment) + ' episodios');
+      const episodeText = item.episode ? ' - ep. ' + safe(item.episode) : '';
       const dateText = localDateTime(item.date) || 'Fecha no disponible';
-      return '<article class="anime-update anime-history-update"><div class="anime-update-info"><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + safe(title) + '</a><small>' + safe(watchedText) + '</small><small class="anime-update-time">' + safe(dateText) + '</small></div></article>';
+      return '<article class="anime-history-update"><div class="anime-history-line"><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + safe(title + episodeText) + '</a><time class="anime-history-time">' + safe(dateText) + '</time></div></article>';
     }).join('');
 
     const lastCheckedAt = checkPayload.checkedAt ? localDateTime(checkPayload.checkedAt) : (rssPayload.checkedAt ? localDateTime(rssPayload.checkedAt) : '');
@@ -336,6 +345,32 @@ async function loadAnimeWidget() {
       '<div class="anime-widget-heading anime-history-heading"><h3>Historial de episodios</h3><span>Últimos 10 registros</span></div>' +
       (historyEntries ? '<div class="anime-updates">' + historyEntries + '</div>' : '<p class="anime-empty">Todavía no hay registros de episodios disponibles para mostrar.</p>') +
       '<div class="anime-widget-foot"><span>' + safe(historyFetchedAt ? 'Historial sincronizado: ' + historyFetchedAt : 'Historial de episodios') + '</span><a href="https://myanimelist.net/history/NekoLiveVT/anime" target="_blank" rel="noopener noreferrer">Ver historial completo ↗</a></div>';
+
+    // El RSS de MAL ya no incluye imágenes: recuperarlas por ID desde Jikan.
+    const thumbnailNodes = [...container.querySelectorAll('.anime-update-placeholder[data-mal-id]')];
+    const resources = [...new Map(thumbnailNodes.map(node => [node.dataset.malKind + '/' + node.dataset.malId, {
+      kind: node.dataset.malKind, id: node.dataset.malId
+    }])).values()];
+    for (let i = 0; i < resources.length; i++) {
+      const resource = resources[i];
+      try {
+        if (i > 0) await new Promise(resolve => setTimeout(resolve, 400));
+        const response = await fetch('https://api.jikan.moe/v4/' + resource.kind + '/' + resource.id, { cache: 'force-cache' });
+        if (!response.ok) continue;
+        const payload = await response.json();
+        const imageUrl = payload?.data?.images?.webp?.large_image_url || payload?.data?.images?.jpg?.large_image_url || '';
+        if (!/^https:\\/\\/cdn\\.myanimelist\\.net\\//i.test(imageUrl)) continue;
+        container.querySelectorAll('.anime-update-placeholder[data-mal-kind="' + resource.kind + '"][data-mal-id="' + resource.id + '"]').forEach(placeholder => {
+          const image = document.createElement('img');
+          image.className = 'anime-update-image';
+          image.alt = '';
+          image.loading = 'lazy';
+          image.referrerPolicy = 'no-referrer';
+          image.src = imageUrl;
+          placeholder.replaceWith(image);
+        });
+      } catch { /* Mantener el recuadro de reserva si la API no responde. */ }
+    }
   } catch (error) {
     animeWidgetLoaded = false;
     container.innerHTML = '<p class="anime-error">No se pudo cargar el RSS o el historial en este momento. Puedes consultar tu actividad directamente en <a href="https://myanimelist.net/profile/NekoLiveVT" target="_blank" rel="noopener noreferrer">MyAnimeList ↗</a>.</p>';
