@@ -646,3 +646,74 @@ body.sidebar-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.sidebar-nav{animation:none}.menu-toggle{transition:none}}
 
 .sidebar-nav>a{position:relative;overflow:visible}
+
+
+/* FIX: la navegación lateral no debe heredar el menú horizontal del header en móvil */
+header.topbar nav.sidebar-nav[aria-label="Navegación principal"]{
+  position:fixed!important;
+  top:0!important;
+  right:auto!important;
+  bottom:0!important;
+  left:0!important;
+  z-index:101!important;
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:6px!important;
+  width:min(300px,86vw)!important;
+  max-width:min(300px,86vw)!important;
+  min-width:0!important;
+  height:100vh!important;
+  height:100dvh!important;
+  max-height:100vh!important;
+  max-height:100dvh!important;
+  margin:0!important;
+  padding:24px 18px 30px!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  white-space:normal!important;
+  background:linear-gradient(180deg,#1b1327,#100b17 78%)!important;
+  border-right:1px solid #b783db55!important;
+  box-shadow:18px 0 55px #0008!important;
+}
+header.topbar nav.sidebar-nav[aria-label="Navegación principal"] .sidebar-heading{
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+}
+header.topbar nav.sidebar-nav[aria-label="Navegación principal"]>a{
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  min-height:44px!important;
+  padding:12px 13px!important;
+  white-space:nowrap!important;
+}
+header.topbar nav.sidebar-nav[aria-label="Navegación principal"]>a>span{
+  display:grid!important;
+  flex:0 0 23px!important;
+  width:23px!important;
+}
+@media(max-width:760px){
+  header.topbar nav.sidebar-nav[aria-label="Navegación principal"]{
+    order:initial!important;
+    flex:0 0 auto!important;
+    width:min(300px,86vw)!important;
+    max-width:86vw!important;
+    min-width:0!important;
+    flex-direction:column!important;
+    flex-wrap:nowrap!important;
+    justify-content:flex-start!important;
+    align-items:stretch!important;
+    gap:6px!important;
+  }
+}
