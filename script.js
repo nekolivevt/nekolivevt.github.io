@@ -151,7 +151,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     window.scrollTo(0, 0);
     if (id === 'galeria') loadSociableKitFeed();
     if (id === 'anime') loadAnimeWidget();
-    if (id === 'calendario') { loadTwitchCalendar(); loadTwitchGames(); }
+    if (id === 'streams') { loadTwitchCalendar(); loadTwitchGames(); }
     if (id === 'juegos') { loadTwitchGames(); loadSteamGames(); }
     if (id === 'canales') loadYouTubeStats();
   }
@@ -307,7 +307,7 @@ let twitchCalendarMonth = new Date(new Date().getFullYear(), new Date().getMonth
 let twitchCalendarSelectedDate = '';
 
 function loadTwitchCalendar(force = false) {
-  const root = document.getElementById('calendario');
+  const root = document.getElementById('streams');
   if (!root || (twitchCalendarLoaded && !force)) return;
   twitchCalendarLoaded = true;
   const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -398,7 +398,7 @@ function loadTwitchCalendar(force = false) {
 /* Historial de juegos y categorías detectadas en Twitch */
 let twitchGamesLoaded = false;
 async function loadTwitchGames() {
-  const root = document.getElementById('calendario');
+  const root = document.getElementById('streams');
   if (!root || twitchGamesLoaded) return;
   twitchGamesLoaded = true;
   const summary = document.getElementById('twitch-games-summary');
