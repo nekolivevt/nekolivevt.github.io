@@ -683,25 +683,39 @@ document.getElementById('steam-friend-copy')?.addEventListener('click', async ()
 });
 
 
-/* Contador público: consulta el total en JSON y lo presenta con el diseño del sitio. */
+/* Contador público: utiliza la función oficial de GoatCounter y espera a count.js. */
 (() => {
   const target = document.getElementById('goatcounter-total');
   if (!target) return;
-  fetch('https://nekolivevt.goatcounter.com/counter/TOTAL.json', { cache: 'no-store' })
-    .then(response => {
-      if (!response.ok) throw new Error('No se pudo consultar el contador.');
-      return response.json();
-    })
-    .then(data => {
-      if (data && typeof data.count === 'string') {
-        target.textContent = data.count;
+
+  let attempts = 0;
+  const maxAttempts = 100;
+  const timer = window.setInterval(() => {
+    attempts += 1;
+
+    if (window.goatcounter && typeof window.goatcounter.visit_count === 'function') {
+      window.clearInterval(timer);
+      target.textContent = '';
+      try {
+        window.goatcounter.visit_count({
+          append: '#goatcounter-total',
+          type: 'html',
+          path: 'TOTAL',
+          no_branding: true,
+          style: 'div { background: transparent; border: 0; box-shadow: none; padding: 0; margin: 0; color: #ead8ff; font: inherit; }'
+        });
         target.classList.add('site-visitor-count-value');
-      } else {
-        throw new Error('Respuesta de contador no válida.');
+      } catch (error) {
+        target.textContent = 'No disponible';
+        target.classList.add('site-visitor-count-error');
       }
-    })
-    .catch(() => {
+      return;
+    }
+
+    if (attempts >= maxAttempts) {
+      window.clearInterval(timer);
       target.textContent = 'No disponible';
       target.classList.add('site-visitor-count-error');
-    });
+    }
+  }, 100);
 })();
