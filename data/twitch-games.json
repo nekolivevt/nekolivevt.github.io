@@ -25,7 +25,13 @@
       "url": "https://www.twitch.tv/videos/2955222282",
       "startedAt": "2026-12-11T00:50:47Z",
       "endedAt": "2026-12-11T04:16:53Z",
-      "categoryTotals": [],
+      "categoryTotals": [
+        {
+          "name": "Just Chatting",
+          "seconds": 12366,
+          "estimated": true
+        }
+      ],
       "estimated": true,
       "samples": []
     },
