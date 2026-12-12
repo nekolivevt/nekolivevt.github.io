@@ -876,3 +876,12 @@ header.topbar nav#site-sidebar[aria-label="Navegación principal"]>a .nav-icon{
 @media(max-width:600px){
   .menu-toggle{top:12px!important;left:12px!important;width:48px!important;height:48px!important;min-width:48px!important}
 }
+
+
+/* El botón flotante se oculta mientras el panel lateral está abierto para no tapar la marca. */
+body.sidebar-open .menu-toggle{
+  display:none!important;
+}
+body:not(.sidebar-open) .menu-toggle{
+  display:grid!important;
+}
