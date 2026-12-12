@@ -1014,3 +1014,88 @@ body:not(.sidebar-open) .menu-toggle{
   .anime-history-line a{font-size:11px}
   .anime-history-time{font-size:9px}
 }
+
+
+/* Iconografía pulida para la sección Apoyo. */
+#apoyo .support-feature-icon svg{
+  display:block;
+  width:25px;
+  height:25px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#apoyo .support-feature-icon{
+  width:48px;
+  height:48px;
+  border:1px solid #c99aff35;
+  box-shadow:inset 0 1px 0 #ffffff12,0 5px 18px #a970ff12;
+}
+#apoyo .about-panel-heading .support-heading-icon{
+  display:grid;
+  width:38px;
+  height:38px;
+  flex:0 0 38px;
+  place-items:center;
+  border:1px solid #c99aff35;
+  border-radius:11px;
+  background:#9b5bd526;
+  color:#e4caff;
+}
+#apoyo .support-heading-icon svg{
+  width:21px;
+  height:21px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#apoyo .support-method-icon{
+  width:38px;
+  height:38px;
+  flex:0 0 38px;
+  border:1px solid #c99aff30;
+  border-radius:11px;
+  background:linear-gradient(145deg,#a76be133,#6e3b9c24);
+  color:#e4caff;
+  box-shadow:inset 0 1px 0 #ffffff12;
+}
+#apoyo .support-method-icon svg{
+  display:block;
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#apoyo .support-method-arrow{
+  display:grid;
+  width:24px;
+  height:24px;
+  flex:0 0 24px;
+  place-items:center;
+  color:#c69aff;
+}
+#apoyo .support-method-arrow svg{
+  display:block;
+  width:17px;
+  height:17px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#apoyo .support-method[href]:hover .support-method-icon{
+  color:#f0ddff;
+  border-color:#c99aff88;
+  box-shadow:0 0 14px #a970ff30;
+}
+@media(prefers-reduced-motion:no-preference){
+  #apoyo .support-method[href]:hover .support-method-arrow{transform:translate(2px,-2px)}
+}
