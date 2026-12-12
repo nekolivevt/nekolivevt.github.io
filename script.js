@@ -558,7 +558,13 @@ async function loadYouTubeStats() {
       const subsDelta = old && channel.subscribers!=null && old.subscribers!=null ? Number(channel.subscribers)-Number(old.subscribers) : null;
       const avatarIds = {'UCNksY1LyJ4ntepqUY5Xw-IQ':'UCNksY1LyJ4ntepqUY5Xw-IQ','UC9g-XYbnYCXE0tQV_qASubA':'UC9g-XYbnYCXE0tQV_qASubA','UCGaDzCRN4rH_X0FVWc4FCOg':'UCGaDzCRN4rH_X0FVWc4FCOg','UCIochNvlA8fFQqcEVkecX0g':'UCIochNvlA8fFQqcEVkecX0g'};
       const avatar = 'https://unavatar.io/youtube/' + (avatarIds[channel.id] || channel.id);
-      return '<article class="youtube-channel-stat"><div class="youtube-channel-stat-top"><div class="youtube-channel-stat-identity"><img class="youtube-channel-avatar" src="'+safe(avatar)+'" alt="" loading="lazy" referrerpolicy="no-referrer"><h4>'+safe(channel.name)+'</h4></div><a href="'+safe(channel.url)+'" target="_blank" rel="noopener noreferrer">Ver canal ↗</a></div><div class="youtube-channel-stat-values"><div><small>VISTAS</small><strong>'+number(channel.views)+'</strong><em>Hoy: '+gain(viewsDelta)+'</em></div><div><small>SUSCRIPTORES</small><strong>'+number(channel.subscribers)+'</strong><em>Hoy: '+gain(subsDelta)+'</em></div><div><small>VIDEOS</small><strong>'+number(channel.videos)+'</strong></div></div></article>';
+      const descriptions = {
+        'UCNksY1LyJ4ntepqUY5Xw-IQ':'Directos, reacciones y videos de la comunidad.',
+        'UC9g-XYbnYCXE0tQV_qASubA':'Noticias, temas y acontecimientos del mundo VTuber.',
+        'UCGaDzCRN4rH_X0FVWc4FCOg':'Videos largos, gameplays y momentos para volver a ver.',
+        'UCIochNvlA8fFQqcEVkecX0g':'Un espacio dedicado al contenido ASMR.'
+      };
+      return '<a class="youtube-channel-stat" href="'+safe(channel.url)+'" target="_blank" rel="noopener noreferrer" aria-label="Visitar '+safe(channel.name)+' en YouTube"><div class="youtube-channel-stat-top"><div class="youtube-channel-stat-identity"><img class="youtube-channel-avatar" src="'+safe(avatar)+'" alt="" loading="lazy" referrerpolicy="no-referrer"><h4>'+safe(channel.name)+'</h4></div><span class="youtube-channel-stat-link">Visitar canal ↗</span></div><p class="youtube-channel-stat-description">'+(descriptions[channel.id] || 'Visita este canal de NekoliveVT en YouTube.')+'</p><div class="youtube-channel-stat-values"><div><small>VISTAS</small><strong>'+number(channel.views)+'</strong><em>Hoy: '+gain(viewsDelta)+'</em></div><div><small>SUSCRIPTORES</small><strong>'+number(channel.subscribers)+'</strong><em>Hoy: '+gain(subsDelta)+'</em></div><div><small>VIDEOS</small><strong>'+number(channel.videos)+'</strong></div></div></a>';
     }).join('');
     const rows = history.slice(-30).reverse();
     if (rows.length) {
