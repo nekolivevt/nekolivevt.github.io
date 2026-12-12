@@ -682,39 +682,34 @@ document.getElementById('steam-friend-copy')?.addEventListener('click', async ()
 });
 
 
-/* Contador público: utiliza la función oficial de GoatCounter y espera a count.js. */
+/* Contador público: consulta el total público de GoatCounter mediante JSON. */
 (() => {
   const target = document.getElementById('goatcounter-total');
   if (!target) return;
 
-  let attempts = 0;
-  const maxAttempts = 100;
-  const timer = window.setInterval(() => {
-    attempts += 1;
+  target.textContent = 'Cargando…';
+  target.classList.remove('site-visitor-count-error');
 
-    if (window.goatcounter && typeof window.goatcounter.visit_count === 'function') {
-      window.clearInterval(timer);
-      target.textContent = '';
-      try {
-        window.goatcounter.visit_count({
-          append: '#goatcounter-total',
-          type: 'html',
-          path: 'TOTAL',
-          no_branding: true,
-          style: 'div { background: transparent; border: 0; box-shadow: none; padding: 0; margin: 0; color: #ead8ff; font: inherit; }'
-        });
-        target.classList.add('site-visitor-count-value');
-      } catch (error) {
-        target.textContent = 'No disponible';
-        target.classList.add('site-visitor-count-error');
+  fetch('https://nekolivevt.goatcounter.com/counter/TOTAL.json?cache=' + Date.now(), {
+    method: 'GET',
+    mode: 'cors',
+    cache: 'no-store',
+    headers: { 'Accept': 'application/json' }
+  })
+    .then(response => {
+      if (!response.ok) throw new Error('GoatCounter respondió con HTTP ' + response.status);
+      return response.json();
+    })
+    .then(data => {
+      if (!data || data.count == null || data.count === '') {
+        throw new Error('GoatCounter no devolvió el total.');
       }
-      return;
-    }
-
-    if (attempts >= maxAttempts) {
-      window.clearInterval(timer);
+      target.textContent = data.count;
+      target.classList.add('site-visitor-count-value');
+    })
+    .catch(error => {
+      console.error('No se pudo cargar el contador público de GoatCounter:', error);
       target.textContent = 'No disponible';
       target.classList.add('site-visitor-count-error');
-    }
-  }, 100);
+    });
 })();
