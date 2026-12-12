@@ -567,12 +567,12 @@ html[data-theme="harvest"]{--season-accent:#c6a15f;--season-soft:#f0dfb4;--pink:
 @media(max-width:600px){.steam-wishlist-link{min-height:60px;padding:15px 18px;font-size:13px;gap:10px}}
 
 .steam-friend-panel{margin-top:18px;padding:18px;border:1px solid #b783db35;border-radius:14px;background:linear-gradient(145deg,#171321dd,#100b18dd)}
-.steam-friend-panel{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.steam-friend-panel{display:flex;align-items:center;justify-content:flex-start;gap:22px}
 .steam-friend-panel h3{margin:0;color:#ead8ff;font:600 16px 'Space Grotesk',sans-serif}
 .steam-friend-panel h3 span{color:#c69aff}
-.steam-friend-panel p{margin:5px 0 0;color:var(--muted);font-size:10px}
+.steam-friend-panel p{margin:3px 0 0;color:#d9c5ee;font-size:15px;font-weight:600;line-height:1.3}
 .steam-friend-code{display:flex;align-items:center;gap:10px}
-.steam-friend-code strong{color:#ead8ff;font:700 18px 'Space Grotesk',sans-serif;letter-spacing:.05em}
+.steam-friend-code strong{color:#ead8ff;font:700 20px 'Space Grotesk',sans-serif;letter-spacing:.04em}
 .steam-friend-code button{padding:9px 12px;border:1px solid #b783db55;border-radius:8px;background:#b99bcf18;color:#ead8ff;font-size:10px;cursor:pointer}
 @media(max-width:700px){.steam-friend-panel{align-items:flex-start;flex-direction:column}.steam-friend-code{width:100%;justify-content:space-between}}
 }
