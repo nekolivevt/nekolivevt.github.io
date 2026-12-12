@@ -522,7 +522,9 @@ async function loadYouTubeStats() {
       const old = previous?.channels?.find(x=>x.id===channel.id);
       const viewsDelta = old ? Number(channel.views||0)-Number(old.views||0) : null;
       const subsDelta = old && channel.subscribers!=null && old.subscribers!=null ? Number(channel.subscribers)-Number(old.subscribers) : null;
-      return '<article class="youtube-channel-stat"><div class="youtube-channel-stat-top"><h4>'+safe(channel.name)+'</h4><a href="'+safe(channel.url)+'" target="_blank" rel="noopener noreferrer">Ver canal ↗</a></div><div class="youtube-channel-stat-values"><div><small>VISTAS</small><strong>'+number(channel.views)+'</strong><em>Hoy: '+gain(viewsDelta)+'</em></div><div><small>SUSCRIPTORES</small><strong>'+number(channel.subscribers)+'</strong><em>Hoy: '+gain(subsDelta)+'</em></div><div><small>VIDEOS</small><strong>'+number(channel.videos)+'</strong></div></div></article>';
+      const avatarIds = {'UCNksY1LyJ4ntepqUY5Xw-IQ':'UCNksY1LyJ4ntepqUY5Xw-IQ','UC9g-XYbnYCXE0tQV_qASubA':'UC9g-XYbnYCXE0tQV_qASubA','UCGaDzCRN4rH_X0FVWc4FCOg':'UCGaDzCRN4rH_X0FVWc4FCOg','UCIochNvlA8fFQqcEVkecX0g':'UCIochNvlA8fFQqcEVkecX0g'};
+      const avatar = 'https://unavatar.io/youtube/' + (avatarIds[channel.id] || channel.id);
+      return '<article class="youtube-channel-stat"><div class="youtube-channel-stat-top"><div class="youtube-channel-stat-identity"><img class="youtube-channel-avatar" src="'+safe(avatar)+'" alt="" loading="lazy" referrerpolicy="no-referrer"><h4>'+safe(channel.name)+'</h4></div><a href="'+safe(channel.url)+'" target="_blank" rel="noopener noreferrer">Ver canal ↗</a></div><div class="youtube-channel-stat-values"><div><small>VISTAS</small><strong>'+number(channel.views)+'</strong><em>Hoy: '+gain(viewsDelta)+'</em></div><div><small>SUSCRIPTORES</small><strong>'+number(channel.subscribers)+'</strong><em>Hoy: '+gain(subsDelta)+'</em></div><div><small>VIDEOS</small><strong>'+number(channel.videos)+'</strong></div></div></article>';
     }).join('');
     const rows = history.slice(-30).reverse();
     if (rows.length) {
