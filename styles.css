@@ -644,3 +644,5 @@ body.sidebar-open{overflow:hidden}
 @keyframes sidebarEnter{from{opacity:.7;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
 @media(max-width:600px){.topbar{gap:10px}.menu-toggle{padding:9px 12px;font-size:11px}.top-cta{margin-left:auto}.sidebar-nav{width:min(285px,86vw)}}
 @media(prefers-reduced-motion:reduce){.sidebar-nav{animation:none}.menu-toggle{transition:none}}
+
+.sidebar-nav>a{position:relative;overflow:visible}
