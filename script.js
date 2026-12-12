@@ -643,22 +643,25 @@ document.getElementById('steam-friend-copy')?.addEventListener('click', async ()
 });
 
 
-/* Contador público: expone únicamente el total de visitas, nunca el panel privado */
+/* Contador público: consulta el total en JSON y lo presenta con el diseño del sitio. */
 (() => {
   const target = document.getElementById('goatcounter-total');
   if (!target) return;
-  const showCounter = () => {
-    if (!window.goatcounter || typeof window.goatcounter.visit_count !== 'function') return false;
-    window.clearInterval(waitForGoatCounter);
-    target.innerHTML = '';
-    window.goatcounter.visit_count({
-      append: '#goatcounter-total',
-      path: 'TOTAL',
-      no_branding: true,
-      style: 'div { border: 0; background: transparent; color: #f0dfff; padding: 0; margin: 0; font: 700 15px sans-serif; } #gcvc-for { display: none; } #gcvc-views { color: #f0dfff; font-weight: 700; }'
+  fetch('https://nekolivevt.goatcounter.com/counter/TOTAL.json', { cache: 'no-store' })
+    .then(response => {
+      if (!response.ok) throw new Error('No se pudo consultar el contador.');
+      return response.json();
+    })
+    .then(data => {
+      if (data && typeof data.count === 'string') {
+        target.textContent = data.count;
+        target.classList.add('site-visitor-count-value');
+      } else {
+        throw new Error('Respuesta de contador no válida.');
+      }
+    })
+    .catch(() => {
+      target.textContent = 'No disponible';
+      target.classList.add('site-visitor-count-error');
     });
-    return true;
-  };
-  const waitForGoatCounter = window.setInterval(showCounter, 100);
-  showCounter();
 })();
