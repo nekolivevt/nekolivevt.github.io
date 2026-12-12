@@ -4,6 +4,10 @@ on:
     - cron: '47 */3 * * *'
       timezone: America/Mexico_City
   workflow_dispatch:
+  # Ejecutar al corregir este workflow; los commits de data/ no lo reactivan.
+  push:
+    paths:
+      - '.github/workflows/youtube-stats.yml'
 permissions:
   contents: write
   pages: write
@@ -12,7 +16,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   update-stats:
-    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -37,8 +40,20 @@ jobs:
             echo "Las estadísticas de YouTube no han cambiado."
           else
             git commit -m "Update YouTube channel statistics"
-            git pull --rebase origin main
-            git push
+            pushed=false
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push; then
+                pushed=true
+                break
+              fi
+              echo "Push rechazado por una actualización simultánea; reintentando ($attempt/3)..."
+              sleep $((attempt * 3))
+            done
+            if [ "$pushed" != true ]; then
+              echo "No se pudo publicar la actualización de YouTube tras 3 intentos."
+              exit 1
+            fi
           fi
       - name: Rebuild GitHub Pages
         env:
