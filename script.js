@@ -130,8 +130,29 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 (() => {
   const panels = [...document.querySelectorAll('main > .page-panel')];
-  const tabs = [...document.querySelectorAll('.topbar nav a')];
+  const tabs = [...document.querySelectorAll('.sidebar-nav a')];
   const validIds = new Set(panels.map(panel => panel.id));
+
+  const sidebar = document.getElementById('site-sidebar');
+  const menuToggle = document.getElementById('menu-toggle');
+  const backdrop = document.getElementById('sidebar-backdrop');
+  const closeButton = document.getElementById('sidebar-close');
+
+  function openSidebar() {
+    sidebar.hidden = false; backdrop.hidden = false; sidebar.setAttribute('aria-hidden', 'false');
+    menuToggle.setAttribute('aria-expanded', 'true'); menuToggle.setAttribute('aria-label', 'Cerrar menú de navegación');
+    document.body.classList.add('sidebar-open');
+  }
+  function closeSidebar() {
+    if (!sidebar) return;
+    sidebar.hidden = true; backdrop.hidden = true; sidebar.setAttribute('aria-hidden', 'true');
+    menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.setAttribute('aria-label', 'Abrir menú de navegación');
+    document.body.classList.remove('sidebar-open');
+  }
+  menuToggle?.addEventListener('click', () => sidebar.hidden ? openSidebar() : closeSidebar());
+  closeButton?.addEventListener('click', closeSidebar);
+  backdrop?.addEventListener('click', closeSidebar);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSidebar(); });
 
   function showPanel(id, updateHash = true) {
     if (!validIds.has(id)) id = 'inicio';
@@ -148,6 +169,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (updateHash && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
     const activePanel = document.getElementById(id);
     if (activePanel) activePanel.scrollTop = 0;
+    closeSidebar();
     window.scrollTo(0, 0);
     if (id === 'galeria') loadSociableKitFeed();
     if (id === 'anime') loadAnimeWidget();
@@ -162,7 +184,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   tabClickSound.volume = 0.3;
 
   document.addEventListener('click', event => {
-    const link = event.target.closest('.topbar nav a[href^="#"]');
+    const link = event.target.closest('.sidebar-nav a[href^="#"]');
     if (link && validIds.has(link.getAttribute('href').slice(1))) {
       // Mini Gura decorativa: no intercepta clics ni modifica el tamaño de la pestaña.
       const gura = document.createElement('img');
