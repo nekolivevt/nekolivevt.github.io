@@ -5,6 +5,12 @@ on:
     - cron: '57 */3 * * *'
       timezone: America/Mexico_City
   workflow_dispatch:
+  # Permite una sincronización inmediata al corregir este workflow.
+  # Los commits automáticos de data/ no vuelven a dispararlo.
+  push:
+    paths:
+      - '.github/workflows/mal-history.yml'
+
 permissions:
   contents: write
   pages: write
@@ -15,9 +21,8 @@ concurrency:
 
 jobs:
   update-history:
-    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -76,22 +81,27 @@ jobs:
             git commit -m "Update direct MyAnimeList episode history"
             # Otra sincronización puede actualizar main al mismo tiempo.
             # Reintentar con rebase evita perder esta actualización por una carrera.
+            pushed=false
             for attempt in 1 2 3; do
               git pull --rebase origin main
               if git push; then
+                pushed=true
                 break
               fi
               echo "Push rechazado por una actualización simultánea; reintentando ($attempt/3)..."
               sleep $((attempt * 3))
             done
-            echo "No se pudo publicar la actualización de MyAnimeList tras 3 intentos."
-            exit 1
+            if [ "$pushed" != true ]; then
+              echo "No se pudo publicar la actualización de MyAnimeList tras 3 intentos."
+              exit 1
+            fi
           fi
 
       - name: Record check time even if MAL has no new data
         if: always()
         env:
           HISTORY_RESULT: ${{ steps.fetch_history.outcome }}
+          RSS_RESULT: ${{ steps.mal_rss.outcome }}
         run: |
           mkdir -p data
           python - <<'PY'
@@ -99,24 +109,31 @@ jobs:
           from datetime import datetime, timezone
           payload = {
               "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-              "historyResult": os.getenv("HISTORY_RESULT", "unknown")
+              "historyResult": os.getenv("HISTORY_RESULT", "unknown"),
+              "rssResult": os.getenv("RSS_RESULT", "unknown")
           }
           with open("data/mal-check.json", "w", encoding="utf-8") as f:
               json.dump(payload, f, ensure_ascii=False, indent=2)
-              f.write("\n")
+              f.write("\\n")
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/mal-check.json
           git commit -m "Record MyAnimeList check time" || true
+          pushed=false
           for attempt in 1 2 3; do
             git pull --rebase origin main
             if git push; then
+              pushed=true
               break
             fi
             echo "Push rechazado; reintentando ($attempt/3)..."
             sleep $((attempt * 3))
           done
+          if [ "$pushed" != true ]; then
+            echo "No se pudo publicar la hora de comprobación tras 3 intentos."
+            exit 1
+          fi
 
       - name: Rebuild GitHub Pages
         if: always()
