@@ -62,6 +62,16 @@ document.getElementById('year').textContent = new Date().getFullYear();
   document.addEventListener('click', event => {
     const link = event.target.closest('.topbar nav a[href^="#"]');
     if (link && validIds.has(link.getAttribute('href').slice(1))) {
+      // Mini Gura decorativa: no intercepta clics ni modifica el tamaño de la pestaña.
+      const gura = document.createElement('img');
+      gura.src = 'assets/guraicon.png';
+      gura.alt = '';
+      gura.setAttribute('aria-hidden', 'true');
+      gura.className = 'tab-gura-pop';
+      link.appendChild(gura);
+      gura.addEventListener('animationend', () => gura.remove(), { once: true });
+      window.setTimeout(() => gura.remove(), 650);
+
       try {
         tabClickSound.currentTime = 0;
         const playback = tabClickSound.play();
