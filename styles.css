@@ -797,3 +797,35 @@ header.topbar>.sidebar-nav{top:0!important;left:0!important}
  header.topbar>.menu-toggle{margin-right:auto!important}
  header.topbar>.top-cta{margin-left:auto!important}
 }
+
+
+/* Ajustes visuales del menú lateral y botón hamburguesa */
+.sidebar-nav{gap:2px!important}
+header.topbar nav#site-sidebar[aria-label="Navegación principal"]>a{
+  min-height:39px!important;
+  padding:8px 12px!important;
+}
+.sidebar-heading{padding-bottom:12px!important;margin-bottom:5px!important}
+.menu-toggle{
+  width:49px!important;
+  height:47px!important;
+  min-width:49px!important;
+  padding:0!important;
+  justify-content:center!important;
+  border:1px solid #c99affaa!important;
+  border-radius:13px!important;
+  background:linear-gradient(145deg,#38204f,#1a1028 72%)!important;
+  color:#f2dcff!important;
+  box-shadow:0 0 0 1px #b783db22,0 0 13px #b56cff55,inset 0 1px 0 #ffffff25!important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;
+}
+.menu-toggle:hover,.menu-toggle:focus-visible{
+  border-color:#e3c2ff!important;
+  box-shadow:0 0 0 2px #c99aff35,0 0 20px #c084fc99,inset 0 1px 0 #ffffff45!important;
+  transform:translateY(-1px) scale(1.03)!important;
+  outline:none;
+}
+.menu-toggle-icon,.menu-toggle-icon svg{width:24px!important;height:24px!important}
+.menu-toggle-icon svg{stroke-width:2!important}
+.site-visitor-counter[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.menu-toggle{transition:none!important}}
