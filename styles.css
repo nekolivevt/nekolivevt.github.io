@@ -733,3 +733,46 @@ header.topbar nav.sidebar-nav[hidden],
 header.topbar nav.sidebar-nav[aria-label="Navegación principal"]{z-index:110!important}
 .bocchi-dvd-float{z-index:120!important}
 .bocchi-toggle{z-index:130!important}
+
+
+/* Corrección definitiva: el menú oculto no puede ser reactivado por reglas antiguas del header. */
+header.topbar nav#site-sidebar[hidden],
+header.topbar nav#site-sidebar[aria-hidden="true"]{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+header.topbar nav#site-sidebar:not([hidden])[aria-hidden="false"]{
+  display:flex!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
+/* Iconos SVG: trazo explícito morado, sin relleno negro heredado. */
+#site-sidebar .nav-icon,
+#site-sidebar .nav-icon svg{
+  color:#c99aff!important;
+  stroke:#c99aff!important;
+  fill:none!important;
+}
+#site-sidebar .nav-icon svg *{
+  stroke:#c99aff!important;
+  fill:none!important;
+}
+#site-sidebar a[aria-current="page"] .nav-icon,
+#site-sidebar a[aria-current="page"] .nav-icon svg,
+#site-sidebar a[aria-current="page"] .nav-icon svg *{
+  color:#ead7ff!important;
+  stroke:#ead7ff!important;
+}
+#site-sidebar .sidebar-close,
+#site-sidebar .sidebar-close svg,
+#site-sidebar .sidebar-close svg *{
+  color:#ead7ff!important;
+  stroke:#ead7ff!important;
+  fill:none!important;
+}
+.menu-toggle-icon svg,.menu-toggle-icon svg *{
+  color:#ead7ff!important;
+  stroke:#ead7ff!important;
+  fill:none!important;
+}
