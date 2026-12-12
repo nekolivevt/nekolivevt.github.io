@@ -604,3 +604,9 @@ html[data-theme="harvest"]{--season-accent:#c6a15f;--season-soft:#f0dfb4;--pink:
 #goatcounter-total #gcvc-views{font:700 15px 'Space Grotesk',sans-serif;color:#f0dfff}
 .site-visitor-loading{color:#a997b8;font:500 11px 'DM Sans',sans-serif;letter-spacing:0}
 @media(max-width:760px){.site-visitor-counter{order:4;width:100%;justify-content:center}}
+
+
+/* Mini Gura sobre la pestaña: decorativa y transparente a los clics */
+.topbar nav a{position:relative;overflow:visible}
+.tab-gura-pop{position:absolute;z-index:20;left:50%;bottom:calc(100% - 2px);width:38px;height:38px;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none;animation:tabGuraFade 500ms ease-out forwards}
+@keyframes tabGuraFade{0%{opacity:0;transform:translate(-50%,5px) scale(.86)}12%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-9px) scale(1.04)}}
