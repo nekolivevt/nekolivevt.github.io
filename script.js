@@ -139,20 +139,36 @@ document.getElementById('year').textContent = new Date().getFullYear();
   const closeButton = document.getElementById('sidebar-close');
 
   function openSidebar() {
-    sidebar.hidden = false; backdrop.hidden = false; sidebar.setAttribute('aria-hidden', 'false');
-    menuToggle.setAttribute('aria-expanded', 'true'); menuToggle.setAttribute('aria-label', 'Cerrar menú de navegación');
+    // El estilo inline importante evita que las reglas antiguas del header fuercen el menú visible.
+    sidebar.hidden = false;
+    backdrop.hidden = false;
+    sidebar.style.setProperty('display', 'flex', 'important');
+    backdrop.style.setProperty('display', 'block', 'important');
+    sidebar.setAttribute('aria-hidden', 'false');
+    menuToggle.setAttribute('aria-expanded', 'true');
+    menuToggle.setAttribute('aria-label', 'Cerrar menú de navegación');
     document.body.classList.add('sidebar-open');
   }
   function closeSidebar() {
     if (!sidebar) return;
-    sidebar.hidden = true; backdrop.hidden = true; sidebar.setAttribute('aria-hidden', 'true');
-    menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.setAttribute('aria-label', 'Abrir menú de navegación');
+    sidebar.hidden = true;
+    backdrop.hidden = true;
+    sidebar.style.setProperty('display', 'none', 'important');
+    backdrop.style.setProperty('display', 'none', 'important');
+    sidebar.setAttribute('aria-hidden', 'true');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Abrir menú de navegación');
     document.body.classList.remove('sidebar-open');
   }
-  menuToggle?.addEventListener('click', () => sidebar.hidden ? openSidebar() : closeSidebar());
+  menuToggle?.addEventListener('click', () => {
+    if (sidebar.hidden || sidebar.style.display === 'none') openSidebar();
+    else closeSidebar();
+  });
   closeButton?.addEventListener('click', closeSidebar);
   backdrop?.addEventListener('click', closeSidebar);
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSidebar(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeSidebar();
+  });
 
   function showPanel(id, updateHash = true) {
     if (!validIds.has(id)) id = 'inicio';
