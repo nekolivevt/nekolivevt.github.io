@@ -80,8 +80,11 @@ document.getElementById('year').textContent = new Date().getFullYear();
     }
   });
 
-  let x = 90;
-  let y = 130;
+  // Posición inicial aleatoria dentro de los límites visibles de la ventana.
+  const maxStartX = Math.max(0, window.innerWidth - mover.offsetWidth);
+  const maxStartY = Math.max(0, window.innerHeight - mover.offsetHeight);
+  let x = Math.random() * maxStartX;
+  let y = Math.random() * maxStartY;
   let vx = 62;
   let vy = 47;
   let lastTime = 0;
