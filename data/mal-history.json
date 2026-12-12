@@ -1,18 +1,7 @@
 {
   "source": "https://myanimelist.net/history/NekoLiveVT/anime",
-  "fetchedAt": "2026-12-12T08:50:50Z",
+  "fetchedAt": "2026-12-12T15:16:37Z",
   "entries": [
-    {
-      "entry": {
-        "mal_id": 57592,
-        "name": "Dr. Stone: Science Future",
-        "url": "https://myanimelist.net/anime/57592",
-        "imageUrl": ""
-      },
-      "increment": 1,
-      "episode": "11",
-      "date": "2026-12-11T22:49:28Z"
-    },
     {
       "entry": {
         "mal_id": 57592,
@@ -111,6 +100,17 @@
       "increment": 1,
       "episode": "3",
       "date": "2026-12-05T14:09:00Z"
+    },
+    {
+      "entry": {
+        "mal_id": 57592,
+        "name": "Dr. Stone: Science Future",
+        "url": "https://myanimelist.net/anime/57592",
+        "imageUrl": ""
+      },
+      "increment": 1,
+      "episode": "2",
+      "date": "2026-12-04T16:10:00Z"
     }
   ]
 }
