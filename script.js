@@ -185,7 +185,6 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (updateHash && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
     const activePanel = document.getElementById(id);
     if (activePanel) activePanel.scrollTop = 0;
-    closeSidebar();
     window.scrollTo(0, 0);
     if (id === 'galeria') loadSociableKitFeed();
     if (id === 'anime') loadAnimeWidget();
