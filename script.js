@@ -31,6 +31,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const mover = document.createElement('div');
+  mover.id = 'bocchi-dvd-float';
   mover.className = 'bocchi-dvd-float';
   mover.setAttribute('aria-hidden', 'true');
   const bocchi = document.createElement('img');
@@ -39,6 +40,45 @@ document.getElementById('year').textContent = new Date().getFullYear();
   bocchi.draggable = false;
   mover.appendChild(bocchi);
   document.body.appendChild(mover);
+
+  // Control para quitar y volver a mostrar a Bocchi con un efecto de desaparición.
+  const poofSound = new Audio('assets/bocchi-poof.wav');
+  poofSound.preload = 'auto';
+  poofSound.volume = 0.45;
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'bocchi-toggle';
+  toggle.textContent = 'Quitar a Bocchi';
+  toggle.setAttribute('aria-controls', 'bocchi-dvd-float');
+  toggle.setAttribute('aria-pressed', 'true');
+  document.body.appendChild(toggle);
+
+  toggle.addEventListener('click', () => {
+    if (toggle.disabled) return;
+
+    if (!mover.hidden) {
+      try {
+        poofSound.currentTime = 0;
+        const playback = poofSound.play();
+        if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+      } catch (_) {}
+
+      mover.classList.add('is-exploding');
+      toggle.disabled = true;
+      window.setTimeout(() => {
+        mover.hidden = true;
+        mover.classList.remove('is-exploding');
+        toggle.textContent = 'Poner a Bocchi';
+        toggle.setAttribute('aria-pressed', 'false');
+        toggle.disabled = false;
+      }, 560);
+    } else {
+      mover.hidden = false;
+      toggle.textContent = 'Quitar a Bocchi';
+      toggle.setAttribute('aria-pressed', 'true');
+    }
+  });
 
   let x = 90;
   let y = 130;

@@ -613,3 +613,17 @@ html[data-theme="harvest"]{--season-accent:#c6a15f;--season-soft:#f0dfb4;--pink:
 @keyframes bocchi-slow-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @media(max-width:600px){.bocchi-dvd-float{width:60px;height:60px}}
 @media(prefers-reduced-motion:reduce){.bocchi-dvd-float{display:none}}
+
+
+/* Control para quitar o volver a mostrar a Bocchi. */
+.bocchi-toggle{position:fixed;right:24px;bottom:86px;z-index:91;padding:10px 15px;border:1px solid #d7b4ff88;border-radius:999px;background:linear-gradient(115deg,#2b1b3b,#171020);color:#f0dcff;font:700 11px 'DM Sans',sans-serif;letter-spacing:.025em;box-shadow:0 5px 20px #0008,0 0 16px #b783db22;cursor:pointer;transition:transform .18s ease,filter .18s ease,border-color .18s ease}
+.bocchi-toggle:hover{transform:translateY(-2px);filter:brightness(1.15);border-color:#e2c5ff}
+.bocchi-toggle:focus-visible{outline:2px solid #ead8ff;outline-offset:4px}
+.bocchi-toggle:disabled{opacity:.65;cursor:wait}
+.bocchi-dvd-float[hidden]{display:none}
+.bocchi-dvd-float.is-exploding img{animation:bocchi-explode .56s ease-in forwards!important}
+.bocchi-dvd-float.is-exploding:after{content:"";position:absolute;inset:-35%;pointer-events:none;background:radial-gradient(circle,#fffbdc 0 5%,#ffd36a 6% 12%,#ff8b4b 13% 19%,#f05a9d55 20% 35%,transparent 36%);animation:bocchi-poof-burst .56s ease-out forwards}
+@keyframes bocchi-explode{0%{opacity:1;transform:scale(1) rotate(0)}35%{opacity:1;transform:scale(1.25) rotate(18deg)}100%{opacity:0;transform:scale(.08) rotate(150deg);filter:brightness(2)}}
+@keyframes bocchi-poof-burst{0%{opacity:0;transform:scale(.15)}25%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.7)}}
+@media(max-width:600px){.bocchi-toggle{right:16px;bottom:72px;padding:9px 12px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.bocchi-toggle{transition:none}.bocchi-dvd-float.is-exploding img,.bocchi-dvd-float.is-exploding:after{animation:none!important}}
