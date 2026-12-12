@@ -913,3 +913,50 @@ body:not(.sidebar-open) .menu-toggle{
 .social-card.tiktok .social-icon svg{fill:currentColor;stroke:none}
 .social-card.linktree{order:99}
 @media(max-width:600px){.youtube-channel-avatar{width:38px;height:38px}.channel-avatar{width:44px;height:44px}}
+
+
+/* Redes: evita que los SVG hereden siluetas negras de los temas globales. */
+#redes .social-card .social-icon,
+#redes .social-card .social-icon svg{
+  color:#d7b7ff!important;
+}
+#redes .social-card.youtube .social-icon,
+#redes .social-card.youtube .social-icon svg{color:#ff6b83!important}
+#redes .social-card.twitch .social-icon,
+#redes .social-card.twitch .social-icon svg{color:#b98aff!important}
+#redes .social-card.tiktok .social-icon,
+#redes .social-card.tiktok .social-icon svg{color:#f3a5df!important}
+#redes .social-card.instagram .social-icon,
+#redes .social-card.instagram .social-icon svg{color:#e7a1d0!important}
+#redes .social-card.x-social .social-icon,
+#redes .social-card.x-social .social-icon svg{color:#f0e8fa!important}
+#redes .social-card.discord .social-icon,
+#redes .social-card.discord .social-icon svg{color:#aeb5ff!important}
+#redes .social-card.facebook .social-icon,
+#redes .social-card.facebook .social-icon svg{color:#8eb5ff!important}
+#redes .social-card.kick .social-icon,
+#redes .social-card.kick .social-icon svg{color:#8be7a5!important}
+#redes .social-card.throne .social-icon,
+#redes .social-card.kofi .social-icon,
+#redes .social-card.linktree .social-icon,
+#redes .social-card.throne .social-icon svg,
+#redes .social-card.kofi .social-icon svg,
+#redes .social-card.linktree .social-icon svg{color:#d5adff!important}
+#redes .social-card.youtube .social-icon svg,
+#redes .social-card.twitch .social-icon svg,
+#redes .social-card.tiktok .social-icon svg,
+#redes .social-card.discord .social-icon svg,
+#redes .social-card.facebook .social-icon svg,
+#redes .social-card.kick .social-icon svg,
+#redes .social-card.throne .social-icon svg{
+  fill:currentColor!important;
+  stroke:none!important;
+}
+#redes .social-card.instagram .social-icon svg,
+#redes .social-card.x-social .social-icon svg,
+#redes .social-card.kofi .social-icon svg,
+#redes .social-card.linktree .social-icon svg{
+  fill:none!important;
+  stroke:currentColor!important;
+}
+#redes .social-card.instagram .social-icon svg circle:last-child{fill:currentColor!important;stroke:none!important}
