@@ -198,6 +198,9 @@ main{min-height:calc(100vh - 150px)}
 /* Tarjeta de invitación a Discord en Comunidad */
 .community-discord-card{margin-bottom:18px;padding:48px 24px}
 .discord-widget-preview{width:100%;max-width:520px;margin:26px auto 8px;padding:18px 20px;border:1px solid #5865f255;border-radius:14px;background:linear-gradient(135deg,#25213d,#171326);text-align:left;box-shadow:0 12px 35px #0004}
+.discord-widget-link{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.discord-widget-link:hover,.discord-widget-link:focus-visible{color:inherit;text-decoration:none;transform:translateY(-2px);border-color:#8b83ff99;box-shadow:0 16px 40px #0005}
+.discord-widget-link:focus-visible{outline:2px solid #a9a7ff;outline-offset:4px}
 .discord-widget-top{display:flex;align-items:center;gap:13px}
 .discord-widget-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:13px;background:#5865f2;color:#fff;font-size:25px}
 .discord-widget-top strong{display:block;color:#fff;font:700 15px 'Space Grotesk',sans-serif}
