@@ -54,6 +54,22 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (id === 'canales') loadYouTubeStats();
   }
 
+  // Efecto de clic al cambiar de pestaña (también funciona al tocar en móvil).
+  const tabClickSound = new Audio('assets/a%20gura.mp3');
+  tabClickSound.preload = 'auto';
+  tabClickSound.volume = 0.3;
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('.topbar nav a[href^="#"]');
+    if (link && validIds.has(link.getAttribute('href').slice(1))) {
+      try {
+        tabClickSound.currentTime = 0;
+        const playback = tabClickSound.play();
+        if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+      } catch (_) {}
+    }
+  });
+
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
     if (!link) return;
