@@ -611,7 +611,7 @@ html[data-theme="harvest"]{--season-accent:#c6a15f;--season-soft:#f0dfb4;--pink:
 .bocchi-dvd-float{position:fixed;top:0;left:0;z-index:80;width:140px;height:130px;pointer-events:none;user-select:none;will-change:left,top}
 .bocchi-dvd-float img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:hue-rotate(var(--bocchi-hue,0deg));animation:bocchi-slow-spin 18s linear infinite;will-change:transform,filter}
 @keyframes bocchi-slow-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@media(max-width:600px){.bocchi-dvd-float{width:140px;height:130px}}
+@media(max-width:600px){.bocchi-dvd-float{width:84px;height:78px}}
 @media(prefers-reduced-motion:reduce){.bocchi-dvd-float{display:none}}
 
 
