@@ -1099,3 +1099,13 @@ body:not(.sidebar-open) .menu-toggle{
 @media(prefers-reduced-motion:no-preference){
   #apoyo .support-method[href]:hover .support-method-arrow{transform:translate(2px,-2px)}
 }
+
+
+/* Comunidad: iconos SVG personalizados en Discord y Marshmallow. */
+#comunidad .community-orb-icon{display:grid;place-items:center}
+#comunidad .community-orb-icon svg{display:block;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#comunidad .community-discord-card .community-orb-icon svg{width:32px;height:32px;fill:currentColor;stroke:none}
+#comunidad .discord-widget-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:#5865f233;color:#c8c5ff}
+#comunidad .discord-widget-icon svg{display:block;width:24px;height:24px;fill:currentColor}
+#comunidad .community-qa-card .community-orb-icon{color:#f0d9ff}
+#comunidad .community-discord-card .community-orb-icon{color:#d7caff}
