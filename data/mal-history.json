@@ -1,6 +1,6 @@
 {
   "source": "https://myanimelist.net/history/NekoLiveVT/anime",
-  "fetchedAt": "2026-12-12T00:03:53Z",
+  "fetchedAt": "2026-12-12T08:50:50Z",
   "entries": [
     {
       "entry": {
@@ -11,7 +11,40 @@
       },
       "increment": 1,
       "episode": "11",
-      "date": "2026-12-11T22:02:52Z"
+      "date": "2026-12-11T22:49:28Z"
+    },
+    {
+      "entry": {
+        "mal_id": 57592,
+        "name": "Dr. Stone: Science Future",
+        "url": "https://myanimelist.net/anime/57592",
+        "imageUrl": ""
+      },
+      "increment": 1,
+      "episode": "10",
+      "date": "2026-12-10T13:48:00Z"
+    },
+    {
+      "entry": {
+        "mal_id": 57592,
+        "name": "Dr. Stone: Science Future",
+        "url": "https://myanimelist.net/anime/57592",
+        "imageUrl": ""
+      },
+      "increment": 1,
+      "episode": "9",
+      "date": "2026-12-10T13:24:00Z"
+    },
+    {
+      "entry": {
+        "mal_id": 53913,
+        "name": "Tensei shitara Ken deshita II",
+        "url": "https://myanimelist.net/anime/53913",
+        "imageUrl": ""
+      },
+      "increment": 1,
+      "episode": "8",
+      "date": "2026-12-10T09:46:00Z"
     },
     {
       "entry": {
@@ -78,39 +111,6 @@
       "increment": 1,
       "episode": "3",
       "date": "2026-12-05T14:09:00Z"
-    },
-    {
-      "entry": {
-        "mal_id": 57592,
-        "name": "Dr. Stone: Science Future",
-        "url": "https://myanimelist.net/anime/57592",
-        "imageUrl": ""
-      },
-      "increment": 1,
-      "episode": "2",
-      "date": "2026-12-04T16:10:00Z"
-    },
-    {
-      "entry": {
-        "mal_id": 34572,
-        "name": "Black Clover",
-        "url": "https://myanimelist.net/anime/34572",
-        "imageUrl": ""
-      },
-      "increment": 1,
-      "episode": "24",
-      "date": "2026-12-04T10:22:00Z"
-    },
-    {
-      "entry": {
-        "mal_id": 57592,
-        "name": "Dr. Stone: Science Future",
-        "url": "https://myanimelist.net/anime/57592",
-        "imageUrl": ""
-      },
-      "increment": 1,
-      "episode": "1",
-      "date": "2026-12-03T18:40:00Z"
     }
   ]
 }
