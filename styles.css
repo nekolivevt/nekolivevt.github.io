@@ -717,3 +717,19 @@ header.topbar nav.sidebar-nav[aria-label="Navegación principal"]>a>span{
     gap:6px!important;
   }
 }
+
+
+/* Ajustes finales: menú cerrado al cargar, iconografía lineal y Bocchi sobre el contenido */
+header.topbar nav.sidebar-nav[hidden],
+.sidebar-nav[hidden]{display:none!important}
+.menu-toggle-icon,.menu-toggle-icon svg{display:block;width:19px;height:19px}
+.menu-toggle-icon svg,.sidebar-close svg,.nav-icon svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sidebar-close{display:grid;place-items:center}
+.sidebar-close svg{width:19px;height:19px}
+.sidebar-nav>a .nav-icon{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;color:#c99aff}
+.sidebar-nav>a .nav-icon svg{display:block;width:21px;height:21px}
+.sidebar-nav>a:hover .nav-icon,.sidebar-nav>a[aria-current="page"] .nav-icon{color:#ead7ff}
+.sidebar-backdrop{z-index:105!important}
+header.topbar nav.sidebar-nav[aria-label="Navegación principal"]{z-index:110!important}
+.bocchi-dvd-float{z-index:120!important}
+.bocchi-toggle{z-index:130!important}
